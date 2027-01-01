@@ -1,5 +1,5 @@
-import { storyLeben } from "./story-leben.js?v=217";
-import { alsPilot, pilotBild } from "./pilot.js?v=217";
+import { storyLeben } from "./story-leben.js?v=218";
+import { alsPilot, pilotBild } from "./pilot.js?v=218";
 const SCHLUESSEL = "the-game-neu";
 export const NEU = [
   ["boss", "Boss-Auswertung", "Nach einem verlorenen Boss steht da, wie knapp es war und was jetzt hilft."],

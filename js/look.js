@@ -1,5 +1,5 @@
-import { NEON_FARBEN } from "./farben.js?v=217";
-import { nachStart } from "./buehne.js?v=217";
+import { NEON_FARBEN } from "./farben.js?v=218";
+import { nachStart } from "./buehne.js?v=218";
 const TEILE = ["knopf", "kachel", "schild", "cockpit", "traeger", "rund", "griff", "schliessen", "rahmen", "balken"];
 const GEMALT = { 1: ["reiter", "kopf"], 2: ["reiter", "kopf"], 3: ["reiter", "kopf"], 4: ["reiter", "kopf"], 5: ["reiter", "kopf"], 6: ["reiter", "kopf"], 7: ["reiter", "kopf"], 8: ["reiter", "kopf"], 9: ["reiter", "kopf"], 10: ["reiter", "kopf"], 11: ["reiter", "kopf"], 12: ["reiter", "kopf"], 13: ["reiter", "kopf"], 14: ["reiter", "kopf"], 15: ["reiter", "kopf"], 16: ["reiter", "kopf"], 17: ["reiter", "kopf"], 18: ["reiter", "kopf"], 19: ["reiter", "kopf"], 20: ["reiter", "kopf"], 21: ["reiter", "kopf"], 22: ["reiter", "kopf"], 23: ["reiter", "kopf"], 24: ["reiter", "kopf"] };
 const METALL = [

@@ -1,4 +1,5 @@
 [
+  {"version": 218, "name": "v1.003", "punkte": ["Nach dem Tod liegen die Teile deines Mechs still", "Die Uhr bis zum neuen Mech ist jetzt ein Schild in deiner Schild-Farbe"]},
   {"version": 217, "name": "v1.002", "punkte": ["Dein Titel steht jetzt unter deinem Namen, im Profil und in deiner Zeile der Rangliste", "Der Reiter „12:21“ in den Einstellungen hat jetzt Kacheln mit Bildern"]},
   {"version": 216, "name": "v1.001", "punkte": ["Der Mech fährt nicht mehr zurück und rollt weicher aus", "Wird dein Mech zerstört, kommt der neue nach 5 Sekunden", "Auf dem iPhone 16 Pro liegt die Kopfzeile tiefer", "Im Tech-Baum zeigen grüne Pfeile, was du jetzt ausbauen kannst", "Der Preis steht immer am Ausbauen-Knopf, und jede Wirkung hat ihre eigene Farbe", "Neu in den Einstellungen: Discord und Website"]},
   {"version": 214, "name": "v1.000", "punkte": ["12:21 ist da. Danke, dass du von Anfang an dabei bist"]},

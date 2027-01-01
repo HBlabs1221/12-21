@@ -1,8 +1,8 @@
 
-import { zielFolge } from "./zieldrohne.js?v=217";
-import { tagNummer } from "./forschung.js?v=217";
+import { zielFolge } from "./zieldrohne.js?v=218";
+import { tagNummer } from "./forschung.js?v=218";
 
-const TOD_SEKUNDEN = 5;
+export const TOD_SEKUNDEN = 5;
 const PORTAL_SEKUNDEN = 3.2;
 export const kreuzerNah = (s) => s <= 90 && (s % 10 >= 8 || (s > 0 && s % 10 === 0));
 export function kampfSystem(api) {
