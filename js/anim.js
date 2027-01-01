@@ -1,7 +1,7 @@
-import { buehnenFenster, nachGegnern } from "./buehne.js?v=221";
-import "./anim-dungeon.js?v=221";
-import "./anim-belohnung.js?v=221";
-import { blitzen, geradeGekauft } from "./tipp.js?v=221";
+import { buehnenFenster, nachGegnern } from "./buehne.js?v=222";
+import "./anim-dungeon.js?v=222";
+import "./anim-belohnung.js?v=222";
+import { blitzen, geradeGekauft } from "./tipp.js?v=222";
 export const aus = () => window.EFFEKTE === "aus" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 export function schleifenFilm(src, fehler) {
   const v = Object.assign(document.createElement("video"), { muted: true, playsInline: true, loop: true, src });

@@ -1697,6 +1697,8 @@ export default {
   "Der Einstieg läuft. Der nächste Hinweis kommt, sobald etwas dran ist.": "The tutorial is on. The next tip appears when it's time.",
   "Geschafft. Schließe jetzt das Fenster.": "Done. Now close the window.",
 
+  "Jede Farbe für das Ausbau-Schild gibt es jetzt auch umgedreht, zum Beispiel Gelb auf Schwarz": "Every upgrade sign color now comes swapped too, for example yellow on black",
+  "Du findest die Wahl in den Einstellungen unter „Anzeige“": "You can find the choice in the settings under “Display”",
   "Auch das Muster „Ausbauen“ in den Einstellungen tauscht beim Antippen die Farben": "The “Upgrade” sample in the settings now swaps its colors when you tap it, too",
   "Der Ausbauen-Knopf tauscht beim Antippen die Farben, passend zu deinem Schild": "The upgrade button now swaps its colors when you tap it, matching your sign",
   "In der Rangliste stehen jetzt die Titel aller Spieler, die ihn zeigen": "The leaderboard now shows the titles of all players who share theirs",
@@ -2409,6 +2411,9 @@ export default {
   "Cyan": "Cyan",
   "Schwarz": "Black",
   "Petrol": "Petrol",
+  "Ausbau-Schild: Fläche und Wort": "Upgrade sign: plate and text",
+  "Umgedreht": "Swapped",
+  "Normal": "Normal",
   "Ausbau-Schild: Schrift": "Upgrade sign: text",
   "Gesperrte Farben kann man auf diesem Schild nicht gut lesen.": "Locked colors are hard to read on this sign.",
   "Passend": "Matching",
