@@ -1,4 +1,4 @@
-import { stufenBild, bildHolen } from "./stufenbild.js?v=226";
+import { stufenBild, bildHolen } from "./stufenbild.js?v=227";
 const BILD = Array.from({ length: 12 }, (_, i) => "bilder/bunker/raum-" + String(i + 1).padStart(2, "0") + ".webp");
 const stufe = (k) => +(k.querySelector("span")?.textContent.match(/\d+/) || [0])[0];
 

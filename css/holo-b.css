@@ -92,7 +92,7 @@ html body .zurueck-teil > b { font: 700 19px Rajdhani, Inter, sans-serif; color:
 html body .zurueck-teil :is(.wert-bild, .bild-teil) { flex: none; width: 40px; height: 40px; }
 @keyframes zr-rein { from { opacity: 0; scale: .94; } }
 #profil-bild { width: 96px; height: 84px; margin: 0 auto 8px; background: center / contain no-repeat; }
-.profil-feld { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.profil-feld { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
 .profil-feld .feld { flex: 0 1 200px; color: #eaf6ff; min-width: 0; min-height: 44px; margin: 0; }
 #profil-werte { margin: 8px 0; }
 @media (prefers-reduced-motion: reduce) { html body #zurueck { animation: none; } }
@@ -102,9 +102,11 @@ html body .zurueck-teil :is(.wert-bild, .bild-teil) { flex: none; width: 40px; h
 #auto-kaufen, #auto-stark { width: 100%; margin: 0 0 8px; }
 html body :is(#auto-kaufen, #auto-stark)[aria-pressed="true"] { color: #ffe08a; outline: 2px solid #ffc94d; outline-offset: -3px; box-shadow: 0 0 14px #ffb34788; }
 #upgrades .kachel { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
-#profil-avatare { grid-template-columns: repeat(6, 1fr); }
-#profil-avatare .rang-bild { height: 40px; }
-#profil-avatare .gewaehlt { border: 2px solid #5ee6f5 !important; background: #163a4a !important; }
+#profil-avatare { grid-template-columns: repeat(5, 1fr); grid-auto-rows: 58px; max-height: 250px; overflow-y: auto; overscroll-behavior: contain; }
+html body #profil-avatare .knopf { padding: 0 !important; min-height: 0 !important; height: 58px !important; overflow: hidden; border: 2px solid #3a4660 !important; border-image: none !important; border-radius: 8px !important; background: #101725 !important; box-shadow: none !important; }
+#profil-avatare .knopf::before, #profil-avatare .knopf::after { display: none !important; }
+#profil-avatare .rang-bild { display: block; width: 100%; height: 54px; object-fit: contain; }
+html body #profil-avatare .knopf.gewaehlt { border: 3px solid #5ee6f5 !important; background: #163a4a !important; }
 @media (max-width: 389px) {
   html body #kopf { grid-template-columns: auto minmax(0, 1fr) auto 40px; gap: 3px; }
   html body #kopf .chip-bild { flex-basis: 28px; width: 28px; height: 28px; }

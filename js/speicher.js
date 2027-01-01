@@ -1,22 +1,22 @@
-import { rigsPruefen } from "./rigs.js?v=226";
-import { ausbauPruefen, bauPruefen } from "./bauzeit.js?v=226";
-import { handelPruefen } from "./handel.js?v=226";
-import { neueForschung, forschungPruefen } from "./forschung.js?v=226";
-import { reiseExp, permaBaum } from "./perma.js?v=226";
-import { loginPruefen } from "./login.js?v=226";
-import { erfolgePruefen } from "./erfolge.js?v=226";
-import { raketenPruefen } from "./faehigkeiten.js?v=226";
-import { statistikPruefen } from "./statistik.js?v=226";
-import { bauplaenePruefen, neueBauplaene } from "./bauplaene.js?v=226";
-import { taeglichPruefen } from "./taeglich.js?v=226";
-import { drohnePruefen } from "./drohne.js?v=226";
-import { zielPruefen } from "./zieldrohne.js?v=226";
-import { bunkerPruefen, wehrPruefen } from "./bunker.js?v=226";
-import { uhrPruefen } from "./uhr.js?v=226";
-import { einstiegPruefen, neuerEinstieg } from "./einstieg.js?v=226";
-import { schildPruefen } from "./schild.js?v=226";
-import { neuerMech, mechPruefen } from "./bauteile.js?v=226";
-import { pilotPruefen } from "./pilot.js?v=226";
+import { rigsPruefen } from "./rigs.js?v=227";
+import { ausbauPruefen, bauPruefen } from "./bauzeit.js?v=227";
+import { handelPruefen } from "./handel.js?v=227";
+import { neueForschung, forschungPruefen } from "./forschung.js?v=227";
+import { reiseExp, permaBaum } from "./perma.js?v=227";
+import { loginPruefen } from "./login.js?v=227";
+import { erfolgePruefen } from "./erfolge.js?v=227";
+import { raketenPruefen } from "./faehigkeiten.js?v=227";
+import { statistikPruefen } from "./statistik.js?v=227";
+import { bauplaenePruefen, neueBauplaene } from "./bauplaene.js?v=227";
+import { taeglichPruefen } from "./taeglich.js?v=227";
+import { drohnePruefen } from "./drohne.js?v=227";
+import { zielPruefen, ziel2Pruefen } from "./zieldrohne.js?v=227";
+import { bunkerPruefen, wehrPruefen } from "./bunker.js?v=227";
+import { uhrPruefen } from "./uhr.js?v=227";
+import { einstiegPruefen, neuerEinstieg } from "./einstieg.js?v=227";
+import { schildPruefen } from "./schild.js?v=227";
+import { neuerMech, mechPruefen } from "./bauteile.js?v=227";
+import { pilotPruefen } from "./pilot.js?v=227";
 
 const SCHLUESSEL = "the-game-spielstand";
 const SCHLUESSEL_SICHERUNG = "the-game-spielstand-sicherung";
@@ -83,6 +83,7 @@ export function neuerStand(startZeitalter) {
       bunker: bunkerPruefen(),
       wehr: wehrPruefen(),
       zieldrohne: zielPruefen(),
+      ziel2: ziel2Pruefen(),
       bauplaene: neueBauplaene(),
       perma: { punkte: 0, stufen: {}, baum: permaBaum(), neustarts: 0, exp: 0, durchlaeufe: 0 },
       rigs: rigsPruefen(),
@@ -271,12 +272,19 @@ export function pruefen(stand) {
   stand.gemeinsam.tech = tech;
   stand.gemeinsam.forschung = forschungPruefen(stand.gemeinsam.forschung);
   stand.gemeinsam.mech = mechPruefen(stand.gemeinsam.mech);
+  const lauf = stand.gemeinsam.ausbauLauf, dr = stand.gemeinsam.drohne, zl = stand.gemeinsam.zieldrohne;
+  for (const a of lauf?.art ? [lauf] : Object.values(lauf || {})) {
+    const n = Math.min(12, Math.max(0, Math.floor(Number(a?.n)) || 0));
+    if (a?.art === "drohne" && dr && !Array.isArray(dr.lv)) (dr.stufe = (Number(dr.stufe) || 1) + n), (a.n = 0);
+    if (a?.art === "ziel" && !stand.gemeinsam.ziel2 && Array.isArray(zl) && a.i in zl) (zl[a.i] = Math.min(12, (Number(zl[a.i]) || 0) + n)), (a.n = 0);
+  }
   stand.gemeinsam.drohne = drohnePruefen(stand.gemeinsam.drohne, stand.gemeinsam.zieldrohne);
   stand.gemeinsam.schild = schildPruefen(stand.version < 23 && Number(stand.gemeinsam.schild) === 11 ? 12 : stand.gemeinsam.schild);
   stand.gemeinsam.ausbauLauf = ausbauPruefen(stand.gemeinsam.ausbauLauf);
   stand.gemeinsam.bunker = bunkerPruefen(stand.gemeinsam.bunker);
   stand.gemeinsam.wehr = wehrPruefen(stand.gemeinsam.wehr);
   stand.gemeinsam.zieldrohne = zielPruefen(stand.gemeinsam.zieldrohne);
+  stand.gemeinsam.ziel2 = ziel2Pruefen(stand.gemeinsam.ziel2, stand.gemeinsam.zieldrohne, stand.gemeinsam.schild);
   stand.gemeinsam.uhr = uhrPruefen(stand.gemeinsam.uhr);
   stand.gemeinsam.login = loginPruefen(stand.gemeinsam.login);
   stand.gemeinsam.taeglich = taeglichPruefen(stand.gemeinsam.taeglich);
@@ -295,8 +303,9 @@ export function pruefen(stand) {
   const au = fig.aussehen || {};
   stand.gemeinsam.figur = {
     name: typeof fig.name === "string" ? fig.name.slice(0, 16) : "",
-    geschlecht: ["w", "m", "d"].includes(fig.geschlecht) ? fig.geschlecht : "",
-    avatar: Number.isInteger(fig.avatar) && fig.avatar >= 1 && fig.avatar <= 12 ? fig.avatar : 0,
+    mechName: typeof fig.mechName === "string" ? fig.mechName.replace(/[<>]/g, "").slice(0, 16) : "",
+    geschlecht: ["w", "m"].includes(fig.geschlecht) ? fig.geschlecht : "",
+    avatar: Number.isInteger(fig.avatar) && ((fig.avatar >= 1 && fig.avatar <= 12) || (fig.avatar >= 101 && fig.avatar <= 244)) ? fig.avatar : 0,
     titel: typeof fig.titel === "string" ? fig.titel.slice(0, 20) : "",
     skin: Number.isInteger(fig.skin) && fig.skin >= 1 && fig.skin <= 12 ? fig.skin : 0,
     ...Object.fromEntries([["rahmen", 24], ["schrift", 12]].map(([k, bis]) => [k, Number.isInteger(fig[k]) && fig[k] >= 1 && fig[k] <= bis ? fig[k] : 0])),
