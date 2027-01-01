@@ -1,4 +1,4 @@
-import { LOGO, funken } from "./startseite-w.js?v=223";
+import { LOGO, funken } from "./startseite-w.js?v=224";
 const B = "bilder/startseiten/5/";
 
 const ZAEHNE = { 1: 56, 2: 40, 3: 24, 4: 24 }, M = .0121;
