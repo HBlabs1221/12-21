@@ -1,4 +1,4 @@
-import { reiseExp, reisePunkte } from "./perma.js?v=222";
+import { reiseExp, reisePunkte } from "./perma.js?v=223";
 
 const ANZAHL = 12, MAX = 12;
 const MARKEN = 11;
@@ -9,7 +9,8 @@ export const KNOTEN = [
   { name: "Feuerrate", prozent: 1, text: "Feuerrate", x: 287, y: 338, vor: [0], wirkt: { feuerrate: 0.01 } },
   { name: "Geld", prozent: 2, text: "Geld", x: 66, y: 241, vor: [1], wirkt: { beute: 0.02, produktion: 0.02 } },
   { name: "Beute", prozent: 1, text: "Baupläne aus Dungeons", x: 66, y: 144, vor: [3], wirkt: { beuteGlueck: 0.01 }, vorab: { bis: 3, text: "Chance auf Baupläne", wird: "Baupläne aus Dungeons" } },
-  { name: "Dungeons", prozent: 1, text: "Chance auf 1 Bauplan mehr", x: 202, y: 144, vor: [6], wirkt: { setSelten: 0.01, leben: 0.005 }, dazu: "Leben", dazuJe: 0.5, neu: true, vorab: { bis: 3, name: "Zähigkeit", text: "Leben", prozent: 0.5, bild: 1 } },
+  { name: "Dungeons", prozent: 1, text: "Chance auf 1 Bauplan mehr", x: 202, y: 144, vor: [6], wirkt: { setSelten: 0.01, leben: 0.005 }, dazu: "Leben", dazuJe: 0.5, neu: true,
+    frueh: { baeume: 2, name: "Raketen-Lager", text: "Rakete mehr im Lager", stueck: true, dazu: null, wirkt: { setSelten: 0.01, lager: 1 } } },
   { name: "Krit", prozent: 1, text: "kritische Treffer", x: 202, y: 241, vor: [1, 2], wirkt: { kritFaktor: 0.01 } },
   { name: "Offline", prozent: 0.2, text: "Offline-Ertrag", x: 66, y: 48, vor: [4], wirkt: { offlineBeute: 0.002 } },
   { name: "Bunker", prozent: 0.7, text: "Bunker-Ertrag", x: 339, y: 144, vor: [10], wirkt: { bunkerErtrag: 0.007 } },
@@ -18,8 +19,9 @@ export const KNOTEN = [
   { name: "Mining", prozent: 2, text: "Mining", x: 339, y: 48, vor: [10], wirkt: { rechenleistung: 0.02, schaden: 0.005 }, dazu: "Schaden", dazuJe: 0.5, neu: true, vorab: { bis: 12, name: "Feuerkraft", text: "Schaden", prozent: 0.5, bild: 0 } },
 ];
 
-export function anzeige(k, za = ANZAHL) {
+export function anzeige(k, za = ANZAHL, z) {
   const n = KNOTEN[k], v = n.vorab;
+  if (n.frueh && (z === undefined ? za <= n.frueh.baeume : z < n.frueh.baeume)) return { ...n, ...n.frueh, bild: k };
   return v && za < v.bis ? { ...n, dazu: null, ...v, bild: v.bild ?? k, spaeter: v.bis, wird: v.wird || n.name } : { ...n, bild: k };
 }
 
@@ -76,7 +78,7 @@ export function forschungSystem(api) {
     kaufbar,
     baum,
     offen,
-    knoten: (k) => anzeige(k, za()),
+    knoten: (k, z) => anzeige(k, za(), z),
     gesperrt,
     vor,
     summeMax: () => MAX * KNOTEN.filter((_, k) => !gesperrt(k)).length,
@@ -88,7 +90,7 @@ export function forschungSystem(api) {
     wert(id) {
       let summe = 0;
       KNOTEN.forEach((k, i) => {
-        if (k.wirkt[id]) for (const zeile of f().stufen) summe += zeile[i] * k.wirkt[id];
+        f().stufen.forEach((zeile, z) => (summe += zeile[i] * ((k.frueh && z < k.frueh.baeume ? k.frueh : k).wirkt[id] || 0)));
       });
       return summe;
     },

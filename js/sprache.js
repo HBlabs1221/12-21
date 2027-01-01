@@ -72,14 +72,15 @@ export function uebersetzer(woerter) {
   }
   function kern(s, tief) {
     if (genau.has(sauber(s)) || tief > 5) return direkt(s, tief);
-    if (LISTE.test(s)) {
-      const liste = s.split(LISTE).map((x, i) => (i % 2 ? [x === " und " ? " and " : x, true] : stueck(x, tief + 1)));
+    for (const r of [/(, )/, LISTE]) {
+      if (!r.test(s)) continue;
+      const liste = s.split(r).map((x, i) => (i % 2 ? [x === " und " ? " and " : x, true] : stueck(x, tief + 1)));
       if (liste.every((x) => x[1])) return [liste.map((x) => x[0]).join(""), true];
     }
     const [text, ganz] = direkt(s, tief);
     if (ganz) return [text, true];
     let best = text === s ? null : text;
-    for (const [trenner, mit] of [[/\s*\n\s*/, "\n"], [/\s*·\s*/, " · "], [/([.!?:]) +(?=\S)/g, " "]]) {
+    for (const [trenner, mit] of [[/\s*\n\s*/, "\n"], [/\s*·\s*/, " · "], [/\s+–\s+/, " – "], [/([.!?:]) +(?=\S)/g, " "]]) {
       const teile = trenner.global ? s.replace(trenner, "$1\u0001").split("\u0001") : s.split(trenner);
       if (teile.length < 2) continue;
       const neu = [];
@@ -132,7 +133,7 @@ export let sprache = globalThis.document ? wahl() : "de";
 export let t = (s) => s;
 if (sprache === "en") {
   try {
-    t = uebersetzer((await import("./en.js?v=222")).default);
+    t = uebersetzer((await import("./en.js?v=223")).default);
     anzeigen();
   } catch (e) {
     console.warn("Englisch nicht geladen", e);

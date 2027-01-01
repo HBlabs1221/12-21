@@ -76,11 +76,12 @@ export function faehigkeitenSystem(api) {
   const FLUG = 3.15;
   const ABSTAND = 1.5;
   const BAU_MIN = 12;
-  const BAU_WARTEN = 300;
+  const BAU_WARTEN = 44;
+  const JE = BAU_WARTEN / 300;
   let flug = [];
   let letzteRakete = -ABSTAND, gebaut = 0;
   const werk = () => r().werkstatt || 0;
-  const plaetzeLager = () => 1 + Math.floor(werk() / 6);
+  const plaetzeLager = () => 1 + Math.floor(werk() / 6) + (api.lagerPlus?.() || 0);
   const bauMax = () => Math.min(12, Math.max(1, api.hoechstes?.() ?? 12));
   const imBau = () => feuernd().filter((i) => lager(i) < plaetzeLager()).sort((a, b) => lager(a) - lager(b) || (bau()[b] || 0) - (bau()[a] || 0)).slice(0, bauMax());
   const fusion = (i) => (d().fusion || []).find((f) => f.paar.includes(i) && f.paar.every((k) => aktive().includes(k))) || null;
@@ -93,6 +94,16 @@ export function faehigkeitenSystem(api) {
   const an = (art) => zeit < (bis[art] || 0);
   const mark = () => (an("mark") ? 1 + staerke.mark : 1);
 
+  function bauen(dran, sekunden) {
+    for (const i of dran) {
+      let n = lager(i);
+      bau()[i] = (bau()[i] || 0) + sekunden;
+      while (n < plaetzeLager() && bau()[i] >= bauzeit(i) - 1e-9) (bau()[i] -= bauzeit(i)), n++, gebaut++;
+      if (n >= plaetzeLager()) bau()[i] = 0;
+      vorrat()[i] = n;
+    }
+  }
+
   function starten(i, kampf, ziele) {
     const f = fusion(i), teile = f ? f.paar : [i], a = f ? { ...f, id: d().aktiv[i].id } : d().aktiv[i];
     const mittel = (wert) => teile.reduce((x, k) => x + wert(k), 0) / teile.length;
@@ -102,7 +113,7 @@ export function faehigkeitenSystem(api) {
     for (let n = f ? 2 : 1; n > 0; n--) {
       if (a.wert) {
         const staerkeSalve = f ? f.wert * d().wachstum ** s * (1 + mittel(passivAn)) : salve(i);
-        const m = api.grundSchaden() * staerkeSalve * schub(i) * mark() * (a.gross && (z.boss || z.zwischen || z.typ === "elite") ? 1 + a.gross : 1);
+        const m = api.grundSchaden() * staerkeSalve * JE * schub(i) * mark() * (a.gross && (z.boss || z.zwischen || z.typ === "elite") ? 1 + a.gross : 1);
         kampf.zeigen("zauber", a.id);
         schlag(m, z, true);
         if (a.flaeche) for (const g of liste.slice(1, 1 + (a.hoechstens || Infinity))) schlag(m * a.flaeche, g);
@@ -110,7 +121,7 @@ export function faehigkeitenSystem(api) {
       }
       for (const k of teile) {
         const art = d().aktiv[k].art, x = d().aktiv[k];
-        if (art === "heil") kampf.heilen(nebenwert(x, s) * (1 + passivAn(k)), "heilung", x.id);
+        if (art === "heil") kampf.heilen(nebenwert(x, s) * JE * (1 + passivAn(k)), "heilung", x.id);
         else if (art) {
           staerke[art] = nebenwert(x, s);
           bis[art] = zeit + (art === "stoer" ? staerke.stoer * (z.boss ? 0.5 : 1) : x.dauer * dauer);
@@ -156,8 +167,8 @@ export function faehigkeitenSystem(api) {
     schrittPlaetze: () => void (r().plaetze !== plaetze() && fuellen()),
     werte(i) {
       const s = r().stufe[i], a = d().aktiv[i % 12], q = Math.max(0, Math.floor(s / 12)), prozent = (x) => (x * 100).toFixed(1).replace(".", ",") + " %";
-      const neben = { frost: (s) => prozent(nebenwert(a, s)) + " langsamer", nebel: (s) => prozent(nebenwert(a, s)) + " schwächer", stoer: (s) => nebenwert(a, s).toFixed(1).replace(".", ",") + " Sek.", heil: (s) => prozent(nebenwert(a, s) * (1 + passivAn(i))) + " Leben", mark: (s) => prozent(nebenwert(a, s)) + " mehr Schaden" };
-      const wirkungBei = (s) => (i >= 12 ? "+" + prozent(passivWert(s)) : [a.wert && "Schaden ×" + (a.wert * d().wachstum ** s * (1 + passivAn(i)) * schub(i)).toFixed(2).replace(".", ","), a.art && neben[a.art](s)].filter(Boolean).join(", "));
+      const neben = { frost: (s) => prozent(nebenwert(a, s)) + " langsamer", nebel: (s) => prozent(nebenwert(a, s)) + " schwächer", stoer: (s) => nebenwert(a, s).toFixed(1).replace(".", ",") + " Sek.", heil: (s) => prozent(nebenwert(a, s) * JE * (1 + passivAn(i))) + " Leben", mark: (s) => prozent(nebenwert(a, s)) + " mehr Schaden" };
+      const wirkungBei = (s) => (i >= 12 ? "+" + prozent(passivWert(s)) : [a.wert && "Schaden ×" + (a.wert * JE * d().wachstum ** s * (1 + passivAn(i)) * schub(i)).toFixed(2).replace(".", ","), a.art && neben[a.art](s)].filter(Boolean).join(", "));
       return {
         nr: i,
         sorte: i < 12 ? a.sorte || "" : "",
@@ -236,15 +247,9 @@ export function faehigkeitenSystem(api) {
       }
       brennt = brennt.filter((b) => b.rest > 1e-9 && b.g.leben > 0);
       einschlagen(kampf);
-      const dran = imBau();
+      bauen(imBau(), sekunden);
       for (const i of feuernd()) {
-        let n = lager(i);
-        if (n < plaetzeLager() && dran.includes(i)) {
-          bau()[i] = (bau()[i] || 0) + sekunden;
-          while (n < plaetzeLager() && bau()[i] >= bauzeit(i) - 1e-9) (bau()[i] -= bauzeit(i)), n++, gebaut++;
-          if (n >= plaetzeLager()) bau()[i] = 0;
-        }
-        vorrat()[i] = n;
+        const n = (vorrat()[i] = lager(i));
         if (!n || zeit - (letzte[i] ?? -PAUSE) < PAUSE - 1e-9 || zeit - letzteRakete < ABSTAND - 1e-9) continue;
         const ziele = kampf.ziele(), arten = (fusion(i)?.paar || [i]).map((k) => d().aktiv[k].art).filter(Boolean);
         if (!ziele.length) continue;
@@ -259,6 +264,15 @@ export function faehigkeitenSystem(api) {
     rest(i) {
       const n = lager(i), offen = n ? 0 : Math.max(0, bauzeit(i) - (bau()[i] || 0));
       return { sekunden: offen, anteil: offen / bauzeit(i), vorrat: n, lager: plaetzeLager() };
+    },
+    nachholen(sekunden) {
+      const vorher = gebaut;
+      for (let offen = sekunden, dran; offen > 1e-9 && (dran = imBau()).length; ) {
+        const s = Math.min(offen, Math.max(0.01, Math.min(...dran.map((i) => bauzeit(i) - (bau()[i] || 0)))));
+        bauen(dran, s);
+        offen -= s;
+      }
+      return gebaut - vorher;
     },
     feuernd,
     fusion,

@@ -1,9 +1,9 @@
-import { buehnenFenster, nachGegnern } from "./buehne.js?v=222";
+import { buehnenFenster, nachGegnern } from "./buehne.js?v=223";
 
 export async function ohneNetz({ nav = navigator, fenster = [window, buehnenFenster()], sicher = location.protocol === "https:", installiert = nav.standalone || matchMedia("(display-mode: standalone)").matches } = {}) {
   try {
     if (!nav.serviceWorker || !sicher) return;
-    const an = await nav.serviceWorker.register("sw.js?v=222"), dienst = an.installing || an.waiting || an.active;
+    const an = await nav.serviceWorker.register("sw.js?v=223"), dienst = an.installing || an.waiting || an.active;
     while (dienst.state !== "activated") {
       if (dienst.state === "redundant") return;
       await new Promise((ok) => dienst.addEventListener("statechange", ok, { once: true }));

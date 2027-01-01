@@ -1,4 +1,4 @@
-import { blitzen, ruhig } from "./tipp.js?v=222";
+import { blitzen, ruhig } from "./tipp.js?v=223";
 
 const HOECHSTENS = 5;
 let laufend = null;
@@ -154,7 +154,7 @@ export function bauplanMoment(karten, kurz, danach = () => {}) {
   });
   if (karten.length > HOECHSTENS) neu("bp-mehr", buehne, "+" + (karten.length - HOECHSTENS) + " weitere");
 
-  const fertig = kurz ? 1100 : 1000 + (zeigen.length - 1) * 130 + 1300 + (zeigen.length - 1) * 350 + (zeigen.some((k) => k.geld) ? 500 : 0);
+  const fertig = kurz ? 1100 : 1000 + (zeigen.length - 1) * 130 + 1300 + (zeigen.length - 1) * 350 + (zeigen.some((k) => k.geld) ? 500 : 0) + (zeigen.some((k) => k.lang) ? 2000 : 0);
   if (still) return spaeter(weg, fertig + 600);
   buehne.animate([{ opacity: 1 }, { opacity: 1 }], fertig).onfinish = () => {
     if (laufend !== weg) return;
