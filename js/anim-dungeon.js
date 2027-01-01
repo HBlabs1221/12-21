@@ -1,5 +1,5 @@
-import { effekt, aus } from "./anim.js?v=215";
-import { buehnenFenster } from "./buehne.js?v=215";
+import { effekt, aus } from "./anim.js?v=216";
+import { buehnenFenster } from "./buehne.js?v=216";
 
 export const stelle = (text) => (/Wächter|Guardian/.test(text || "") ? "w" : (/(?:Kammer|Chamber) (\d+)/.exec(text || "") || [])[1] || "");
 

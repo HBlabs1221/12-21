@@ -25,6 +25,13 @@ export function zahl(wert) {
   return n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
 }
 
+export function zahlFest(wert) {
+  const t = zahl(wert), stellen = wert >= 1000 ? 2 : wert >= 100 || !wert ? 0 : 1;
+  if (!stellen) return t;
+  const [, ganz, trenner = ",", rest = "", einheit] = /^(-?\d+)(?:([.,])(\d+))?(.*)$/.exec(t);
+  return ganz + (einheit || wert < 99.95 ? trenner + rest.padEnd(stellen, "0") : "") + einheit;
+}
+
 export function btc(wert) {
   const n = Number.isFinite(wert) ? wert : 0;
   const stellen = n >= 1 ? 4 : n >= 0.001 ? 6 : 8;

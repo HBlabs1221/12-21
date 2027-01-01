@@ -41,7 +41,10 @@ export function zaehlen(e, wert, text, sofort) {
   laeufe.set(e, l);
   if (!sofort && e.dataset.wert === String(wert) && l.bild) return;
   e.dataset.wert = wert;
-  const setze = (t) => e.textContent !== t && (e.textContent = t);
+  const setze = (t) => {
+    if (!e.classList?.contains("zellen")) return e.textContent !== t && (e.textContent = t);
+    if (e.textContent !== t) e.replaceChildren(...[...t].map((z) => (/\d/.test(z) ? Object.assign(document.createElement("i"), { textContent: z }) : z)));
+  };
   const riesig = Math.max(wert, l.jetzt) > 1000 * Math.min(wert, l.jetzt) + 1000;
   Object.assign(l, { von: l.jetzt, ziel: wert, start: performance.now() });
   if (sofort || riesig || ruhig() || document.hidden || text(l.jetzt) === text(wert)) {

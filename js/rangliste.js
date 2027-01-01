@@ -1,4 +1,4 @@
-import { halten } from "./bedienung.js?v=215";
+import { halten } from "./bedienung.js?v=216";
 export const ZUGANG = { url: "https://ghjbatbqycnvhstvsgpe.supabase.co", key: "sb_publishable__iIExxDEKDpCzA9gIMLDyQ_pvSc8CXs", frei: true };
 
 const MERKER = "the-game-rangliste";
@@ -180,7 +180,7 @@ export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avat
       const liste = el("ol", "rang-liste");
       r.top.forEach((z, i) => {
         const zeile = el("li", z.ich ? "ich" : "");
-        zeile.append(el("span", "", i + 1 + "."), bild(z.avatar), el("span", "rang-name", String(z.name)), el("b", "", "⚔ " + zahl(Number(z.power) || 0)));
+        zeile.append(bild(z.avatar), el("span", "", i + 1 + "."), el("span", "rang-name", String(z.name)), el("b", "", "⚔ " + zahl(Number(z.power) || 0)));
         liste.append(zeile);
       });
       box.replaceChildren(

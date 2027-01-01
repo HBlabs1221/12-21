@@ -1,9 +1,8 @@
 
-import { zielFolge } from "./zieldrohne.js?v=215";
-import { tagNummer } from "./forschung.js?v=215";
+import { zielFolge } from "./zieldrohne.js?v=216";
+import { tagNummer } from "./forschung.js?v=216";
 
-const ZURUECK_SEKUNDEN = 2.7;
-const FAHRT_ART = ["A", "A", "A", "C"];
+const TOD_SEKUNDEN = 5;
 const PORTAL_SEKUNDEN = 3.2;
 export const kreuzerNah = (s) => s <= 90 && (s % 10 >= 8 || (s > 0 && s % 10 === 0));
 export function kampfSystem(api) {
@@ -31,8 +30,7 @@ export function kampfSystem(api) {
   const staerker = () => (api.gegnerFaktor ? api.gegnerFaktor() : 1);
   let heldX = 0;
   let heldLaeuft = false;
-  let art = null, fahrtNr = 0;
-  const wartet = () => (art && art !== "A" ? ZURUECK_SEKUNDEN : 0);
+  let art = null;
   let vollgas = false;
   let anfahrt = false;
   let effekte = [];
@@ -373,13 +371,10 @@ export function kampfSystem(api) {
     } else if (!k().bossWartet) return bossStarten();
     welleStellen("mit");
     vollgas = anfahrt && k().stufe < w().maxStufe - 1;
-    if (vollgas) {
-      art = farbWelle || kreuzerNah(k().stufe) ? "A" : FAHRT_ART[fahrtNr++ % FAHRT_ART.length];
-    }
+    if (vollgas) art = "A";
     const [von, bis] = api.lauf().portalPause || [0, 0];
     pause = anfahrt ? von + Math.random() * (bis - von) : 0;
-    const spaeter = pause + (vollgas ? wartet() : 0);
-    for (const g of gegner) (g.x += api.lauf().tempo * spaeter), g.graebt > 0 && (g.graebt += spaeter);
+    for (const g of gegner) (g.x += api.lauf().tempo * pause), g.graebt > 0 && (g.graebt += pause);
     if (meteorIn > 0) meteorIn += pause;
   }
 
@@ -400,7 +395,7 @@ export function kampfSystem(api) {
 
   let todPause = 0, trefferBegrenzt = false;
   function niederlage() {
-    todPause = 1.4;
+    todPause = TOD_SEKUNDEN;
     api.faehigkeiten().kampfStart();
     heldTod();
     if (dg) {
@@ -612,7 +607,7 @@ export function kampfSystem(api) {
       anfahrt = false;
       if (dg?.kammer === KAMMERN.length) return (gegner[0].graebt = 0), (heldLaeuft = false), "halt";
     }
-    heldLaeuft = (anfahrt && !bossKampf && seitWelle >= (l.standSekunden || 0) + pause && !(!dg && lebende().some((g) => g.x <= reichWeit() + l.tempo * (PORTAL_SEKUNDEN + wartet())))) || Math.abs(heldX - altX) > 1e-6;
+    heldLaeuft = (anfahrt && !bossKampf && seitWelle >= (l.standSekunden || 0) + pause && !(!dg && lebende().some((g) => g.x <= reichWeit() + l.tempo * PORTAL_SEKUNDEN))) || Math.abs(heldX - altX) > 1e-6;
     if (bossKampf && gegner[0] && gegner[0].leben > 0) {
       const g = gegner[0], r = api.bossRegeln();
       if (kampfZeit >= r.sekunden) {
@@ -798,6 +793,7 @@ export function kampfSystem(api) {
       welleStellen("mit");
     },
     istBoss: () => bossKampf,
+    todRest: () => Math.max(0, todPause),
     istKosmos: () => kosmos,
     imDungeon: () => (dg ? { nummer: dg.nummer, kammer: dg.kammer, waechter: dg.kammer === KAMMERN.length, faehrt: anfahrt } : null),
     dungeon(werte, ende) {
@@ -843,6 +839,7 @@ export function kampfSystem(api) {
         haelt: !bossKampf && !kosmos && !!k().halten,
         gesamt: gegner.length,
         lebend: lebende().length,
+        tod: Math.max(0, todPause),
         heldX,
         heldLaeuft,
         anfahrtArt: art,

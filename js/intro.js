@@ -31,7 +31,7 @@ if (faellig) {
   let laeuft = false, film = "";
   const bild = new Image();
   bild.src = "bilder/ui/hb-labs.webp";
-  import("./buehne.js?v=215").then(({ nachStart }) => nachStart.then(() => !laeuft && fetch("bilder/video/intro-hb-labs.mp4"))).then((a) => a && a.ok && a.blob()).then((b) => b && (film = URL.createObjectURL(b))).catch(() => {});
+  import("./buehne.js?v=216").then(({ nachStart }) => nachStart.then(() => !laeuft && fetch("bilder/video/intro-hb-labs.mp4"))).then((a) => a && a.ok && a.blob()).then((b) => b && (film = URL.createObjectURL(b))).catch(() => {});
   const ende = () => {
     s.style.pointerEvents = "none";
     s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
@@ -79,7 +79,7 @@ if (faellig) {
     s.innerHTML = '<b style="font-size:44px;line-height:1">12:21</b><span>Tippen zum Starten</span>';
   };
   const mein = +nr >= 6;
-  const stil = [`css/startseite${mein ? "" : "-w"}.css?v=215`, `css/startseite-${nr}.css?v=215`].map((href) => {
+  const stil = [`css/startseite${mein ? "" : "-w"}.css?v=216`, `css/startseite-${nr}.css?v=216`].map((href) => {
     const l = document.createElement("link");
     l.rel = "stylesheet";
     l.href = href;
@@ -88,7 +88,7 @@ if (faellig) {
   const da = (l) => new Promise((ok, nein) => { l.onload = ok; l.onerror = nein; document.head.append(l); });
   const aufraeumen = () => stil.forEach((l) => l.remove());
   const zeigen = async () => {
-    const [kern, seite] = await Promise.all([mein ? import("./startseite.js?v=215") : import("./startseite-w.js?v=215"), import(`./startseite-${nr}.js?v=215`), ...stil.map(da)]);
+    const [kern, seite] = await Promise.all([mein ? import("./startseite.js?v=216") : import("./startseite-w.js?v=216"), import(`./startseite-${nr}.js?v=216`), ...stil.map(da)]);
     if (laeuft) return aufraeumen();
     const wahl = lies("the-game-sprache"), en = wahl === "en" || (wahl !== "de" && !/^de\b/i.test(navigator.language || "de"));
     let kasten;

@@ -1,11 +1,11 @@
-import { alsPilot, pilot } from "./pilot.js?v=215";
-import { oberwelt } from "./oberwelt.js?v=215";
-import { roboterStarten } from "./roboter.js?v=215";
-import { stufenBild, bildHolen } from "./stufenbild.js?v=215";
-import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=215";
-import { restKurz } from "./bauzeit.js?v=215";
-import { aus, schleifenFilm } from "./anim.js?v=215";
-import { querschnittLeben } from "./bunker-leben.js?v=215";
+import { alsPilot, pilot } from "./pilot.js?v=216";
+import { oberwelt } from "./oberwelt.js?v=216";
+import { roboterStarten } from "./roboter.js?v=216";
+import { stufenBild, bildHolen } from "./stufenbild.js?v=216";
+import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=216";
+import { restKurz } from "./bauzeit.js?v=216";
+import { aus, schleifenFilm } from "./anim.js?v=216";
+import { querschnittLeben } from "./bunker-leben.js?v=216";
 
 export const WEHR = [["Geschütz", (n) => "Überfall-Abwehr +" + n + "\u00a0%"], ["Mauer", (n) => "Überfall nimmt " + 4 * n + "\u00a0% weniger"]];
 const WEHR_BILD = ["geschuetz", "mauer"].map((n) => (s) => "bilder/bunker/" + n + "-" + String(s).padStart(2, "0") + ".webp");
@@ -70,7 +70,7 @@ export function bunkerSystem(api) {
 }
 
 const familie = () => '<img class="familie" src="' + (pilot() === "mutter" ? 'bilder/familie/vater-stehend.webp" alt="" style="height:46%' : 'bilder/familie/mutter.webp" alt="" style="height:43%') + ';left:73%"><img class="familie" src="bilder/familie/tochter.webp" alt="" style="height:28%;left:64%">';
-export const FILME = Object.fromEntries(["02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "02-02", "02-03"].map((n) => ["raum-" + n, "bilder/video/bunker-raum-" + n + ".mp4"]));
+export const FILME = Object.fromEntries(["02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "02-02", "02-03", "02-04"].map((n) => ["raum-" + n, "bilder/video/bunker-raum-" + n + ".mp4"]));
 function raumFilm(flaeche, src, ersatz) {
   const v = schleifenFilm(src, ersatz);
   v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";

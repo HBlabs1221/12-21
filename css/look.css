@@ -146,6 +146,9 @@ html body .lk-haupt:not(#_):disabled, .uhtml .kn.lk-haupt:not(#_):is(.arm, .zu, 
 .uhtml .kt.schloss :is(span, b) { color: #f0ede4 !important; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
 .uhtml .kt.up:not(.wahl)::after { display: block !important; top: -3px; width: 86px; height: 86px; background: none; border: 2px solid var(--wahl, var(--lampe)); box-sizing: border-box; animation: none; box-shadow: 0 0 9px color-mix(in srgb, var(--wahl, var(--lampe)) 60%, #0000); }
 .uhtml .kt.wahl:not(#_) { border-radius: 50%; }
+.uhtml .kt .pfeil { display: none; }
+.uhtml .kt.up .pfeil { display: block; position: absolute; z-index: 3; right: 2px; top: -2px; width: 24px; height: 24px; border-radius: 50%; background: #8df04f; border: 2px solid #102a05; box-sizing: border-box; color: #102a05; font: 900 17px/20px Inter, sans-serif; text-align: center; text-decoration: none; text-shadow: none; box-shadow: 0 0 10px #8df04f; }
+.uhtml .kt.up:not(.wahl):not(#_)::after { border: 3px solid #8df04f; box-shadow: 0 0 14px #8df04f, inset 0 0 10px #8df04f66; }
 .uhtml .kt .glut { display: none; }
 .uhtml .kt.wahl .glut { display: block; position: absolute; inset: 0; z-index: -2; border-radius: 50%; pointer-events: none; box-shadow: 0 0 22px var(--wahl, var(--lampe)) !important; animation: kt-glut 3.4s ease-in-out infinite; }
 .uhtml .tlinien.lauf { pointer-events: none; }
@@ -297,7 +300,8 @@ html body .rang-liste li:nth-child(1):not(#_) { --platz: #c9a227; }
 html body .rang-liste li:nth-child(2):not(#_) { --platz: #9aa4ad; }
 html body .rang-liste li:nth-child(3):not(#_) { --platz: #b0683a; }
 html body .rang-liste li.ich:not(#_) { --platz: var(--wahl, var(--lampe)); box-shadow: 0 0 9px color-mix(in srgb, var(--wahl, var(--lampe)) 45%, #0000), inset 0 0 10px color-mix(in srgb, var(--wahl, var(--lampe)) 22%, #0000); }
-html body .rang-liste li:not(#_) > span:first-child { min-width: 26px; }
+html body .rang-liste li:not(#_) > img + span { min-width: 22px; }
+html body .rang-liste .rang-name:not(#_) { text-align: left; }
 html body .rang-liste .rang-bild:not(#_), html body .rang-ich .rang-bild:not(#_) { width: 36px; height: 36px; border: 2px solid var(--stahl); border-radius: 5px; background: #0e0c0a; }
 html body .rang-ich:not(#_) { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 3px solid var(--wahl, var(--lampe)); border-radius: 7px; background: #0e0c0a; font: 700 17px/20px Rajdhani, Inter, sans-serif; color: var(--neon); }
 
@@ -313,7 +317,7 @@ html body #einfuehrung-weiter:not(#_) { min-height: 40px; padding: 0 32px !impor
 .uhtml :is(#bauen, #mbauen):not(#_):is(.arm, .zu, :disabled) { border-image-source: url(../bilder/look/warnknopf-aus.webp) !important; color: #2a2a26 !important; }
 html body #einfuehrung-zu:not(#_) { min-height: 40px; padding: 0 2px !important; border: 0 !important; border-image: none !important; background: none !important; box-shadow: none !important; font-size: 12px; color: var(--neon-text) !important; text-shadow: none !important; text-decoration: underline; }
 @media (orientation: landscape) and (max-height: 500px) {
-  html body #einfuehrung.kampfbild:not(#_) { top: calc(62px + env(safe-area-inset-top, 0px)); }
+  html body #einfuehrung.kampfbild:not(#_) { top: calc(62px + var(--rand-oben)); }
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 760px) {
   html[data-pilot] body #einfuehrung.kampfbild:not(#_), html body #einfuehrung.kampfbild:not(#_) { left: 6px; right: auto; margin: 0; width: calc(50vw - 252px); padding: 4px; background-image: linear-gradient(var(--stahl-dunkel), var(--stahl-tief)) !important; }
@@ -499,3 +503,7 @@ html body #menue-reiter .reiter-knopf:not(#_) { flex: 1 1 auto; height: 44px; ma
 html body #menue-reiter .reiter-knopf.an:not(#_) { position: relative; filter: none; color: var(--wahl, var(--lampe)) !important; }
 html body #menue-reiter .reiter-knopf.an:not(#_)::after { content: ""; position: absolute; inset: auto 6px 2px; height: 3px; border-radius: 2px; background: var(--wahl, var(--lampe)); }
 html body #menue .tafel[hidden]:not(#_) { display: none !important; }
+html body #menue a.knopf:not(#_) { display: grid; place-items: center; text-decoration: none; }
+html body #menue .knopf-paar .matt:not(#_) { display: grid; place-content: center; text-align: center; line-height: 1.15; }
+html body #menue .knopf-paar .matt small { display: block; font-size: 12px; }
+html body #menue .knopf-paar > .matt:last-child { grid-column: 1 / -1; }
