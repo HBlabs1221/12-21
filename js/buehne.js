@@ -1,6 +1,6 @@
-import { kreuzerNah } from "./kampf.js?v=220";
-import { zahl } from "./format.js?v=220";
-import { grossVorladen } from "./gross.js?v=220";
+import { kreuzerNah } from "./kampf.js?v=221";
+import { zahl } from "./format.js?v=221";
+import { grossVorladen } from "./gross.js?v=221";
 
 let rahmen = null, letzte = 0, voraus = 0, begonnen = false, startFertig;
 export const nachStart = new Promise((ok) => (startFertig = ok));
@@ -28,7 +28,7 @@ export function buehneStarten(szene, fertig) {
     rahmen.title = "Kampf";
     rahmen.tabIndex = -1;
     rahmen.setAttribute("aria-hidden", "true");
-    rahmen.src = "buehne/index.html?v=220";
+    rahmen.src = "buehne/index.html?v=221";
     rahmen.addEventListener("load", () => {
       const w = buehnenFenster();
       if (!w?.BUEHNE) return;
