@@ -1,0 +1,241 @@
+[
+  {
+    "id": "steinzeit",
+    "nummer": 1, "story": "Alles begann ehrlich: Ware gegen Ware. Doch schon hier tauchen erste Späh-Maschinen der Weltregierung am Horizont auf.",
+    "staerke": 1,
+    "name": "Steinzeit & Tauschhandel",
+    "farben": {
+      "haupt": "#8B5A2B",
+      "zweit": "#E8D5A8",
+      "akzent": "#E8781E",
+      "symbol": "#6f7780"
+    },
+    "waehrung": {
+      "id": "feuerstein",
+      "name": "Feuerstein",
+      "btcProStueck": 1e-08
+    },
+    "verdienKnopf": "Feuerstein sammeln",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "muscheln",
+    "nummer": 2, "story": "Metalle machen Handel über weite Wege möglich – und wecken die Gier der ersten Machthaber.",
+    "staerke": 3,
+    "name": "Antike & Bronzezeit",
+    "farben": {
+      "haupt": "#4FA7B5",
+      "zweit": "#E3C16F",
+      "akzent": "#F2B8A8",
+      "symbol": "#F7E3D8"
+    },
+    "waehrung": {
+      "id": "muschel",
+      "name": "Kaurimuscheln",
+      "btcProStueck": 1e-07
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Kaurimuscheln sammeln",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "bronzezeit",
+    "nummer": 3, "story": "Herrscher prägen ihr eigenes Gesicht auf Münzen – und beginnen heimlich, den Edelmetallgehalt zu strecken.",
+    "staerke": 9,
+    "name": "Münzprägung & Imperien",
+    "farben": {
+      "haupt": "#C26A2E",
+      "zweit": "#E8C9A0",
+      "akzent": "#2F4FA0",
+      "symbol": "#C6CDD4"
+    },
+    "waehrung": {
+      "id": "schekel",
+      "name": "Bronzebarren",
+      "btcProStueck": 1e-06
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Bronzebarren verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "muenzen",
+    "nummer": 4, "story": "Zünfte und Händler bauen erste Handelsnetze auf, während Zölle und Abgaben die Bürger drücken.",
+    "staerke": 27,
+    "name": "Mittelalter & Gilden",
+    "farben": {
+      "haupt": "#7C8B3A",
+      "zweit": "#F2E2B0",
+      "akzent": "#8E2D4A",
+      "symbol": "#F2B632"
+    },
+    "waehrung": {
+      "id": "stater",
+      "name": "Silbermünzen",
+      "btcProStueck": 1e-05
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Silbermünzen prägen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "rom",
+    "nummer": 5, "story": "Papier-Schuldscheine ersetzen schweres Gold. Bald wird mehr versprochen, als im Tresor liegt.",
+    "staerke": 81,
+    "name": "Renaissance & Wechselbriefe",
+    "farben": {
+      "haupt": "#7B2A6B",
+      "zweit": "#F1EEE6",
+      "akzent": "#D9A526",
+      "symbol": "#C6CDD4"
+    },
+    "waehrung": {
+      "id": "rom-geld",
+      "name": "Denar",
+      "btcProStueck": 0.0001
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Denare verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "mittelalter",
+    "nummer": 6, "story": "Fabriken und Eisenbahnen beschleunigen die Welt – doch Zentralbanken übernehmen still die Kontrolle über den Kredit.",
+    "staerke": 243,
+    "name": "Industrielle Revolution",
+    "farben": {
+      "haupt": "#A63A32",
+      "zweit": "#E9E2D6",
+      "akzent": "#3E7CB1",
+      "symbol": "#8A8D91"
+    },
+    "waehrung": {
+      "id": "mittelalter-geld",
+      "name": "Pfennig",
+      "btcProStueck": 0.001
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Pfennige verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "banken",
+    "nummer": 7, "story": "Kriege werden auf Pump finanziert. Schritt für Schritt wird die Bindung an echtes Gold gekappt.",
+    "staerke": 729,
+    "name": "Goldstandard-Bruch (1914–1971)",
+    "farben": {
+      "haupt": "#25355E",
+      "zweit": "#EFE3C2",
+      "akzent": "#B3342E",
+      "symbol": "#EFE3C2"
+    },
+    "waehrung": {
+      "id": "banken-geld",
+      "name": "Banknoten",
+      "btcProStueck": 0.01
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Banknoten verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "entdeckungen",
+    "nummer": 8, "story": "Geld entsteht per Knopfdruck aus dem Nichts. Die Schere zwischen Arbeit und Vermögen reißt unaufhaltsam auf.",
+    "staerke": 2187,
+    "name": "Fiat-Ära & Gelddruck",
+    "farben": {
+      "haupt": "#1E8C93",
+      "zweit": "#E8DCC4",
+      "akzent": "#7A4B26",
+      "symbol": "#C6CDD4"
+    },
+    "waehrung": {
+      "id": "entdeckungen-geld",
+      "name": "US-Dollar",
+      "btcProStueck": 0.1
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "US-Dollar verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "aktien",
+    "nummer": 9, "story": "Immer größere Rettungspakete halten das System künstlich am Leben – die Zeitlinie beginnt gefährlich zu flackern.",
+    "staerke": 6561,
+    "name": "Globale Schuldenblase",
+    "farben": {
+      "haupt": "#2E7D4F",
+      "zweit": "#F0EAD6",
+      "akzent": "#B8892B",
+      "symbol": "#F0EAD6"
+    },
+    "waehrung": {
+      "id": "aktien-geld",
+      "name": "Aktienanteile",
+      "btcProStueck": 1.0
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Aktienanteile verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "industrie",
+    "nummer": 10, "story": "Jede Transaktion wird programmiert und zensiert, dein Geld läuft ab. Wer nicht gehorcht, wird per Klick abgeschaltet.",
+    "staerke": 19683,
+    "name": "Überwachungs-Währung (CBDC)",
+    "farben": {
+      "haupt": "#5F6B76",
+      "zweit": "#D8D2C8",
+      "akzent": "#E8751A",
+      "symbol": "#F2B632"
+    },
+    "waehrung": {
+      "id": "industrie-geld",
+      "name": "Kontroll-Credits",
+      "btcProStueck": 10.0
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Kontroll-Credits verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "fiat",
+    "nummer": 11, "story": "Hier zündete die Weltregierung um 12:21 Uhr ihre Zeitwaffe, um das Fiat-Monopol ewig einzufrieren. Die Kampfmaschinen überrennen die Städte.",
+    "staerke": 59049,
+    "name": "Der 12:21-Kollaps",
+    "farben": {
+      "haupt": "#3FA34D",
+      "zweit": "#D8DCE0",
+      "akzent": "#3C6FB5",
+      "symbol": "#3FA34D"
+    },
+    "waehrung": {
+      "id": "fiat-geld",
+      "name": "Riss-Fragmente",
+      "btcProStueck": 100.0
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Riss-Fragmente verdienen",
+    "klickGrundwert": 1
+  },
+  {
+    "id": "digital",
+    "nummer": 12, "story": "Dein Mech steht vor dem Wächter der alten Ordnung. Besiege den Boss von Zeitalter 12, aktiviere die Mining-Farm im Bunker und öffne den ersten Zeitsprung!",
+    "staerke": 177147,
+    "name": "Genesis-Widerstand",
+    "farben": {
+      "haupt": "#0F1230",
+      "zweit": "#1FE3E3",
+      "akzent": "#A24BFF",
+      "symbol": "#F7931A"
+    },
+    "waehrung": {
+      "id": "digital-geld",
+      "name": "Stablecoin",
+      "btcProStueck": 1000.0
+    },
+    "umtauschVonVorher": 0.2,
+    "verdienKnopf": "Stablecoins verdienen",
+    "klickGrundwert": 1
+  }
+]

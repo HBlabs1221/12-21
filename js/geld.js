@@ -1,0 +1,80 @@
+export const GELD_JE_ZEITALTER = Math.pow(1.25, 10);
+export const geldFaktor = (nr) => Math.pow(GELD_JE_ZEITALTER, Math.max(1, nr) - 1);
+
+const mal = (o, felder, f) => ({ ...o, ...Object.fromEntries(felder.map((k) => [k, o[k] * f])) });
+const runden = (x) => (x >= 100 ? Math.round(x) : x);
+
+export function geldDaten(daten) {
+  const jeNr = (bauen) => {
+    const fertig = {};
+    return (nr) => (fertig[nr] = fertig[nr] || bauen(geldFaktor(nr)));
+  };
+  for (const z of daten.zeitalter) {
+    const f = geldFaktor(z.nummer), g = daten.gegner[z.id];
+    z.waehrung.btcProStueck /= f;
+    for (const x of [...Object.values(g.typen), g.boss]) x.beute = runden(x.beute * f);
+  }
+  const h = daten.haushalt, fa = daten.farm;
+  daten.haushaltIn = jeNr((f) => ({
+    ...h,
+    zinsStufen: h.zinsStufen.map((s) => mal(s, ["ab"], f)),
+    firma: mal(h.firma, ["gruenden", "ausbauGrund", "einkommenJeStufeProMinute"], f),
+    jobs: Object.fromEntries(Object.entries(h.jobs).map(([id, j]) => [id, mal(j, ["gehaltProMinute", "rechnungProStunde"], f)])),
+    aussehen: h.aussehen.map((a) => mal(a, ["preis"], f)),
+  }));
+  daten.farmIn = jeNr((f) => ({
+    ...fa,
+    farm: {
+      ...fa.farm,
+      rechner: fa.farm.rechner.map((r) => mal(r, ["preis"], f)),
+      teilKosten: mal(fa.farm.teilKosten, ["grund"], f),
+      energie: fa.farm.energie.map((e) => mal(e, ["kauf", "preisJeWattStunde"], f)),
+    },
+  }));
+  return daten;
+}
+
+export function geldUmstellen(seite, zeitalter) {
+  if (!seite || seite.geldV) return seite;
+  const nr = (zeitalter.find((z) => z.id === seite.zeitalter) || zeitalter[0]).nummer, f = geldFaktor(nr);
+  for (const z of zeitalter) if (seite.waehrungen[z.waehrung.id]) seite.waehrungen[z.waehrung.id] *= geldFaktor(z.nummer);
+  if (seite.kampf && seite.kampf.rate) seite.kampf.rate *= f;
+  if (seite.haushalt && seite.haushalt.schulden) seite.haushalt.schulden *= f;
+  for (const p of (seite.trading && seite.trading.positionen) || []) p.einsatz *= f;
+  seite.geldV = 2;
+  return seite;
+}
+
+export function abwehrErstatten(seite, waehrungId) {
+  for (const id of ["block", "ausweichen"]) {
+    const n = seite.upgrades[id] || 0;
+    if (n) seite.waehrungen[waehrungId] = (seite.waehrungen[waehrungId] || 0) + (200 * (Math.pow(1.25, n) - 1)) / 0.25;
+    delete seite.upgrades[id];
+  }
+}
+
+export function zeitalterWechseln(seite, alt, neu, besiegt) {
+  const merker = (seite.zaKampf = seite.zaKampf || {});
+  merker[alt.nummer] = seite.kampf;
+  if (alt.waehrung.id !== neu.waehrung.id) umtauschen(seite, alt.waehrung.id, neu.waehrung.id, 1);
+  seite.zeitalter = neu.id;
+  seite.kampf = merker[neu.nummer] || { index: 0, rate: 0, raten: {}, stufe: besiegt ? 99 : 1, welle: 1, bossWartet: besiegt };
+  delete merker[neu.nummer];
+}
+
+export function umtauschen(seite, altId, neuId, kurs) {
+  const getauscht = (seite.waehrungen[altId] || 0) * kurs;
+  seite.waehrungen[altId] = 0;
+  seite.waehrungen[neuId] = (seite.waehrungen[neuId] || 0) + getauscht;
+  if (seite.haushalt) seite.haushalt.schulden = (seite.haushalt.schulden || 0) * kurs;
+  for (const p of (seite.trading && seite.trading.positionen) || []) p.einsatz *= kurs;
+  if (altId !== neuId) seite.bestTempo = 0;
+  return getauscht;
+}
+
+export function zurueckAufAnfang(seite, altId, start) {
+  if (altId !== start.waehrung.id) umtauschen(seite, altId, start.waehrung.id, 1);
+  seite.zeitalter = start.id;
+  delete seite.zaKampf;
+  seite.kampf = { index: 0, rate: 0, raten: {}, stufe: 1, welle: 1 };
+}

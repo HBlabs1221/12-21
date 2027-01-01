@@ -1,0 +1,42 @@
+
+function einheit(stufe) {
+  if (stufe <= 4) return "KMBT"[stufe - 1];
+  const j = stufe - 5;
+  return String.fromCharCode(97 + (Math.floor(j / 26) % 26)) + String.fromCharCode(97 + (j % 26));
+}
+
+export function zahl(wert) {
+  const n = Number.isFinite(wert) ? wert : 0;
+  if (n < 0) return "-" + zahl(-n);
+  if (n >= 1000) {
+    let stufe = Math.floor(Math.log10(n) / 3);
+    let v = n / Math.pow(1000, stufe);
+    if (v < 1) {
+      stufe -= 1;
+      v = n / Math.pow(1000, stufe);
+    }
+    if (Math.round(v * 100) >= 100000) {
+      stufe += 1;
+      v = n / Math.pow(1000, stufe);
+    }
+    return v.toLocaleString("de-DE", { maximumFractionDigits: 2 }) + einheit(stufe);
+  }
+  if (n >= 100) return Math.floor(n).toLocaleString("de-DE");
+  return n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
+}
+
+export function btc(wert) {
+  const n = Number.isFinite(wert) ? wert : 0;
+  const stellen = n >= 1 ? 4 : n >= 0.001 ? 6 : 8;
+  return n.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+}
+
+export function dauer(sekunden) {
+  const s = Math.max(0, Math.floor(sekunden));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sek = String(s % 60).padStart(2, "0");
+  if (h > 0) return `${h} Std. ${String(m).padStart(2, "0")} Min. ${sek} Sek.`;
+  if (m > 0) return `${m} Min. ${sek} Sek.`;
+  return `${s % 60} Sek.`;
+}

@@ -1,0 +1,810 @@
+{
+ "steinzeit": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Fell-Dieb",
+     "boese": "Späher"
+    },
+    "leben": 10,
+    "schaden": 1,
+    "beute": 3,
+    "xp": 1
+   },
+   "normal": {
+    "name": {
+     "gut": "Höhlen-Dieb",
+     "boese": "Stammes-Wächter"
+    },
+    "leben": 20,
+    "schaden": 2,
+    "beute": 8,
+    "xp": 2
+   },
+   "elite": {
+    "name": {
+     "gut": "Panzer-Dieb",
+     "boese": "Schock-Wächter"
+    },
+    "leben": 40,
+    "schaden": 4,
+    "beute": 20,
+    "xp": 5
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Alpha-Schamane",
+    "boese": "Alpha-Schamane"
+   },
+   "leben": 100,
+   "schaden": 4,
+   "beute": 150,
+   "xp": 20,
+   "naechstesZeitalter": "muscheln",
+   "faehigkeiten": [
+    {
+     "id": "feuer",
+     "art": "wut",
+     "wert": 0.5,
+     "alle": 8,
+     "dauer": 3,
+     "text": "Der Alpha-Schamane schleudert Feuer: mehr Schaden!"
+    }
+   ]
+  }
+ },
+ "muscheln": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Hühnerdieb",
+     "boese": "Feldwache"
+    },
+    "leben": 67,
+    "schaden": 7,
+    "beute": 1,
+    "xp": 3
+   },
+   "normal": {
+    "name": {
+     "gut": "Muschel-Räuber",
+     "boese": "Dorfwächter"
+    },
+    "leben": 133,
+    "schaden": 10,
+    "beute": 2,
+    "xp": 5
+   },
+   "elite": {
+    "name": {
+     "gut": "Ochsen-Räuber",
+     "boese": "Stier-Wächter"
+    },
+    "leben": 233,
+    "schaden": 17,
+    "beute": 5,
+    "xp": 10
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Muschel-König",
+    "boese": "Muschel-König"
+   },
+   "leben": 667,
+   "schaden": 27,
+   "beute": 40,
+   "xp": 60,
+   "naechstesZeitalter": "bronzezeit",
+   "faehigkeiten": [
+    {
+     "id": "flink",
+     "art": "schild",
+     "wert": 0.5,
+     "alle": 8,
+     "dauer": 3,
+     "text": "Der Muschel-König weicht flink aus: halber Schaden!"
+    }
+   ]
+  }
+ },
+ "bronzezeit": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Kamel-Dieb",
+     "boese": "Torwache"
+    },
+    "leben": 667,
+    "schaden": 56,
+    "beute": 1,
+    "xp": 8
+   },
+   "normal": {
+    "name": {
+     "gut": "Karawanen-Räuber",
+     "boese": "Tempelwächter"
+    },
+    "leben": 1222,
+    "schaden": 89,
+    "beute": 2,
+    "xp": 14
+   },
+   "elite": {
+    "name": {
+     "gut": "Bronze-Räuber",
+     "boese": "Laser-Hauptmann"
+    },
+    "leben": 2222,
+    "schaden": 133,
+    "beute": 5,
+    "xp": 25
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Bronze-Pharao",
+    "boese": "Bronze-Pharao"
+   },
+   "leben": 7778,
+   "schaden": 244,
+   "beute": 40,
+   "xp": 150,
+   "naechstesZeitalter": "muenzen",
+   "faehigkeiten": [
+    {
+     "id": "gesetz",
+     "art": "betaeuben",
+     "wert": 0,
+     "alle": 9,
+     "dauer": 1,
+     "text": "Der Bronze-Pharao verkündet ein Gesetz: du bist 1 Sekunde betäubt!"
+    }
+   ]
+  }
+ },
+ "muenzen": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Taschendieb",
+     "boese": "Marktwache"
+    },
+    "leben": 6667,
+    "schaden": 519,
+    "beute": 1,
+    "xp": 20
+   },
+   "normal": {
+    "name": {
+     "gut": "Münzfälscher",
+     "boese": "Münzwächter"
+    },
+    "leben": 12222,
+    "schaden": 815,
+    "beute": 2,
+    "xp": 35
+   },
+   "elite": {
+    "name": {
+     "gut": "Gold-Schwindler",
+     "boese": "Schatz-Hüter"
+    },
+    "leben": 22222,
+    "schaden": 1259,
+    "beute": 5,
+    "xp": 60
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Münz-Tyrann",
+    "boese": "Münz-Tyrann"
+   },
+   "leben": 77778,
+   "schaden": 2222,
+   "beute": 40,
+   "xp": 400,
+   "naechstesZeitalter": "rom",
+   "faehigkeiten": []
+  }
+ },
+ "rom": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Straßendieb",
+     "boese": "Legionär"
+    },
+    "leben": 66667,
+    "schaden": 4815,
+    "beute": 1,
+    "xp": 50
+   },
+   "normal": {
+    "name": {
+     "gut": "Straßenräuber",
+     "boese": "Zenturio"
+    },
+    "leben": 122222,
+    "schaden": 7654,
+    "beute": 2,
+    "xp": 88
+   },
+   "elite": {
+    "name": {
+     "gut": "Gladiator-Räuber",
+     "boese": "Prätorianer"
+    },
+    "leben": 222222,
+    "schaden": 11728,
+    "beute": 5,
+    "xp": 150
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Imperator",
+    "boese": "Imperator"
+   },
+   "leben": 777778,
+   "schaden": 20741,
+   "beute": 40,
+   "xp": 1000,
+   "naechstesZeitalter": "mittelalter",
+   "faehigkeiten": [
+    {
+     "id": "legion",
+     "art": "wut",
+     "wert": 0.6,
+     "alle": 8,
+     "dauer": 3,
+     "text": "Der Imperator ruft die Legion: mehr Schaden!"
+    },
+    {
+     "id": "lorbeer",
+     "art": "heilen",
+     "wert": 0.08,
+     "alle": 10,
+     "dauer": 0,
+     "text": "Der Imperator setzt den Lorbeer auf und heilt sich!"
+    }
+   ]
+  }
+ },
+ "mittelalter": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Beutelschneider",
+     "boese": "Torwache"
+    },
+    "leben": 666667,
+    "schaden": 44856,
+    "beute": 1,
+    "xp": 125
+   },
+   "normal": {
+    "name": {
+     "gut": "Wegelagerer",
+     "boese": "Burgwache"
+    },
+    "leben": 1222222,
+    "schaden": 71605,
+    "beute": 2,
+    "xp": 220
+   },
+   "elite": {
+    "name": {
+     "gut": "Ritter-Räuber",
+     "boese": "Ritter"
+    },
+    "leben": 2222222,
+    "schaden": 109465,
+    "beute": 5,
+    "xp": 375
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Raubritter-Fürst",
+    "boese": "Raubritter-Fürst"
+   },
+   "leben": 7777778,
+   "schaden": 193416,
+   "beute": 40,
+   "xp": 2500,
+   "naechstesZeitalter": "banken",
+   "faehigkeiten": [
+    {
+     "id": "ansturm",
+     "art": "wut",
+     "wert": 0.7,
+     "alle": 7,
+     "dauer": 3,
+     "text": "Der Raubritter-Fürst stürmt an: mehr Schaden!"
+    },
+    {
+     "id": "pfeilhagel",
+     "art": "betaeuben",
+     "wert": 0,
+     "alle": 10,
+     "dauer": 1,
+     "text": "Raketenhagel: du bist 1 Sekunde betäubt!"
+    }
+   ]
+  }
+ },
+ "banken": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Schein-Dieb",
+     "boese": "Schalterwache"
+    },
+    "leben": 6666667,
+    "schaden": 418381,
+    "beute": 1,
+    "xp": 312
+   },
+   "normal": {
+    "name": {
+     "gut": "Wechsel-Fälscher",
+     "boese": "Bankwächter"
+    },
+    "leben": 12222222,
+    "schaden": 668038,
+    "beute": 2,
+    "xp": 550
+   },
+   "elite": {
+    "name": {
+     "gut": "Tresor-Knacker",
+     "boese": "Tresor-Vogt"
+    },
+    "leben": 22222222,
+    "schaden": 1021948,
+    "beute": 5,
+    "xp": 938
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Großbankier",
+    "boese": "Großbankier"
+   },
+   "leben": 77777778,
+   "schaden": 1805213,
+   "beute": 40,
+   "xp": 6250,
+   "naechstesZeitalter": "entdeckungen",
+   "faehigkeiten": [
+    {
+     "id": "kredit",
+     "art": "heilen",
+     "wert": 0.1,
+     "alle": 8,
+     "dauer": 0,
+     "text": "Der Großbankier nimmt einen Kredit auf und heilt sich!"
+    },
+    {
+     "id": "tresor",
+     "art": "schild",
+     "wert": 0.5,
+     "alle": 10,
+     "dauer": 3,
+     "text": "Der Großbankier verschanzt sich im Tresor: halber Schaden!"
+    }
+   ]
+  }
+ },
+ "entdeckungen": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Schiffsjungen-Dieb",
+     "boese": "Hafenwache"
+    },
+    "leben": 66666667,
+    "schaden": 3904893,
+    "beute": 1,
+    "xp": 780
+   },
+   "normal": {
+    "name": {
+     "gut": "Pirat",
+     "boese": "Marinesoldat"
+    },
+    "leben": 122222222,
+    "schaden": 6236854,
+    "beute": 2,
+    "xp": 1375
+   },
+   "elite": {
+    "name": {
+     "gut": "Enterhaken-Pirat",
+     "boese": "Kanonier"
+    },
+    "leben": 222222222,
+    "schaden": 9538180,
+    "beute": 5,
+    "xp": 2345
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Piraten-Admiral",
+    "boese": "Piraten-Admiral"
+   },
+   "leben": 777777778,
+   "schaden": 16849566,
+   "beute": 40,
+   "xp": 15625,
+   "naechstesZeitalter": "aktien",
+   "faehigkeiten": [
+    {
+     "id": "betaeuben",
+     "art": "betaeuben",
+     "wert": 0,
+     "alle": 7,
+     "dauer": 1,
+     "text": "Der Piraten-Admiral betäubt dich kurz!"
+    },
+    {
+     "id": "rum",
+     "art": "heilen",
+     "wert": 0.08,
+     "alle": 10,
+     "dauer": 0,
+     "text": "Der Piraten-Admiral trinkt Rum und heilt sich!"
+    }
+   ]
+  }
+ },
+ "aktien": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Börsen-Dieb",
+     "boese": "Börsendiener"
+    },
+    "leben": 666666667,
+    "schaden": 36442615,
+    "beute": 1,
+    "xp": 1950
+   },
+   "normal": {
+    "name": {
+     "gut": "Börsenschwindler",
+     "boese": "Aufseher"
+    },
+    "leben": 1222222222,
+    "schaden": 58207590,
+    "beute": 2,
+    "xp": 3438
+   },
+   "elite": {
+    "name": {
+     "gut": "Bilanz-Fälscher",
+     "boese": "Prüfer"
+    },
+    "leben": 2222222222,
+    "schaden": 89026063,
+    "beute": 5,
+    "xp": 5862
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Börsen-Baron",
+    "boese": "Börsen-Baron"
+   },
+   "leben": 7777777778,
+   "schaden": 157262612,
+   "beute": 40,
+   "xp": 39062,
+   "naechstesZeitalter": "industrie",
+   "faehigkeiten": [
+    {
+     "id": "blase",
+     "art": "wut",
+     "wert": 0.8,
+     "alle": 8,
+     "dauer": 3,
+     "text": "Der Börsen-Baron bläht die Blase auf: mehr Schaden!"
+    },
+    {
+     "id": "flucht",
+     "art": "schild",
+     "wert": 0.5,
+     "alle": 9,
+     "dauer": 3,
+     "text": "Der Börsen-Baron flieht: halber Schaden!"
+    }
+   ]
+  }
+ },
+ "industrie": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Kohle-Dieb",
+     "boese": "Pförtner"
+    },
+    "leben": 6666666667,
+    "schaden": 340141239,
+    "beute": 1,
+    "xp": 4875
+   },
+   "normal": {
+    "name": {
+     "gut": "Fabrik-Saboteur",
+     "boese": "Werkschutz"
+    },
+    "leben": 12222222222,
+    "schaden": 543260682,
+    "beute": 2,
+    "xp": 8595
+   },
+   "elite": {
+    "name": {
+     "gut": "Dampf-Gauner",
+     "boese": "Vorarbeiter-Wächter"
+    },
+    "leben": 22222222222,
+    "schaden": 830920083,
+    "beute": 5,
+    "xp": 14655
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Stahl-Magnat",
+    "boese": "Stahl-Magnat"
+   },
+   "leben": 77777777778,
+   "schaden": 1467764060,
+   "beute": 40,
+   "xp": 97655,
+   "naechstesZeitalter": "fiat",
+   "faehigkeiten": [
+    {
+     "id": "monopol",
+     "art": "schild",
+     "wert": 0.5,
+     "alle": 8,
+     "dauer": 3,
+     "text": "Der Stahl-Magnat baut ein Monopol: halber Schaden!"
+    },
+    {
+     "id": "oel",
+     "art": "heilen",
+     "wert": 0.1,
+     "alle": 9,
+     "dauer": 0,
+     "text": "Der Stahl-Magnat pumpt Öl und heilt sich!"
+    }
+   ]
+  }
+ },
+ "fiat": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Taschendieb",
+     "boese": "Wachmann"
+    },
+    "leben": 66666666667,
+    "schaden": 3174651561,
+    "beute": 1,
+    "xp": 12188
+   },
+   "normal": {
+    "name": {
+     "gut": "Bankräuber",
+     "boese": "Sicherheitsdienst"
+    },
+    "leben": 122222222222,
+    "schaden": 5070365290,
+    "beute": 2,
+    "xp": 21488
+   },
+   "elite": {
+    "name": {
+     "gut": "Panzerknacker",
+     "boese": "Tresor-Wächter"
+    },
+    "leben": 222222222222,
+    "schaden": 7755254111,
+    "beute": 5,
+    "xp": 36638
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Zentralbank-Chef",
+    "boese": "Zentralbank-Chef"
+   },
+   "leben": 777777777778,
+   "schaden": 13699131230,
+   "beute": 40,
+   "xp": 244138,
+   "naechstesZeitalter": "digital",
+   "faehigkeiten": [
+    {
+     "id": "schock",
+     "art": "betaeuben",
+     "wert": 0,
+     "alle": 8,
+     "dauer": 1,
+     "text": "Geld-Schock: du bist 1 Sekunde betäubt!"
+    },
+    {
+     "id": "druckerpresse",
+     "art": "heilen",
+     "wert": 0.12,
+     "alle": 10,
+     "dauer": 0,
+     "text": "Der Zentralbank-Chef druckt Geld und heilt sich!"
+    }
+   ]
+  }
+ },
+ "digital": {
+  "reihenfolge": [
+   "schwach",
+   "schwach",
+   "normal",
+   "normal",
+   "elite"
+  ],
+  "typen": {
+   "schwach": {
+    "name": {
+     "gut": "Skript-Kiddie",
+     "boese": "Firewall-Wächter"
+    },
+    "leben": 666666666667,
+    "schaden": 29630194133,
+    "beute": 1,
+    "xp": 30470
+   },
+   "normal": {
+    "name": {
+     "gut": "Hacker",
+     "boese": "Security-Profi"
+    },
+    "leben": 1222222222222,
+    "schaden": 47323409372,
+    "beute": 2,
+    "xp": 53720
+   },
+   "elite": {
+    "name": {
+     "gut": "Elite-Hacker",
+     "boese": "Cyber-Security-Chef"
+    },
+    "leben": 2222222222222,
+    "schaden": 72382258802,
+    "beute": 5,
+    "xp": 91595
+   }
+  },
+  "boss": {
+   "name": {
+    "gut": "Krypto-Overlord",
+    "boese": "Krypto-Overlord"
+   },
+   "leben": 7777777777778,
+   "schaden": 127858783948,
+   "beute": 40,
+   "xp": 610345,
+   "naechstesZeitalter": null,
+   "endboss": true,
+   "faehigkeiten": [
+    {
+     "id": "hack",
+     "art": "betaeuben",
+     "wert": 0,
+     "alle": 7,
+     "dauer": 1,
+     "text": "Der Krypto-Overlord hackt dich: du setzt aus!"
+    },
+    {
+     "id": "halving",
+     "art": "wut",
+     "wert": 1,
+     "alle": 9,
+     "dauer": 3,
+     "text": "Halving! Der Overlord macht doppelten Schaden!"
+    },
+    {
+     "id": "blockchain",
+     "art": "heilen",
+     "wert": 0.1,
+     "alle": 11,
+     "dauer": 0,
+     "text": "Der Overlord repariert die Blockchain und heilt sich!"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "maxBtc": 21000000,
+ "knappheit": {
+  "hoch": 3,
+  "mindestens": 0.001
+ },
+ "upgrade": {
+  "maxStufe": 10,
+  "grundPreis": 5e-7,
+  "faktor": 2.6,
+  "bonusProStufe": 0.5
+ },
+ "rueckfluss": {
+  "anteilProStunde": 0.05
+ },
+ "haendler": [
+  {
+   "id": "schmied",
+   "ab": 1,
+   "name": {
+    "gut": "Schmied",
+    "boese": "Hehler"
+   },
+   "text": "Verbessert Waffe, Munitionsbehälter und Set-Teile dauerhaft (bis Stufe 10 × Zeitalter).",
+   "plaetze": [
+    "waffe",
+    "schild",
+    "set-helm",
+    "set-ruestung",
+    "set-handschuhe",
+    "set-hose",
+    "set-stiefel",
+    "set-waffe",
+    "set-schild",
+    "set-guertel",
+    "set-amulett",
+    "set-ring1",
+    "set-ring2",
+    "set-ohrringe"
+   ]
+  },
+  {
+   "id": "gerber",
+   "ab": 1,
+   "name": {
+    "gut": "Gerber",
+    "boese": "Lederdieb"
+   },
+   "text": "Verbessert deine Rüstung dauerhaft.",
+   "plaetze": [
+    "helm",
+    "ruestung",
+    "handschuhe",
+    "hose",
+    "stiefel"
+   ]
+  },
+  {
+   "id": "goldschmied",
+   "ab": 1,
+   "name": {
+    "gut": "Goldschmied",
+    "boese": "Juwelendieb"
+   },
+   "text": "Verbessert Gürtel, Amulett, Ringe und Ohrringe dauerhaft.",
+   "plaetze": [
+    "guertel",
+    "amulett",
+    "ring1",
+    "ring2",
+    "ohrringe"
+   ]
+  }
+ ]
+}

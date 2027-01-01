@@ -1,0 +1,878 @@
+{
+ "spielName": "12:21",
+ "startZeitalter": "steinzeit",
+ "offline": {
+  "maxStunden": 24,
+  "anteil": 1,
+  "abSekunden": 10,
+  "meldungAbSekunden": 900
+ },
+ "login": {
+  "geldMin": 75,
+  "btcMin": 0.001,
+  "ersatzGeld": 10,
+  "tage": [
+   {
+    "geld": 30
+   },
+   {
+    "geld": 45
+   },
+   {
+    "geld": 60
+   },
+   {
+    "plaene": 1
+   },
+   {
+    "plaene": 1
+   },
+   {
+    "plaene": 2
+   },
+   {
+    "schluessel": 1
+   },
+   {
+    "schluessel": 2
+   },
+   {
+    "schluessel": 3
+   },
+   {
+    "geld": 60
+   },
+   {
+    "geld": 60
+   },
+   {
+    "geld": 240,
+    "plaene": 2,
+    "btcStunden": 12
+   }
+  ]
+ },
+ "taeglich": {
+  "schluessel": 3,
+  "truhe": {
+   "geld": 120,
+   "plaene": 1,
+   "btcStunden": 2
+  },
+  "drohne": {
+   "minuten": [
+    15,
+    30
+   ],
+   "sekunden": 18,
+   "treffer": 3,
+   "mal": [
+    10,
+    50
+   ],
+   "minutenJeMal": 0.2,
+   "schluessel": 0.25,
+   "bauplan": 0.1
+  },
+  "blitz": {
+   "minuten": 5,
+   "ziel": 30,
+   "lohn": {
+    "schluessel": 1,
+    "plaene": 1
+   }
+  },
+  "aufgaben": [
+   {
+    "id": "gegner",
+    "art": "gegner",
+    "ziel": 100,
+    "text": "Besiege 100 Gegner"
+   },
+   {
+    "id": "elite",
+    "art": "elite",
+    "ziel": 5,
+    "text": "Besiege 5 Elite-Gegner (Level 5, 10, 15 …; vor dem Boss zählen 8 Gegner wie einer)"
+   },
+   {
+    "id": "minuten",
+    "art": "minuten",
+    "ziel": 12,
+    "text": "Spiele 12 Minuten"
+   },
+   {
+    "id": "login",
+    "art": "login",
+    "ziel": 1,
+    "text": "Hole die Login-Belohnung ab"
+   },
+   {
+    "id": "energie",
+    "art": "energie",
+    "ziel": 1,
+    "text": "Erreiche einen Energie-Schub"
+   },
+   {
+    "id": "blitz",
+    "art": "blitz",
+    "ziel": 1,
+    "text": "Schaffe einen Blitz-Auftrag"
+   },
+   {
+    "id": "upgrades",
+    "art": "upgrades",
+    "ziel": 3,
+    "wenn": "upgrades",
+    "text": "Kaufe 3 Upgrades"
+   },
+   {
+    "id": "mech",
+    "art": "mech",
+    "ziel": 3,
+    "wenn": "mech",
+    "text": "Baue 3 Mech-Level aus"
+   },
+   {
+    "id": "forschung",
+    "art": "forschung",
+    "ziel": 1,
+    "wenn": "forschung",
+    "text": "Erforsche 1 Stufe im Tech-Baum"
+   },
+   {
+    "id": "dungeon",
+    "art": "dungeon",
+    "ziel": 1,
+    "wenn": "dungeon",
+    "text": "Gewinne 1 Dungeon"
+   },
+   {
+    "id": "gegner2",
+    "art": "gegner",
+    "ziel": 300,
+    "ersatz": true,
+    "text": "Besiege 300 Gegner"
+   },
+   {
+    "id": "elite2",
+    "art": "elite",
+    "ziel": 12,
+    "ersatz": true,
+    "text": "Besiege 12 Elite-Gegner (vor dem Boss zählen 8 Gegner wie einer)"
+   },
+   {
+    "id": "minuten2",
+    "art": "minuten",
+    "ziel": 24,
+    "ersatz": true,
+    "text": "Spiele 24 Minuten"
+   },
+   {
+    "id": "gegner3",
+    "art": "gegner",
+    "ziel": 600,
+    "ersatz": true,
+    "text": "Besiege 600 Gegner"
+   },
+   {
+    "id": "elite3",
+    "art": "elite",
+    "ziel": 24,
+    "ersatz": true,
+    "text": "Besiege 24 Elite-Gegner (vor dem Boss zählen 8 Gegner wie einer)"
+   },
+   {
+    "id": "minuten3",
+    "art": "minuten",
+    "ziel": 36,
+    "ersatz": true,
+    "text": "Spiele 36 Minuten"
+   }
+  ]
+ },
+ "erfolge": {
+  "jeStufe": 0.01,
+  "liste": [
+   {
+    "id": "gegner",
+    "name": "Gegner besiegt",
+    "art": "geld",
+    "ziele": [
+     1000,
+     10000,
+     50000,
+     150000,
+     300000,
+     500000,
+     800000,
+     1200000,
+     1700000,
+     2300000,
+     3000000,
+     4000000
+    ]
+   },
+   {
+    "id": "tech",
+    "name": "Stufen im Tech-Baum",
+    "art": "btc",
+    "ziele": [
+     11,
+     44,
+     99,
+     176,
+     275,
+     396,
+     539,
+     704,
+     891,
+     1100,
+     1331,
+     1584
+    ]
+   },
+   {
+    "id": "plaene",
+    "name": "Baupläne für Mech und Tech-Baum",
+    "art": "btc",
+    "ziele": [
+     20,
+     30,
+     45,
+     60,
+     80,
+     100,
+     125,
+     150,
+     180,
+     210,
+     245,
+     276
+    ]
+   },
+   {
+    "id": "drohne",
+    "name": "Drohnen-Level",
+    "art": "btc",
+    "ziele": [
+     1,
+     4,
+     9,
+     16,
+     25,
+     36,
+     49,
+     64,
+     80,
+     99,
+     120,
+     143
+    ]
+   },
+   {
+    "id": "bosse",
+    "name": "Bosse besiegt",
+    "art": "schaden",
+    "ziele": [
+     1,
+     12,
+     60,
+     200,
+     450,
+     800,
+     1300,
+     1900,
+     2600,
+     3400,
+     4300,
+     5300
+    ]
+   },
+   {
+    "id": "bauteile",
+    "name": "Bauteil-Level",
+    "art": "btc",
+    "ziele": [
+     11,
+     44,
+     99,
+     176,
+     275,
+     396,
+     539,
+     704,
+     891,
+     1100,
+     1331,
+     1584
+    ]
+   },
+   {
+    "id": "raketen",
+    "name": "Fähigkeits-Level",
+    "art": "schaden",
+    "ziele": [
+     1200,
+     1500,
+     1700,
+     1900,
+     2100,
+     2300,
+     2500,
+     2700,
+     2900,
+     3100,
+     3300,
+     3456
+    ]
+   },
+   {
+    "id": "munition",
+    "name": "Munitions-Level",
+    "art": "schaden",
+    "ziele": [
+     12,
+     60,
+     90,
+     105,
+     114,
+     119,
+     122,
+     124,
+     126,
+     128,
+     130,
+     132
+    ]
+   },
+   {
+    "id": "btc",
+    "name": "Bitcoin verdient",
+    "art": "geld",
+    "ziele": [
+     0.01,
+     0.1,
+     1,
+     10,
+     100,
+     1000,
+     10000,
+     100000,
+     1000000,
+     3000000,
+     6000000,
+     12100000
+    ]
+   },
+   {
+    "id": "zeitreisen",
+    "name": "Zeitreisen",
+    "art": "schaden",
+    "ziele": [
+     1,
+     5,
+     15,
+     30,
+     60,
+     100,
+     150,
+     200,
+     250,
+     300,
+     350,
+     400
+    ]
+   },
+   {
+    "id": "dungeons",
+    "name": "Dungeon-Siege",
+    "art": "geld",
+    "ziele": [
+     5,
+     20,
+     50,
+     100,
+     180,
+     280,
+     400,
+     550,
+     700,
+     850,
+     1000,
+     1200
+    ]
+   },
+   {
+    "id": "truhen",
+    "name": "Tages-Truhen",
+    "art": "geld",
+    "ziele": [
+     3,
+     10,
+     25,
+     45,
+     70,
+     100,
+     140,
+     180,
+     220,
+     270,
+     320,
+     365
+    ]
+   }
+  ]
+ },
+ "bauzeit": [
+  5,
+  10,
+  20,
+  40,
+  60,
+  120,
+  240,
+  480,
+  960,
+  1920,
+  3600,
+  7200
+ ],
+ "schild": {
+  "anteile": [
+   0.05,
+   0.06,
+   0.07,
+   0.08,
+   0.09,
+   0.1,
+   0.11,
+   0.12,
+   0.13,
+   0.14,
+   0.145,
+   0.15
+  ],
+  "abZeitalter": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   12
+  ],
+  "preise": [
+   5000,
+   1000000,
+   300000000,
+   5000000000,
+   30000000000,
+   500000000000,
+   8000000000000,
+   80000000000000,
+   2000000000000000,
+   20000000000000000,
+   100000000000000000,
+   100000000000000000
+  ],
+  "wartenSekunden": 2,
+  "ladenSekunden": 2
+ },
+ "drohne": {
+  "preisMal": 3,
+  "geldJeStufe": 0.01,
+  "beuteJeStufe": 0.001,
+  "plaeneJeStufe": 0.0031
+ },
+ "tech": {
+  "kosten": [
+   3000,
+   70000,
+   2000000,
+   50000000,
+   1500000000,
+   40000000000,
+   1000000000000,
+   30000000000000,
+   800000000000000,
+   50000000000000000,
+   25000000000000000000,
+   3e+21
+  ],
+  "start": [
+   3000,
+   700000,
+   20000000,
+   500000000,
+   15000000000,
+   400000000000,
+   10000000000000,
+   300000000000000,
+   8000000000000000,
+   30000000000000000,
+   100000000000000000,
+   300000000000000000
+  ]
+ },
+ "bauplaene": {
+  "quellen": {
+   "gegner": true,
+   "offline": true,
+   "level": true,
+   "boss": true,
+   "belohnung": true,
+   "dungeon": true
+  },
+  "weltNurBisDungeons": true,
+  "mechStart": 6,
+  "mechLevel": [
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "mechBoss": 3,
+  "skillLevel": [
+   15,
+   35,
+   55,
+   75,
+   95
+  ],
+  "jeStunde": 6,
+  "hoechstSekunden": 60,
+  "fehlendAnteil": 0.75,
+  "doppeltMinuten": 1,
+  "dungeonJeTag": 12,
+  "dungeonGeldJeTag": 0,
+  "teileAnteil": 0.3333
+ },
+ "speichern": {
+  "alleSekunden": 10
+ },
+ "kampf": {
+  "ueberschuss": false,
+  "gegnerLebenFaktor": 1,
+  "gegnerSchadenFaktor": 1,
+  "beuteMal": 0.19,
+  "gegnerJeZeitalter": {
+   "leben": [
+    1.1,
+    5,
+    5.5,
+    50.4,
+    187,
+    340,
+    292,
+    488,
+    792,
+    634,
+    968,
+    1460
+   ],
+   "schaden": [
+    1.15,
+    2.2,
+    1.5,
+    3.55,
+    2.33,
+    3.55,
+    5.45,
+    7.92,
+    11.9,
+    17.2,
+    24.8,
+    37.4
+   ],
+   "verlauf": {
+    "2": {
+     "leben": [
+      0.35,
+      1.2
+     ],
+     "schaden": [
+      0.25,
+      1
+     ]
+    },
+    "3": {
+     "leben": [
+      0.25,
+      3
+     ],
+     "schaden": [
+      0.25,
+      1
+     ]
+    },
+    "4": {
+     "leben": [
+      0.07,
+      1.5
+     ],
+     "schaden": [
+      0.3,
+      1
+     ]
+    }
+   },
+   "bossLeben": [
+    0.9,
+    4,
+    3.5,
+    190,
+    270,
+    650,
+    1250,
+    1500,
+    2200,
+    3200,
+    6800,
+    2300
+   ],
+   "bossSchadenMal": [
+    1.5,
+    2.6,
+    3,
+    2,
+    14.6,
+    7.53,
+    10,
+    15,
+    6,
+    6.5,
+    2.25,
+    0.55
+   ]
+  },
+  "munition": {
+   "schuss": 10,
+   "nachladenSek": 1.2
+  },
+  "grundSchaden": 2,
+  "grundLeben": 20,
+  "sekundenProSchlag": 1,
+  "wellen": {
+   "maxStufe": 99,
+   "gegnerMin": 3,
+   "gegnerMax": 6,
+   "lebenMal": 8,
+   "schadenMal": 0.5,
+   "beuteJeLevel": 6.3,
+   "eliteAnzahl": 5,
+   "eliteLebenMal": 3,
+   "eliteSchadenMal": 0.6,
+   "eliteBeuteMal": 25,
+   "eliteMax": 10,
+   "kreuzer": {
+    "leben": 2.8,
+    "schaden": 0.25,
+    "lebenAnteil": 0.857,
+    "schadenAnteil": 0.2,
+    "ersterNach": 2,
+    "abstand": 3,
+    "halt": 0.6
+   },
+   "staerkeFaktor": 1.01116,
+   "beuteFaktor": 1.02353,
+   "heilungZwischen": 0.25,
+   "zwischenBoss": {
+    "leben": 6,
+    "schaden": 1.5,
+    "beute": 2
+   }
+  },
+  "lauf": {
+   "tempo": 0.45,
+   "startAbstand": 0.42,
+   "nurFernkampf": true,
+   "fahrtSekunden": 9,
+   "dungeonFahrtSekunden": 5,
+   "standSekunden": 1,
+   "portalPause": [
+    0,
+    6
+   ],
+   "mechReichweite": 0.9,
+   "kammerReichweite": 0.5,
+   "nahHalt": 0.04,
+   "nahAbstand": 0.2,
+   "gleichzeitig": true,
+   "reihen": 3,
+   "zaubererAlle": 4,
+   "zaubererAb": 5,
+   "spurVersatz": 0.04,
+   "spurHoehe": 16,
+   "fernHalt": 0.55,
+   "fernAbstand": 0.1,
+   "bossHalt": 0.1,
+   "heldTempo": 0.3,
+   "heldZurueck": 0.7,
+   "heldMax": 1,
+   "nahReichweite": 0.12,
+   "nahWechsel": 0.5,
+   "stehenAb": 0.42,
+   "stehenAbstand": 0.06,
+   "bossExtra": 0.12,
+   "bossReichweite": 0.16
+  },
+  "boss": {
+   "heilMal": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lebenFaktor": 10,
+   "schadenFaktor": 1.5,
+   "sekunden": 30,
+   "wutSekunden": 12,
+   "wutSchaden": 2,
+   "trefferHoechstens": 0.04,
+   "muede": [
+    {
+     "abTagen": 25,
+     "jeTag": 0.05,
+     "hoechstens": 0.5
+    },
+    {
+     "abTagen": 2,
+     "jeTag": 0.1,
+     "hoechstens": 0.8
+    }
+   ],
+   "schildSekunden": 2,
+   "phasen": [
+    {
+     "ab": 0.66,
+     "schaden": 1.15,
+     "tempo": 1.25
+    },
+    {
+     "ab": 0.33,
+     "schaden": 1.3,
+     "tempo": 1.5
+    }
+   ],
+   "stufe": 100
+  }
+ },
+ "level": {
+  "grundXp": 60,
+  "faktor": 1.15
+ },
+ "aufstieg": {
+  "levelJeZeitalter": 0,
+  "schmiedeJeZeitalter": 2,
+  "alleUpgradesMax": false,
+  "stufe": 99
+ },
+ "zeitreise": {
+  "gegnerJeReise": 2,
+  "gegnerHoechstens": 8
+ },
+ "freischalten": {
+  "dungeons": {
+   "level": 4,
+   "name": "Dungeons",
+   "text": "Ab Zeitalter 3: Mit Schlüsseln kämpfst du um Baupläne. Jeden Tag gibt es 3 gratis."
+  },
+  "faehigkeiten": {
+   "level": 1,
+   "name": "Fähigkeiten",
+   "text": "Raketen aus dem Rucksack. Baupläne schalten sie frei, Geld levelt sie. Baupläne findest du hier: {quellen}."
+  },
+  "tiere": {
+   "zeitalter": 1,
+   "name": "Haustiere",
+   "text": "Gegner lassen jetzt Eier fallen. Aus Eiern schlüpfen Tiere, die dir helfen."
+  },
+  "tech": {
+   "zeitalter": 1,
+   "name": "Tech-Baum",
+   "text": "Baupläne schalten Knoten frei, Geld baut sie aus. Ist ein Baum ganz fertig, öffnet sich der nächste."
+  },
+  "reittiere": {
+   "zeitalter": 1,
+   "name": "Reittiere",
+   "text": "Gegner lassen manchmal ein Reittier fallen. Es macht dich schneller und gibt einen zweiten Bonus."
+  },
+  "trading": {
+   "zeitalter": 9,
+   "name": "Trading",
+   "text": "Der Markt öffnet. Gehandelt wird später mit Bitcoin."
+  },
+  "bitcoin": {
+   "zeitalter": 12,
+   "name": "Bitcoin",
+   "text": "Schürfe Bitcoin mit deinen Rechnern."
+  }
+ },
+ "beute": {
+  "schluessel": {
+   "chance": {
+    "schwach": 0,
+    "normal": 0,
+    "elite": 0,
+    "boss": 1
+   },
+   "menge": {
+    "boss": 2
+   }
+  },
+  "reittier": {
+   "chance": {
+    "schwach": 0.001,
+    "normal": 0.002,
+    "elite": 0.01,
+    "boss": 0.25
+   }
+  },
+  "stufenBonus": {
+   "jeStufe": 0.01
+  }
+ },
+ "energie": {
+  "tempo": {
+   "kosten": 10,
+   "minuten": 5,
+   "faktor": 2
+  },
+  "alleSekunden": 600,
+  "max": 100,
+  "minutenJePunkt": 1,
+  "maxMinutenJePunkt": 60
+ },
+ "kosmos": {
+  "staerkeJeWelle": 1.05,
+  "multJeWelle": 0.02,
+  "multMax": 2,
+  "gegnerStart": 3,
+  "gegnerJeWelle": 1,
+  "gegnerMax": 100,
+  "angreiferMax": 10,
+  "eliteAlle": 5,
+  "anfuehrerAlle": 10,
+  "zurueckBeiNiederlage": 5,
+  "heilung": 0.25
+ }
+}

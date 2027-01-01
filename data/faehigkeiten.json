@@ -1,0 +1,345 @@
+{
+ "plaetzeAngriff": [
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "kosten": [
+  150,
+  5000,
+  3000000,
+  2000000000,
+  1500000000000,
+  1000000000000000,
+  1000000000000000000,
+  14000000000000000000,
+  140000000000000000000,
+  1e+21,
+  3.4e+21,
+  7e+21
+ ],
+ "wachstum": 1.006,
+ "passivStart": 0.1,
+ "passivJeLevel": 0.003,
+ "fusion": [
+  {
+   "paar": [
+    0,
+    2
+   ],
+   "name": "Napalm-Rakete",
+   "wertung": 0.9,
+   "text": "Feuerwalze: alle getroffenen Gegner brennen 4 Sekunden.",
+   "wert": 4,
+   "abklingen": 18,
+   "flaeche": 0.5,
+   "brennt": 4
+  },
+  {
+   "paar": [
+    1,
+    11
+   ],
+   "name": "Bunkerknacker",
+   "wertung": 0.5,
+   "text": "Härtester Einzeltreffer, +50 % gegen Elite und Boss.",
+   "wert": 8.6,
+   "abklingen": 33,
+   "gross": 0.5
+  },
+  {
+   "paar": [
+    3,
+    5
+   ],
+   "name": "Gewitter-Rakete",
+   "wertung": 1.2,
+   "text": "Trifft alle Gegner und springt noch 2× mit halbem Schaden.",
+   "wert": 2.6,
+   "abklingen": 17,
+   "flaeche": 1,
+   "spruenge": 2
+  },
+  {
+   "paar": [
+    6,
+    7
+   ],
+   "name": "EMP-Kälte-Rakete",
+   "wertung": 0.2,
+   "text": "Alle Gegner kurz lahm (Boss halb so lang), danach 3 Sekunden langsamer.",
+   "wert": 2.1,
+   "abklingen": 24
+  },
+  {
+   "paar": [
+    8,
+    9
+   ],
+   "name": "Schutzschirm-Rakete",
+   "wertung": 0.05,
+   "abwehr": true,
+   "text": "Gegner treffen schwächer und der Mech wird repariert.",
+   "wert": 0.5,
+   "abklingen": 22
+  },
+  {
+   "paar": [
+    4,
+    10
+   ],
+   "name": "Zielsucher-Rakete",
+   "wertung": 3.1,
+   "text": "Fliegt oft und markiert: der Mech macht 4 Sekunden mehr Schaden.",
+   "wert": 2.1,
+   "abklingen": 16,
+   "schwach": true
+  }
+ ],
+ "aktiv": [
+  {
+   "id": "spreng",
+   "sorte": "Explosion",
+   "name": "Spreng-Rakete",
+   "text": "Explodiert, Gegner daneben bekommen die Hälfte.",
+   "bild": "p2",
+   "wert": 3,
+   "abklingen": 16,
+   "flaeche": 0.5
+  },
+  {
+   "id": "panzer",
+   "sorte": "Durchschlag",
+   "name": "Panzerbrecher",
+   "text": "Trifft Elite-Gegner und Bosse 50 % härter.",
+   "bild": "p6",
+   "wert": 4,
+   "abklingen": 24,
+   "gross": 0.5
+  },
+  {
+   "id": "brand",
+   "sorte": "Feuer",
+   "name": "Brand-Rakete",
+   "text": "Setzt das Ziel 4 Sekunden in Brand.",
+   "bild": "p10",
+   "wert": 4,
+   "abklingen": 20,
+   "brennt": 4
+  },
+  {
+   "id": "splitter",
+   "sorte": "Splitter",
+   "name": "Splitter-Rakete",
+   "text": "Trifft alle Gegner gleich stark.",
+   "bild": "p4",
+   "wert": 2,
+   "abklingen": 18,
+   "flaeche": 1
+  },
+  {
+   "id": "such",
+   "sorte": "Geschoss",
+   "name": "Such-Rakete",
+   "text": "Fliegt sehr oft und sucht das schwächste Ziel.",
+   "schwach": true,
+   "bild": "p1",
+   "wert": 1.5,
+   "abklingen": 8
+  },
+  {
+   "id": "blitz",
+   "sorte": "Strom",
+   "name": "Blitz-Rakete",
+   "text": "Springt mit halbem Schaden auf 2 weitere Gegner.",
+   "bild": "p8",
+   "wert": 2.5,
+   "abklingen": 16,
+   "flaeche": 0.5,
+   "hoechstens": 2
+  },
+  {
+   "id": "frost",
+   "sorte": "Kälte",
+   "name": "Frost-Rakete",
+   "text": "Gegner greifen 3 Sekunden langsamer an.",
+   "bild": "p7",
+   "wert": 2,
+   "abklingen": 20,
+   "art": "frost",
+   "von": 0.4,
+   "bis": 0.7,
+   "dauer": 3
+  },
+  {
+   "id": "stoer",
+   "sorte": "EMP",
+   "name": "Stör-Rakete",
+   "text": "Legt alle Gegner kurz lahm, Bosse halb so lang.",
+   "bild": "p3",
+   "wert": 1.5,
+   "abklingen": 28,
+   "art": "stoer",
+   "von": 1.5,
+   "bis": 3
+  },
+  {
+   "id": "nebel",
+   "sorte": "Rauch",
+   "name": "Nebel-Rakete",
+   "text": "Gegner treffen 4 Sekunden schwächer.",
+   "bild": "p5",
+   "wert": 1,
+   "abklingen": 24,
+   "art": "nebel",
+   "von": 0.4,
+   "bis": 0.7,
+   "dauer": 4
+  },
+  {
+   "id": "reparatur",
+   "sorte": "Nano-Reparatur",
+   "name": "Reparatur-Rakete",
+   "text": "Repariert den Mech.",
+   "bild": "",
+   "wert": 0,
+   "abklingen": 20,
+   "art": "heil",
+   "von": 0.12,
+   "bis": 0.4
+  },
+  {
+   "id": "markier",
+   "sorte": "Laser-Markierung",
+   "name": "Markier-Rakete",
+   "text": "Der Mech macht 4 Sekunden mehr Schaden.",
+   "bild": "p11",
+   "wert": 1,
+   "abklingen": 24,
+   "art": "mark",
+   "von": 0.25,
+   "bis": 1,
+   "dauer": 4
+  },
+  {
+   "id": "zeitriss",
+   "sorte": "Zeit",
+   "name": "Zeitriss-Rakete",
+   "text": "Der stärkste Einzeltreffer.",
+   "bild": "rakete",
+   "wert": 12,
+   "abklingen": 42,
+   "abZeitalter": 6
+  }
+ ],
+ "passiv": [
+  "Doppelladung",
+  "Wolfram-Spitze",
+  "Napalm",
+  "Stahlhagel",
+  "Zielrechner",
+  "Überspannung",
+  "Kälteschock",
+  "Kurzschluss",
+  "Ätznebel",
+  "Nano-Werkzeug",
+  "Schwachstelle",
+  "Zeitschleife"
+ ],
+ "alt": {
+  "plaetzeBisV147": [
+   1,
+   5,
+   15,
+   30,
+   60,
+   90
+  ],
+  "plaetzeAbLevel": [
+   1,
+   5,
+   15,
+   30
+  ],
+  "levelBonus": 0.04,
+  "sternBonus": 0.25,
+  "qualitaetBonus": 0.5,
+  "kraftMal": 1,
+  "liste": [
+   {
+    "id": "steinwurf",
+    "ziel": 0,
+    "seltenheit": 0,
+    "art": "schaden",
+    "wert": 3,
+    "abklingen": 4
+   },
+   {
+    "id": "kraeuter",
+    "ziel": 9,
+    "seltenheit": 1,
+    "art": "heilung",
+    "wert": 0.12,
+    "abklingen": 6
+   },
+   {
+    "id": "flaeche-nah",
+    "ziel": 3,
+    "seltenheit": 0,
+    "art": "flaeche",
+    "wert": 0.6
+   },
+   {
+    "id": "flaeche-fern",
+    "ziel": 5,
+    "seltenheit": 0,
+    "art": "flaeche",
+    "wert": 0.6
+   },
+   {
+    "id": "kriegsschrei",
+    "ziel": 10,
+    "seltenheit": 2,
+    "art": "staerke",
+    "wert": 0.3,
+    "abklingen": 8,
+    "dauer": 3
+   },
+   {
+    "id": "doppelschlag",
+    "ziel": 4,
+    "seltenheit": 3,
+    "art": "schaden",
+    "wert": 2.5,
+    "abklingen": 3
+   },
+   {
+    "id": "steinhaut",
+    "ziel": 8,
+    "seltenheit": 4,
+    "art": "schutz",
+    "wert": 0.5,
+    "abklingen": 9,
+    "dauer": 3
+   },
+   {
+    "id": "feuerball",
+    "ziel": 2,
+    "seltenheit": 5,
+    "art": "schaden",
+    "wert": 6,
+    "abklingen": 7
+   },
+   {
+    "id": "lebensquelle",
+    "ziel": 9,
+    "seltenheit": 6,
+    "art": "heilung",
+    "wert": 0.25,
+    "abklingen": 10
+   }
+  ]
+ }
+}

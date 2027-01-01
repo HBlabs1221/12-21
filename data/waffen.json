@@ -1,0 +1,1228 @@
+{
+ "seltenheiten": [
+  {
+   "id": "primitiv",
+   "name": "Primitiv",
+   "farbe": "#7D7468",
+   "faktor": 1,
+   "prozent": 1
+  },
+  {
+   "id": "einfach",
+   "name": "Einfach",
+   "farbe": "#D6C7A8",
+   "faktor": 2,
+   "prozent": 1.5
+  },
+  {
+   "id": "solide",
+   "name": "Solide",
+   "farbe": "#B87333",
+   "faktor": 4,
+   "prozent": 2.25
+  },
+  {
+   "id": "selten",
+   "name": "Selten",
+   "farbe": "#C0C7D1",
+   "faktor": 8,
+   "prozent": 3.5
+  },
+  {
+   "id": "hochwertig",
+   "name": "Hochwertig",
+   "farbe": "#8B2635",
+   "faktor": 16,
+   "prozent": 5
+  },
+  {
+   "id": "meisterhaft",
+   "name": "Meisterhaft",
+   "farbe": "#4A6B82",
+   "faktor": 32,
+   "prozent": 7.5
+  },
+  {
+   "id": "exzellent",
+   "name": "Exzellent",
+   "farbe": "#2E8B57",
+   "faktor": 64,
+   "prozent": 11
+  },
+  {
+   "id": "mythisch",
+   "name": "Mythisch",
+   "farbe": "#2563EB",
+   "faktor": 128,
+   "prozent": 16
+  },
+  {
+   "id": "legendaer",
+   "name": "Legendär",
+   "farbe": "#EAB308",
+   "faktor": 256,
+   "prozent": 23
+  },
+  {
+   "id": "hochtechnisch",
+   "name": "Hochtechnisch",
+   "farbe": "#06B6D4",
+   "faktor": 512,
+   "prozent": 33
+  },
+  {
+   "id": "souveraen",
+   "name": "Souverän",
+   "farbe": "#7C3AED",
+   "faktor": 1024,
+   "prozent": 48
+  },
+  {
+   "id": "genesis",
+   "name": "Genesis",
+   "farbe": "#F7931A",
+   "faktor": 2048,
+   "prozent": 70,
+   "glanz": true
+  }
+ ],
+ "setBonusSchaden": 0.1,
+ "ruestungSet": {
+  "2": 0.05,
+  "4": 0.15
+ },
+ "sternBonus": 0.1,
+ "maxSterne": 5,
+ "waffen": [
+  {
+   "id": "keule",
+   "zeitalter": "steinzeit",
+   "art": "nah",
+   "name": "Impulswerfer",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "sichel",
+   "zeitalter": "muscheln",
+   "art": "nah",
+   "name": "Magnetwerfer",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "fellkappe",
+   "zeitalter": "steinzeit",
+   "art": "helm",
+   "name": "Fellkappe",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "fellhandschuhe",
+   "zeitalter": "steinzeit",
+   "art": "handschuhe",
+   "name": "Fellhandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "fellweste",
+   "zeitalter": "steinzeit",
+   "art": "ruestung",
+   "name": "Fellweste",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "fellstiefel",
+   "zeitalter": "steinzeit",
+   "art": "stiefel",
+   "name": "Fellstiefel",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "strohhut",
+   "zeitalter": "muscheln",
+   "art": "helm",
+   "name": "Strohhut",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "lederhandschuhe",
+   "zeitalter": "muscheln",
+   "art": "handschuhe",
+   "name": "Lederhandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "lederschurz",
+   "zeitalter": "muscheln",
+   "art": "ruestung",
+   "name": "Lederschurz",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "sandalen",
+   "zeitalter": "muscheln",
+   "art": "stiefel",
+   "name": "Sandalen",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "bronzeschwert",
+   "zeitalter": "bronzezeit",
+   "art": "nah",
+   "name": "Impulspistole",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "bronzehelm",
+   "zeitalter": "bronzezeit",
+   "art": "helm",
+   "name": "Bronzehelm",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "armschienen",
+   "zeitalter": "bronzezeit",
+   "art": "handschuhe",
+   "name": "Armschienen",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "schuppenpanzer",
+   "zeitalter": "bronzezeit",
+   "art": "ruestung",
+   "name": "Schuppenpanzer",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "beinschienen",
+   "zeitalter": "bronzezeit",
+   "art": "stiefel",
+   "name": "Beinschienen",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "xiphos",
+   "zeitalter": "muenzen",
+   "art": "nah",
+   "name": "Pulsgewehr",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "zwille",
+   "zeitalter": "muenzen",
+   "art": "nah",
+   "name": "Magnetpistole",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "hoplitenhelm",
+   "zeitalter": "muenzen",
+   "art": "helm",
+   "name": "Hoplitenhelm",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "bronzehandschuhe",
+   "zeitalter": "muenzen",
+   "art": "handschuhe",
+   "name": "Bronzehandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "leinenpanzer",
+   "zeitalter": "muenzen",
+   "art": "ruestung",
+   "name": "Leinenpanzer",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "hoplitenstiefel",
+   "zeitalter": "muenzen",
+   "art": "stiefel",
+   "name": "Hoplitenstiefel",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "knochenring",
+   "zeitalter": "steinzeit",
+   "art": "ring",
+   "name": "Knochenring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "zahnkette",
+   "zeitalter": "steinzeit",
+   "art": "amulett",
+   "name": "Zahnkette",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "lianenguertel",
+   "zeitalter": "steinzeit",
+   "art": "guertel",
+   "name": "Lianengürtel",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "steinzeit-schild",
+   "zeitalter": "steinzeit",
+   "art": "schild",
+   "name": "Akku-Beutel",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "steinzeit-hose",
+   "zeitalter": "steinzeit",
+   "art": "hose",
+   "name": "Fellhose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "steinzeit-ohrringe",
+   "zeitalter": "steinzeit",
+   "art": "ohrringe",
+   "name": "Knochen-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "muschelring",
+   "zeitalter": "muscheln",
+   "art": "ring",
+   "name": "Muschelring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "muschelkette",
+   "zeitalter": "muscheln",
+   "art": "amulett",
+   "name": "Muschelkette",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "strohguertel",
+   "zeitalter": "muscheln",
+   "art": "guertel",
+   "name": "Strohgürtel",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "muscheln-schild",
+   "zeitalter": "muscheln",
+   "art": "schild",
+   "name": "Zellen-Beutel",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "muscheln-hose",
+   "zeitalter": "muscheln",
+   "art": "hose",
+   "name": "Leinenhose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "muscheln-ohrringe",
+   "zeitalter": "muscheln",
+   "art": "ohrringe",
+   "name": "Muschel-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "bronzering",
+   "zeitalter": "bronzezeit",
+   "art": "ring",
+   "name": "Bronzering",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "lapisamulett",
+   "zeitalter": "bronzezeit",
+   "art": "amulett",
+   "name": "Lapis-Amulett",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "ledergurt",
+   "zeitalter": "bronzezeit",
+   "art": "guertel",
+   "name": "Ledergurt",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "bronzezeit-schild",
+   "zeitalter": "bronzezeit",
+   "art": "schild",
+   "name": "Energiemagazin",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "bronzezeit-hose",
+   "zeitalter": "bronzezeit",
+   "art": "hose",
+   "name": "Lederhose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "bronzezeit-ohrringe",
+   "zeitalter": "bronzezeit",
+   "art": "ohrringe",
+   "name": "Bronze-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "elektronring",
+   "zeitalter": "muenzen",
+   "art": "ring",
+   "name": "Elektronring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "muenzamulett",
+   "zeitalter": "muenzen",
+   "art": "amulett",
+   "name": "Münz-Amulett",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "goldguertel",
+   "zeitalter": "muenzen",
+   "art": "guertel",
+   "name": "Goldgürtel",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "muenzen-schild",
+   "zeitalter": "muenzen",
+   "art": "schild",
+   "name": "Ladegurt",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "muenzen-hose",
+   "zeitalter": "muenzen",
+   "art": "hose",
+   "name": "Wollhose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "muenzen-ohrringe",
+   "zeitalter": "muenzen",
+   "art": "ohrringe",
+   "name": "Elektron-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "rom-w0",
+   "zeitalter": "rom",
+   "art": "nah",
+   "name": "Schienengewehr",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "rom-r0",
+   "zeitalter": "rom",
+   "art": "helm",
+   "name": "Römerhelm",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "rom-r1",
+   "zeitalter": "rom",
+   "art": "handschuhe",
+   "name": "Lederarmschutz",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "rom-r2",
+   "zeitalter": "rom",
+   "art": "ruestung",
+   "name": "Schienenpanzer",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "rom-r3",
+   "zeitalter": "rom",
+   "art": "stiefel",
+   "name": "Caligae",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "rom-s0",
+   "zeitalter": "rom",
+   "art": "ring",
+   "name": "Siegelring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "rom-s1",
+   "zeitalter": "rom",
+   "art": "amulett",
+   "name": "Bulla",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "rom-s2",
+   "zeitalter": "rom",
+   "art": "guertel",
+   "name": "Cingulum",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "rom-schild",
+   "zeitalter": "rom",
+   "art": "schild",
+   "name": "Magazinkiste",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "rom-hose",
+   "zeitalter": "rom",
+   "art": "hose",
+   "name": "Feminalia",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "rom-ohrringe",
+   "zeitalter": "rom",
+   "art": "ohrringe",
+   "name": "Gold-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "mittelalter-w0",
+   "zeitalter": "mittelalter",
+   "art": "nah",
+   "name": "Lasergewehr",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "mittelalter-r0",
+   "zeitalter": "mittelalter",
+   "art": "helm",
+   "name": "Topfhelm",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "mittelalter-r1",
+   "zeitalter": "mittelalter",
+   "art": "handschuhe",
+   "name": "Kettenhandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "mittelalter-r2",
+   "zeitalter": "mittelalter",
+   "art": "ruestung",
+   "name": "Kettenhemd",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "mittelalter-r3",
+   "zeitalter": "mittelalter",
+   "art": "stiefel",
+   "name": "Reiterstiefel",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "mittelalter-s0",
+   "zeitalter": "mittelalter",
+   "art": "ring",
+   "name": "Seidenring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "mittelalter-s1",
+   "zeitalter": "mittelalter",
+   "art": "amulett",
+   "name": "Reliquien-Amulett",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "mittelalter-s2",
+   "zeitalter": "mittelalter",
+   "art": "guertel",
+   "name": "Seidengürtel",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "mittelalter-schild",
+   "zeitalter": "mittelalter",
+   "art": "schild",
+   "name": "Magazingurt",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "mittelalter-hose",
+   "zeitalter": "mittelalter",
+   "art": "hose",
+   "name": "Kettenbeinlinge",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "mittelalter-ohrringe",
+   "zeitalter": "mittelalter",
+   "art": "ohrringe",
+   "name": "Perlen-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "banken-w0",
+   "zeitalter": "banken",
+   "art": "nah",
+   "name": "Zwillings-Blaster",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "banken-w1",
+   "zeitalter": "banken",
+   "art": "nah",
+   "name": "Gaußgewehr",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "banken-r0",
+   "zeitalter": "banken",
+   "art": "helm",
+   "name": "Barett",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "banken-r1",
+   "zeitalter": "banken",
+   "art": "handschuhe",
+   "name": "Samthandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "banken-r2",
+   "zeitalter": "banken",
+   "art": "ruestung",
+   "name": "Brustharnisch",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "banken-r3",
+   "zeitalter": "banken",
+   "art": "stiefel",
+   "name": "Schnabelschuhe",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "banken-s0",
+   "zeitalter": "banken",
+   "art": "ring",
+   "name": "Siegelring der Bank",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "banken-s1",
+   "zeitalter": "banken",
+   "art": "amulett",
+   "name": "Medaillon",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "banken-s2",
+   "zeitalter": "banken",
+   "art": "guertel",
+   "name": "Gürteltasche",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "banken-schild",
+   "zeitalter": "banken",
+   "art": "schild",
+   "name": "Ladezelle",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "banken-hose",
+   "zeitalter": "banken",
+   "art": "hose",
+   "name": "Pluderhose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "banken-ohrringe",
+   "zeitalter": "banken",
+   "art": "ohrringe",
+   "name": "Kaufmanns-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "entdeckungen-w0",
+   "zeitalter": "entdeckungen",
+   "art": "nah",
+   "name": "Schrot-Blaster",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "entdeckungen-r0",
+   "zeitalter": "entdeckungen",
+   "art": "helm",
+   "name": "Dreispitz",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "entdeckungen-r1",
+   "zeitalter": "entdeckungen",
+   "art": "handschuhe",
+   "name": "Fechthandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "entdeckungen-r2",
+   "zeitalter": "entdeckungen",
+   "art": "ruestung",
+   "name": "Lederwams",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "entdeckungen-r3",
+   "zeitalter": "entdeckungen",
+   "art": "stiefel",
+   "name": "Seestiefel",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "entdeckungen-s0",
+   "zeitalter": "entdeckungen",
+   "art": "ring",
+   "name": "Totenkopfring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "entdeckungen-s1",
+   "zeitalter": "entdeckungen",
+   "art": "amulett",
+   "name": "Kompass-Amulett",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "entdeckungen-s2",
+   "zeitalter": "entdeckungen",
+   "art": "guertel",
+   "name": "Schärpe",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "entdeckungen-schild",
+   "zeitalter": "entdeckungen",
+   "art": "schild",
+   "name": "Kugelbeutel",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "entdeckungen-hose",
+   "zeitalter": "entdeckungen",
+   "art": "hose",
+   "name": "Kniebundhose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "entdeckungen-ohrringe",
+   "zeitalter": "entdeckungen",
+   "art": "ohrringe",
+   "name": "Piraten-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "aktien-w0",
+   "zeitalter": "aktien",
+   "art": "nah",
+   "name": "Repetiergewehr",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "aktien-r0",
+   "zeitalter": "aktien",
+   "art": "helm",
+   "name": "Zylinder",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "aktien-r1",
+   "zeitalter": "aktien",
+   "art": "handschuhe",
+   "name": "Glacéhandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "aktien-r2",
+   "zeitalter": "aktien",
+   "art": "ruestung",
+   "name": "Gehrock",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "aktien-r3",
+   "zeitalter": "aktien",
+   "art": "stiefel",
+   "name": "Gamaschen",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "aktien-s0",
+   "zeitalter": "aktien",
+   "art": "ring",
+   "name": "Taschenuhr-Ring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "aktien-s1",
+   "zeitalter": "aktien",
+   "art": "amulett",
+   "name": "Monokel-Kette",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "aktien-s2",
+   "zeitalter": "aktien",
+   "art": "guertel",
+   "name": "Westengürtel",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "aktien-schild",
+   "zeitalter": "aktien",
+   "art": "schild",
+   "name": "Patronentasche",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "aktien-hose",
+   "zeitalter": "aktien",
+   "art": "hose",
+   "name": "Bügelfaltenhose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "aktien-ohrringe",
+   "zeitalter": "aktien",
+   "art": "ohrringe",
+   "name": "Perlmutt-Ohrstecker",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "industrie-w0",
+   "zeitalter": "industrie",
+   "art": "nah",
+   "name": "Gatling",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "industrie-r0",
+   "zeitalter": "industrie",
+   "art": "helm",
+   "name": "Schiebermütze",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "industrie-r1",
+   "zeitalter": "industrie",
+   "art": "handschuhe",
+   "name": "Arbeitshandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "industrie-r2",
+   "zeitalter": "industrie",
+   "art": "ruestung",
+   "name": "Lederschürze",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "industrie-r3",
+   "zeitalter": "industrie",
+   "art": "stiefel",
+   "name": "Stahlkappen-Stiefel",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "industrie-s0",
+   "zeitalter": "industrie",
+   "art": "ring",
+   "name": "Zahnrad-Ring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "industrie-s1",
+   "zeitalter": "industrie",
+   "art": "amulett",
+   "name": "Taschenuhr",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "industrie-s2",
+   "zeitalter": "industrie",
+   "art": "guertel",
+   "name": "Werkzeuggürtel",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "industrie-schild",
+   "zeitalter": "industrie",
+   "art": "schild",
+   "name": "Munitionskiste",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "industrie-hose",
+   "zeitalter": "industrie",
+   "art": "hose",
+   "name": "Arbeitshose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "industrie-ohrringe",
+   "zeitalter": "industrie",
+   "art": "ohrringe",
+   "name": "Zahnrad-Ohrringe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "fiat-w0",
+   "zeitalter": "fiat",
+   "art": "nah",
+   "name": "Sturmgewehr",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "fiat-r0",
+   "zeitalter": "fiat",
+   "art": "helm",
+   "name": "Sicherheitshelm",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "fiat-r1",
+   "zeitalter": "fiat",
+   "art": "handschuhe",
+   "name": "Lederhandschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "fiat-r2",
+   "zeitalter": "fiat",
+   "art": "ruestung",
+   "name": "Schutzweste",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "fiat-r3",
+   "zeitalter": "fiat",
+   "art": "stiefel",
+   "name": "Turnschuhe",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "fiat-s0",
+   "zeitalter": "fiat",
+   "art": "ring",
+   "name": "Kreditkarten-Ring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "fiat-s1",
+   "zeitalter": "fiat",
+   "art": "amulett",
+   "name": "Dollar-Kette",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "fiat-s2",
+   "zeitalter": "fiat",
+   "art": "guertel",
+   "name": "Gürtelschnalle",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "fiat-schild",
+   "zeitalter": "fiat",
+   "art": "schild",
+   "name": "Magazintasche",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "fiat-hose",
+   "zeitalter": "fiat",
+   "art": "hose",
+   "name": "Jeans",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "fiat-ohrringe",
+   "zeitalter": "fiat",
+   "art": "ohrringe",
+   "name": "Dollar-Ohrstecker",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "digital-w0",
+   "zeitalter": "digital",
+   "art": "nah",
+   "name": "Plasmagewehr",
+   "schaden": 2,
+   "leben": 15
+  },
+  {
+   "id": "digital-r0",
+   "zeitalter": "digital",
+   "art": "helm",
+   "name": "VR-Brille",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "digital-r1",
+   "zeitalter": "digital",
+   "art": "handschuhe",
+   "name": "Smart-Handschuhe",
+   "schaden": 1,
+   "leben": 4
+  },
+  {
+   "id": "digital-r2",
+   "zeitalter": "digital",
+   "art": "ruestung",
+   "name": "Neon-Jacke",
+   "schaden": 0,
+   "leben": 16
+  },
+  {
+   "id": "digital-r3",
+   "zeitalter": "digital",
+   "art": "stiefel",
+   "name": "Hover-Schuhe",
+   "schaden": 0,
+   "leben": 8
+  },
+  {
+   "id": "digital-s0",
+   "zeitalter": "digital",
+   "art": "ring",
+   "name": "Hardware-Wallet-Ring",
+   "schaden": 1,
+   "leben": 5
+  },
+  {
+   "id": "digital-s1",
+   "zeitalter": "digital",
+   "art": "amulett",
+   "name": "Seed-Phrase-Amulett",
+   "schaden": 2,
+   "leben": 5
+  },
+  {
+   "id": "digital-s2",
+   "zeitalter": "digital",
+   "art": "guertel",
+   "name": "Kabel-Gürtel",
+   "schaden": 0,
+   "leben": 12
+  },
+  {
+   "id": "digital-schild",
+   "zeitalter": "digital",
+   "art": "schild",
+   "name": "Energiezelle",
+   "schaden": 0,
+   "leben": 14
+  },
+  {
+   "id": "digital-hose",
+   "zeitalter": "digital",
+   "art": "hose",
+   "name": "Carbon-Hose",
+   "schaden": 0,
+   "leben": 10
+  },
+  {
+   "id": "digital-ohrringe",
+   "zeitalter": "digital",
+   "art": "ohrringe",
+   "name": "LED-Ohrstecker",
+   "schaden": 1,
+   "leben": 4
+  }
+ ],
+ "schmuckSet": 0.1,
+ "zusatzWerte": [
+  {
+   "id": "tempo",
+   "name": "Angriffstempo",
+   "abZeitalter": 5,
+   "plaetze": [
+    "handschuhe"
+   ],
+   "grund": 0.03,
+   "jeSeltenheit": 0.015,
+   "max": 1.25,
+   "text": "Du greifst schneller an"
+  },
+  {
+   "id": "krit",
+   "name": "Kritischer Treffer",
+   "abZeitalter": 7,
+   "plaetze": [
+    "nah",
+    "ring",
+    "amulett",
+    "ohrringe"
+   ],
+   "grund": 0.02,
+   "jeSeltenheit": 0.01,
+   "max": 0.69,
+   "text": "Chance auf doppelten Schaden",
+   "linear": true
+  },
+  {
+   "id": "raub",
+   "name": "Lebensraub",
+   "abZeitalter": 9,
+   "plaetze": [
+    "guertel",
+    "amulett"
+   ],
+   "grund": 0.01,
+   "jeSeltenheit": 0.005,
+   "max": 0.24,
+   "text": "Ein Teil deines Schadens heilt dich"
+  }
+ ],
+ "beute": {
+  "chance": {
+   "normal": 0.015,
+   "elite": 0.06,
+   "anfuehrer": 1,
+   "boss": 1
+  },
+  "ratio": 3,
+  "bossQualitaet": 1,
+  "spaeter": {
+   "jeStufe": 0.01,
+   "jeZeitalter": 0.15
+  }
+ }
+}

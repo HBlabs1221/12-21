@@ -1,0 +1,78 @@
+{
+ "reiter": 12,
+ "max": 12,
+ "knoten": [
+  {
+   "name": "Schaden",
+   "wirkung": "schaden",
+   "voll": 2,
+   "text": "Schaden"
+  },
+  {
+   "name": "Leben",
+   "wirkung": "leben",
+   "voll": 2,
+   "text": "Leben"
+  },
+  {
+   "name": "Beute",
+   "wirkung": "beute",
+   "voll": 2,
+   "text": "Beute"
+  },
+  {
+   "name": "Produktion",
+   "wirkung": "produktion",
+   "voll": 2,
+   "text": "Geld pro Sekunde"
+  },
+  {
+   "name": "Boss-Schaden",
+   "wirkung": "bossSchaden",
+   "voll": 1,
+   "text": "Schaden gegen Bosse"
+  },
+  {
+   "name": "Rabatt",
+   "wirkung": "rabatt",
+   "voll": 0.3,
+   "text": "billigere Upgrades"
+  },
+  {
+   "name": "Startstärke",
+   "wirkung": "fruehStaerke",
+   "voll": 1,
+   "text": "Startstärke"
+  },
+  {
+   "name": "Zeitalter-Tempo",
+   "wirkung": "zeitalterTempo",
+   "voll": 1,
+   "text": "Zeitalter-Tempo"
+  },
+  {
+   "name": "Energie-Zeit",
+   "wirkung": "energieZeit",
+   "voll": 288,
+   "text": "Sekunden Energie-Zeit"
+  },
+  {
+   "name": "Fund-Glück",
+   "wirkung": "teilGlueck",
+   "voll": 1,
+   "text": "Fund-Glück"
+  },
+  {
+   "name": "Mining",
+   "wirkung": "rechenleistung",
+   "voll": 1,
+   "text": "Mining"
+  },
+  {
+   "name": "Trading",
+   "wirkung": "tradingGewinn",
+   "voll": 0.12,
+   "text": "Trading-Gewinn"
+  }
+ ]
+}

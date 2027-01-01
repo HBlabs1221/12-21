@@ -1,0 +1,270 @@
+{
+ "trading": {
+  "sekundenProSchritt": 3,
+  "verlauf": 60,
+  "nachrichtChance": 0.02,
+  "dividendeProStunde": 0.004,
+  "werte": [
+   {
+    "id": "feuerstein-holding",
+    "name": "Feuerstein Holding",
+    "ab": 1,
+    "art": "ruhig",
+    "vol": 0.006
+   },
+   {
+    "id": "mammut-milch",
+    "name": "Mammutmilch AG",
+    "ab": 1,
+    "art": "ruhig",
+    "vol": 0.01
+   },
+   {
+    "id": "muschel-soehne",
+    "name": "Muschel & Söhne",
+    "ab": 2,
+    "art": "ruhig",
+    "vol": 0.008
+   },
+   {
+    "id": "banana-bank",
+    "name": "Banana Bank AG",
+    "ab": 2,
+    "art": "mittel",
+    "vol": 0.02
+   },
+   {
+    "id": "kuhfladen-energie",
+    "name": "Kuhfladen Energie",
+    "ab": 3,
+    "art": "mittel",
+    "vol": 0.025
+   },
+   {
+    "id": "bronze-bros",
+    "name": "Bronze-Bros",
+    "ab": 3,
+    "art": "wild",
+    "vol": 0.045
+   },
+   {
+    "id": "kroesus-gold",
+    "name": "Krösus Gold-ETF",
+    "ab": 4,
+    "art": "mittel",
+    "vol": 0.02
+   },
+   {
+    "id": "mooncoin",
+    "name": "MoonCoin",
+    "ab": 4,
+    "art": "wild",
+    "vol": 0.06
+   }
+  ],
+  "nachrichten": {
+   "gut": [
+    "{n}: Rekord-Ernte gemeldet!",
+    "{n}: Der König kauft ein!",
+    "{n}: Neue Handelsroute eröffnet!"
+   ],
+   "schlecht": [
+    "{n}: Lager abgebrannt!",
+    "{n}: Gerücht über Betrug!",
+    "{n}: Karawane überfallen!"
+   ]
+  }
+ },
+ "farm": {
+  "offlineStunden": 12,
+  "btcJeHashProStunde": 3e-7,
+  "rechner": [
+   {
+    "id": "netbook",
+    "name": "Netbook",
+    "ab": 1,
+    "hash": 0.4,
+    "watt": 0.5,
+    "preis": 70
+   },
+   {
+    "id": "laptop",
+    "name": "Alter Laptop",
+    "ab": 1,
+    "hash": 1,
+    "watt": 1,
+    "preis": 200
+   },
+   {
+    "id": "tower",
+    "name": "Tower-PC",
+    "ab": 2,
+    "hash": 1.7,
+    "watt": 1.4,
+    "preis": 450
+   },
+   {
+    "id": "buero",
+    "name": "Büro-PC",
+    "ab": 2,
+    "hash": 3,
+    "watt": 2,
+    "preis": 1000
+   },
+   {
+    "id": "workstation",
+    "name": "Profi-PC",
+    "ab": 3,
+    "hash": 5.5,
+    "watt": 3.2,
+    "preis": 2200
+   },
+   {
+    "id": "gaming",
+    "name": "Gaming-PC",
+    "ab": 3,
+    "hash": 10,
+    "watt": 5,
+    "preis": 5000
+   },
+   {
+    "id": "doppel",
+    "name": "2× Grafik",
+    "ab": 4,
+    "hash": 20,
+    "watt": 9,
+    "preis": 12000
+   },
+   {
+    "id": "grafik",
+    "name": "Grafikkarten-Rig",
+    "ab": 4,
+    "hash": 40,
+    "watt": 15,
+    "preis": 30000
+   },
+   {
+    "id": "schrank",
+    "name": "Rechner-Schrank",
+    "ab": 5,
+    "hash": 77,
+    "watt": 25,
+    "preis": 77000
+   },
+   {
+    "id": "server",
+    "name": "Server-Rack",
+    "ab": 5,
+    "hash": 150,
+    "watt": 40,
+    "preis": 200000
+   },
+   {
+    "id": "halle",
+    "name": "Rechner-Halle",
+    "ab": 6,
+    "hash": 300,
+    "watt": 63,
+    "preis": 550000
+   },
+   {
+    "id": "spezial",
+    "name": "Spezial-Miner",
+    "ab": 7,
+    "hash": 600,
+    "watt": 100,
+    "preis": 1500000
+   }
+  ],
+  "teile": [
+   {
+    "id": "netzteil",
+    "name": "Netzteil",
+    "text": "−6,7 % Strom je Stufe"
+   },
+   {
+    "id": "kuehlung",
+    "name": "Kühlung",
+    "text": "+8,3 % Rechenleistung je Stufe"
+   },
+   {
+    "id": "internet",
+    "name": "Internet",
+    "text": "+8,3 % Rechenleistung je Stufe"
+   },
+   {
+    "id": "regale",
+    "name": "Regale",
+    "text": "Bis zu 2 Plätze für Rechner je Stufe"
+   }
+  ],
+  "teilKosten": {
+   "grund": 600,
+   "faktor": 2.19,
+   "maxStufe": 12
+  },
+  "startPlaetze": 2,
+  "energie": [
+   {
+    "name": "Steckdose",
+    "kauf": 0,
+    "preisJeWattStunde": 0.5
+   },
+   {
+    "name": "Balkon-Solar",
+    "kauf": 500,
+    "preisJeWattStunde": 0.42
+   },
+   {
+    "name": "Windrad",
+    "kauf": 1000,
+    "preisJeWattStunde": 0.33
+   },
+   {
+    "name": "Solar",
+    "kauf": 2000,
+    "preisJeWattStunde": 0.25
+   },
+   {
+    "name": "Solarpark",
+    "kauf": 4000,
+    "preisJeWattStunde": 0.21
+   },
+   {
+    "name": "Windpark",
+    "kauf": 7000,
+    "preisJeWattStunde": 0.17
+   },
+   {
+    "name": "Biogas",
+    "kauf": 12000,
+    "preisJeWattStunde": 0.135
+   },
+   {
+    "name": "Wasserkraft",
+    "kauf": 20000,
+    "preisJeWattStunde": 0.1
+   },
+   {
+    "name": "Staudamm",
+    "kauf": 35000,
+    "preisJeWattStunde": 0.08
+   },
+   {
+    "name": "Erdwärme",
+    "kauf": 60000,
+    "preisJeWattStunde": 0.055
+   },
+   {
+    "name": "Kernfusion",
+    "kauf": 110000,
+    "preisJeWattStunde": 0.03
+   },
+   {
+    "name": "Superkraftwerk",
+    "kauf": 200000,
+    "preisJeWattStunde": 0
+   }
+  ]
+ }
+}

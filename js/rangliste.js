@@ -1,0 +1,197 @@
+import { halten } from "./bedienung.js?v=215";
+export const ZUGANG = { url: "https://ghjbatbqycnvhstvsgpe.supabase.co", key: "sb_publishable__iIExxDEKDpCzA9gIMLDyQ_pvSc8CXs", frei: true };
+
+const MERKER = "the-game-rangliste";
+const SPERRE = /hitler|nazi|siegheil|nigg|fuck|shit|hure|fotze|wichs|arschloch|schlampe|penis|vagina|porn|admin|moderator|hblabs/;
+export const frist = (ms) => AbortSignal.timeout?.(ms);
+export const POWER_MAX = 1e18;
+
+export const nameSauber = (roh) => String(roh || "").replace(/\s+/g, " ").trim();
+export function nameFehler(roh) {
+  const n = nameSauber(roh);
+  if (n.length < 3 || n.length > 16) return "Der Name braucht 3 bis 16 Zeichen.";
+  if (!/^[A-Za-z0-9ÄÖÜäöüß _.-]+$/.test(n)) return "Nur Buchstaben, Zahlen, Leerzeichen, Punkt, _ und -.";
+  const zahlen = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t" };
+  if (SPERRE.test(n.toLowerCase().replace(/[ _.-]/g, "").replace(/[013457]/g, (z) => zahlen[z]))) return "Dieser Name geht nicht.";
+  return "";
+}
+export const avatarZahl = (a) => Math.min(12, Math.max(1, Math.floor(Number(a)) || 1));
+
+export const VERLOREN = "Ein älterer Eintrag von dir steht vielleicht noch in der Rangliste und lässt sich von hier nicht mehr löschen. Schreib uns dafür deinen Spielnamen über „Feedback“ im Menü.";
+const verloren = () => Object.assign(new Error(VERLOREN), { art: "verloren" });
+
+export function ranglisteDienst({ zugang = ZUGANG, platz = globalThis.localStorage, holen = (...a) => fetch(...a), spieler }) {
+  const aktiv = !!(zugang.url && zugang.key) && zugang.frei !== false;
+  const lesen = () => {
+    try {
+      return JSON.parse(platz.getItem(MERKER)) || {};
+    } catch {
+      return {};
+    }
+  };
+  const merken = (d) => platz.setItem(MERKER, JSON.stringify(d));
+
+  async function anfrage(pfad, { token, body, kopf } = {}) {
+    const antwort = await holen(zugang.url + pfad, {
+      method: "POST",
+      headers: { apikey: zugang.key, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}), ...kopf },
+      body: JSON.stringify(body || {}),
+      signal: frist(8000),
+    });
+    const text = await antwort.text();
+    let daten = null;
+    try {
+      daten = JSON.parse(text);
+    } catch {}
+    if (!antwort.ok) throw Object.assign(new Error("Rangliste " + antwort.status), { status: antwort.status, daten });
+    return daten;
+  }
+
+  let laeuft = null;
+  const anmelden = (neuErlaubt = true) =>
+    (laeuft ||= (async () => {
+      const d = lesen();
+      if (d.access && Date.now() < d.bis) return d;
+      let s = null;
+      if (d.refresh) {
+        try {
+          s = await anfrage("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: d.refresh } });
+        } catch (e) {
+          const code = e.daten && (e.daten.error_code || e.daten.code);
+          if (!["refresh_token_not_found", "refresh_token_already_used", "session_not_found"].includes(code)) throw e;
+          const n = lesen();
+          if (n.refresh && n.refresh !== d.refresh && Date.now() < n.bis) return n;
+        }
+      }
+      if (!s && !neuErlaubt) throw verloren();
+      const alt = d.alt || (!s && !!d.id);
+      s ||= await anfrage("/auth/v1/signup", { body: { data: {} } });
+      const neu = { ...lesen(), ...(alt && { alt }), access: s.access_token, refresh: s.refresh_token, id: s.user.id, bis: Date.now() + (s.expires_in - 60) * 1000 };
+      merken(neu);
+      return neu;
+    })().finally(() => (laeuft = null)));
+
+  async function senden() {
+    const d = lesen(), s = spieler();
+    if (!aktiv || !d.ja || s.probe || !(s.power >= 0) || !Number.isFinite(s.power)) return false;
+    const a = await anmelden();
+    await anfrage("/rest/v1/rangliste?on_conflict=id", {
+      token: a.access,
+      kopf: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: { id: a.id, name: d.name, power: Math.min(POWER_MAX, s.power), avatar: avatarZahl(s.avatar || d.avatar) },
+    });
+    return true;
+  }
+
+  return {
+    aktiv,
+    daten: lesen,
+    senden,
+    async beitreten(name, avatar) {
+      const fehler = nameFehler(name);
+      if (fehler) throw new Error(fehler);
+      if (!aktiv || spieler().probe) return false;
+      merken({ ...lesen(), ja: true, name: nameSauber(name), avatar: avatarZahl(avatar) });
+      return senden();
+    },
+    async liste() {
+      if (!aktiv || !lesen().ja) return null;
+      const a = await anmelden();
+      return anfrage("/rest/v1/rpc/rangliste", { token: a.access });
+    },
+    async loeschen() {
+      if (!aktiv) return;
+      const d = lesen();
+      let alt = !!d.alt;
+      if (d.ja) {
+        if (laeuft) await laeuft.catch(() => {});
+        try {
+          const a = await anmelden(false);
+          await anfrage("/rest/v1/rpc/rangliste_loeschen", { token: a.access });
+        } catch (e) {
+          if (e.art !== "verloren") throw e;
+          alt = !!lesen().id || alt;
+        }
+      }
+      if (!alt) return platz.removeItem(MERKER);
+      merken({ alt });
+      throw verloren();
+    },
+  };
+}
+
+export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avatar, profil }) {
+  const bild = (n) => Object.assign(el("img", "rang-bild"), { src: "bilder/album/mech-" + avatarZahl(n) + ".webp", alt: "" });
+  const knopf = (text, klasse, tun) => {
+    const k = Object.assign(el("button", "knopf " + klasse, text), { type: "button" });
+    k.addEventListener("click", tun);
+    return k;
+  };
+  const hinweis = (t) => el("p", "hinweis", t);
+
+  function formular() {
+    const fehler = nameFehler(name());
+    if (fehler) return box.replaceChildren(hinweis(profil ? "Gib dir zuerst im Profil einen Namen." : "Gib dir oben einen Namen und tippe auf „Speichern“. Dann kannst du hier mitmachen."), ...(profil ? [knopf("Profil öffnen", "", profil)] : []));
+    const zeile = el("div", "rang-ich");
+    zeile.append(bild(avatar() || evo()), el("b", "rang-name", nameSauber(name())));
+    const ja = Object.assign(el("input"), { type: "checkbox" });
+    const schalter = el("label", "schalter");
+    schalter.append(ja, " Ja, ich will in die Rangliste.");
+    const meldung = hinweis(dienst.daten().alt ? VERLOREN : "");
+    box.replaceChildren(
+      zeile,
+      hinweis("Datenschutz: Erst wenn du mitmachst, werden Spielername, Power, Avatar-Nummer und eine zufällige Kennung an unseren Speicher bei Supabase (EU) gesendet. Dabei wird technisch auch deine IP-Adresse verarbeitet. Name, Power und Avatar sehen alle Mitspieler. Nimm nicht deinen echten Namen. Du kannst deinen Eintrag hier jederzeit löschen. Fragen zum Datenschutz: HB Labs, 1221game.hblabs@gmail.com"),
+      schalter,
+      knopf("Mitmachen", "", async () => {
+        if (!ja.checked) return (meldung.textContent = "Ohne dein Ja wird nichts gesendet.");
+        meldung.textContent = "Sende …";
+        try {
+          await dienst.beitreten(name(), avatar() || evo());
+          zeigen();
+        } catch (e) {
+          meldung.textContent = e.status === 429 ? "Gerade zu viele neue Einträge. Bitte später nochmal." : "Keine Verbindung. Bitte später nochmal.";
+        }
+      }),
+      meldung,
+    );
+  }
+
+  async function zeigen() {
+    const loeschen = (text = "Meinen Eintrag löschen") => {
+      const k = Object.assign(el("button", "knopf rot", text), { type: "button" });
+      halten(k, async () => {
+        try {
+          await dienst.loeschen();
+          zeigen();
+        } catch (e) {
+          if (e.art === "verloren") return box.replaceChildren(hinweis(e.message), knopf("Weiter", "still", zeigen));
+          k.replaceWith(loeschen("Keine Verbindung. Nochmal löschen"));
+        }
+      });
+      return k;
+    };
+    if (spieler().probe) return box.replaceChildren(hinweis("Test-Spielstände zählen nicht in der Rangliste."), ...(dienst.daten().ja ? [loeschen()] : []));
+    if (!dienst.daten().ja) return formular();
+    box.replaceChildren(hinweis("Lade …"));
+    try {
+      await dienst.senden();
+      const r = await dienst.liste();
+      if (!r) return formular();
+      const liste = el("ol", "rang-liste");
+      r.top.forEach((z, i) => {
+        const zeile = el("li", z.ich ? "ich" : "");
+        zeile.append(el("span", "", i + 1 + "."), bild(z.avatar), el("span", "rang-name", String(z.name)), el("b", "", "⚔ " + zahl(Number(z.power) || 0)));
+        liste.append(zeile);
+      });
+      box.replaceChildren(
+        hinweis("Spieler in der Rangliste: " + r.anzahl + (r.platz ? " · Dein Platz: " + r.platz : "")),
+        liste,
+        ...(profil ? [knopf("Name oder Avatar ändern", "still", profil)] : []),
+        loeschen(),
+      );
+    } catch {
+      box.replaceChildren(hinweis("Keine Verbindung zur Rangliste."), knopf("Nochmal", "still", zeigen), loeschen());
+    }
+  }
+  return zeigen;
+}

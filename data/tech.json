@@ -1,0 +1,326 @@
+{
+ "ebenen": 12,
+ "knotenJeEbene": 3,
+ "maxStufe": 5,
+ "kosten": {
+  "grund": 2,
+  "ebeneFaktor": 1.8
+ },
+ "dauer": {
+  "grundSekunden": 180,
+  "ebeneFaktor": 1.7
+ },
+ "dungeonPunkte": {
+  "grund": 5,
+  "jeStufe": 0.5,
+  "meilenstein": 10
+ },
+ "aeste": [
+  {
+   "id": "produktion",
+   "name": "Produktion",
+   "offen": "immer",
+   "effekte": [
+    {
+     "id": "produktion",
+     "name": "Mehr Güter",
+     "text": "+10 % Güter pro Sekunde",
+     "wert": 0.1
+    },
+    {
+     "id": "beute",
+     "name": "Bessere Preise",
+     "text": "+5 % Beute aus Kämpfen",
+     "wert": 0.05
+    },
+    {
+     "id": "offline",
+     "name": "Länger offline",
+     "text": "+0,5 Std. Offline-Zeit (höchstens 24 Std.)",
+     "wert": 0.5
+    },
+    {
+     "id": "rabatt",
+     "name": "Billigere Upgrades",
+     "text": "−2 % Upgrade-Kosten (höchstens −60 %)",
+     "wert": 0.02
+    },
+    {
+     "id": "brutplatz",
+     "name": "Brutplatz",
+     "text": "Jede Stufe = +1 Brutplatz (höchstens 5 Plätze)",
+     "wert": 1
+    },
+    {
+     "id": "tempo",
+     "name": "Schnellere Forschung",
+     "text": "+4 % Forschungs-Tempo",
+     "wert": 0.04
+    }
+   ],
+   "fest": {
+    "3-2": "beuteGlueck",
+    "6-2": "qualitaetsFunke"
+   },
+   "festEffekte": [
+    {
+     "id": "beuteGlueck",
+     "name": "Beute-Glück",
+     "text": "+2 % Drop-Chance für Items (relativ, höchstens +10 %)",
+     "wert": 0.02
+    },
+    {
+     "id": "qualitaetsFunke",
+     "name": "Qualitäts-Funke",
+     "text": "+2 % Chance, dass ein Item eine Qualität höher startet (höchstens +10 %, nie über die Höchste des Zeitalters)",
+     "wert": 0.02
+    }
+   ]
+  },
+  {
+   "id": "fernkampf",
+   "name": "Fernkampf",
+   "offen": "immer",
+   "effekte": [
+    {
+     "id": "nachladen",
+     "name": "Schneller nachladen",
+     "text": "−3 % Nachladezeit (höchstens −60 %)",
+     "wert": 0.03
+    },
+    {
+     "id": "magazin",
+     "name": "Größere Kiste",
+     "text": "+1 Schuss je Munitionskiste",
+     "wert": 1
+    },
+    {
+     "id": "feuerrate",
+     "name": "Feuerrate",
+     "text": "+1 % Angriffstempo",
+     "wert": 0.01
+    },
+    {
+     "id": "mehrfachschuss",
+     "name": "Mehrfachschuss",
+     "text": "+2 % Chance auf einen zweiten Schuss",
+     "wert": 0.02
+    },
+    {
+     "id": "feuer",
+     "name": "Feuer-Munition",
+     "text": "+1 % Feuerschaden je Schuss",
+     "wert": 0.01
+    },
+    {
+     "id": "gift",
+     "name": "Gift-Munition",
+     "text": "+1 % Giftschaden je Schuss",
+     "wert": 0.01
+    },
+    {
+     "id": "kaelte",
+     "name": "Kälte-Munition",
+     "text": "Gegner schlagen 1 % langsamer (höchstens −40 %)",
+     "wert": 0.01
+    },
+    {
+     "id": "durchschlag",
+     "name": "Durchschlag",
+     "text": "+3 % Schaden am Gegner dahinter",
+     "wert": 0.03
+    },
+    {
+     "id": "fernKrit",
+     "name": "Krit-Chance",
+     "text": "+0,5 % Chance auf kritischen Treffer",
+     "wert": 0.005
+    },
+    {
+     "id": "abpraller",
+     "name": "Abpraller",
+     "text": "+2 % Chance: Schuss springt zu einem anderen Gegner (50 % Schaden)",
+     "wert": 0.02
+    },
+    {
+     "id": "explosiv",
+     "name": "Explosiv",
+     "text": "+1 % Flächenschaden an allen Gegnern",
+     "wert": 0.01
+    }
+   ]
+  },
+  {
+   "id": "kampf",
+   "name": "Kampf und Dungeons",
+   "offen": "dungeons",
+   "effekte": [
+    {
+     "id": "schaden",
+     "name": "Mehr Schaden",
+     "text": "+3 % Schaden",
+     "wert": 0.03
+    },
+    {
+     "id": "leben",
+     "name": "Mehr Leben",
+     "text": "+3 % Leben",
+     "wert": 0.03
+    },
+    {
+     "id": "tickets",
+     "name": "Mehr Schlüssel",
+     "text": "+5 % Chance auf Dungeon-Schlüssel",
+     "wert": 0.05
+    },
+    {
+     "id": "fpunkte",
+     "name": "Mehr Fähigkeitspunkte",
+     "text": "+10 % Chance auf Fähigkeitspunkte",
+     "wert": 0.1
+    },
+    {
+     "id": "techpunkte",
+     "name": "Mehr Tech-Punkte",
+     "text": "+10 % Chance auf Tech-Punkte",
+     "wert": 0.1
+    },
+    {
+     "id": "bossEi",
+     "name": "Boss-Ei",
+     "text": "+5 % Chance auf ein zweites Boss-Ei",
+     "wert": 0.05
+    },
+    {
+     "id": "schluepfen",
+     "name": "Schneller schlüpfen",
+     "text": "−4 % Schlüpfzeit (höchstens −75 %)",
+     "wert": 0.04
+    },
+    {
+     "id": "eier",
+     "name": "Mehr Eier",
+     "text": "+5 % Ei-Chance",
+     "wert": 0.05
+    },
+    {
+     "id": "supporter",
+     "name": "Stärkere Supporter",
+     "text": "+5 % Supporter-Bonus",
+     "wert": 0.05
+    }
+   ]
+  },
+  {
+   "id": "handel",
+   "name": "Handel und Mining",
+   "offen": "farm",
+   "effekte": [
+    {
+     "id": "tradingGewinn",
+     "name": "Mehr Trading-Gewinn",
+     "text": "+5 % Trading-Gewinn",
+     "wert": 0.05
+    },
+    {
+     "id": "rechenleistung",
+     "name": "Mehr Rechenleistung",
+     "text": "+5 % Rechenleistung der Farm",
+     "wert": 0.05
+    },
+    {
+     "id": "farmRabatt",
+     "name": "Billigere Farm-Teile",
+     "text": "−3 % Kosten für Farm-Teile",
+     "wert": 0.03
+    },
+    {
+     "id": "offlineMining",
+     "name": "Länger offline schürfen",
+     "text": "+0,5 Std. Offline-Mining",
+     "wert": 0.5
+    },
+    {
+     "id": "energie",
+     "name": "Neue Energiequelle",
+     "text": "Schaltet die nächste Energie-Stufe frei (Solar, Wasserkraft, Superkraftwerk)",
+     "wert": 1
+    }
+   ]
+  },
+  {
+   "id": "haushalt",
+   "name": "Haushalt",
+   "offen": "haushalt",
+   "effekte": [
+    {
+     "id": "gehalt",
+     "name": "Mehr Gehalt",
+     "text": "+5 % Gehalt und Firmen-Einnahmen",
+     "wert": 0.05
+    },
+    {
+     "id": "schuldenBremse",
+     "name": "Kleinere Schulden-Bremse",
+     "text": "−2 Prozentpunkte Schulden-Bremse",
+     "wert": 0.02
+    },
+    {
+     "id": "rechnungen",
+     "name": "Niedrigere Rechnungen",
+     "text": "−3 % Rechnungen",
+     "wert": 0.03
+    },
+    {
+     "id": "aussehen",
+     "name": "Billigeres Aussehen",
+     "text": "−3 % Kosten für Aussehen",
+     "wert": 0.03
+    },
+    {
+     "id": "sparzins",
+     "name": "Höherer Sparzins",
+     "text": "+0,1 Prozentpunkte Sparzins",
+     "wert": 0.001
+    }
+   ]
+  },
+  {
+   "id": "sets",
+   "name": "Dungeons und Offline",
+   "offen": "dungeons",
+   "effekte": [
+    {
+     "id": "schluesselPlatz",
+     "name": "Schlüsselbund",
+     "text": "+2 Plätze für Dungeon-Schlüssel",
+     "wert": 2
+    },
+    {
+     "id": "setSelten",
+     "name": "Bessere Set-Teile",
+     "text": "Seltenere Set-Teile aus Dungeons (+3 %)",
+     "wert": 0.03
+    },
+    {
+     "id": "setStaerke",
+     "name": "Stärkere Sets",
+     "text": "+5 % auf alle Set-Werte",
+     "wert": 0.05
+    },
+    {
+     "id": "traenkePlatz",
+     "name": "Trankgürtel",
+     "text": "Ohne Wirkung seit Version 51 (Heiltränke entfallen)",
+     "wert": 1
+    },
+    {
+     "id": "offlineBeute",
+     "name": "Offline-Beute",
+     "text": "+5 Prozentpunkte Offline-Ertrag (Geld und Beute)",
+     "wert": 0.05
+    }
+   ]
+  }
+ ]
+}

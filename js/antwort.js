@@ -1,0 +1,87 @@
+import { zahl } from "./format.js?v=215";
+import { ruhig } from "./tipp.js?v=215";
+import { restKurz } from "./bauzeit.js?v=215";
+
+let proSek = () => 0;
+export const einkommenMelden = (f) => (proSek = f);
+export function fehlen(preis, da, geld = true) {
+  const s = geld && proSek() > 0 ? (preis - da) / proSek() : Infinity;
+  return "Dir fehlen " + zahl(Math.ceil(preis - da)) + (s < 360000 ? " · in " + restKurz(s) : "");
+}
+
+let ohr;
+export function sagen(text) {
+  if (!ohr) {
+    ohr = Object.assign(document.createElement("div"), { className: "nur-vorlesen" });
+    ohr.setAttribute("role", "status");
+    document.body.append(ohr);
+  }
+  ohr.textContent = "";
+  setTimeout(() => (ohr.textContent = text), 50);
+}
+
+export function wackeln(e) {
+  if (!ruhig()) e?.animate([0, -6, 5, -4, 2, 0].map((x) => ({ translate: x + "px" })), { duration: 280, easing: "ease-out" });
+}
+
+export function grau(b, grund) {
+  let s = b.querySelector(":scope > .warum");
+  b.classList.toggle("grau", !!grund);
+  if (!grund) return b.removeAttribute("aria-disabled"), s?.remove();
+  b.setAttribute("aria-disabled", "true");
+  if (!s) b.append((s = Object.assign(document.createElement("small"), { className: "warum" })));
+  if (s.textContent !== grund) s.textContent = grund;
+}
+
+if (typeof document !== "undefined") addEventListener("click", (e) => {
+  const b = e.composedPath().find((n) => n.tagName === "BUTTON");
+  if (!b) return;
+  if (b.dataset.stand) return e.stopImmediatePropagation();
+  if (b.classList.contains("arm")) return wackeln(b);
+  if (!b.classList.contains("grau")) return;
+  e.stopImmediatePropagation();
+  wackeln(b);
+  sagen(b.querySelector(".warum").textContent);
+}, true);
+
+function zeigen(b, stand, text) {
+  if (!b.vorher) {
+    b.vorher = [...b.childNodes];
+    b.style.minWidth = b.offsetWidth + "px";
+  }
+  b.dataset.stand = stand;
+  const zeichen = document.createElement("i");
+  zeichen.setAttribute("aria-hidden", "true");
+  b.replaceChildren(zeichen, text);
+  if (stand !== "laeuft") sagen(text);
+}
+const warten = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function zurueck(b, ms) {
+  await warten(ms);
+  b.replaceChildren(...b.vorher);
+  b.vorher = null;
+  b.style.minWidth = "";
+  delete b.dataset.stand;
+}
+
+export async function speichernZeigen(b, tun, gut = "Gespeichert") {
+  if (b.dataset.stand) return;
+  zeigen(b, "laeuft", "Speichert …");
+  const [erg] = await Promise.all([Promise.resolve().then(tun).catch(() => "Nicht gespeichert. Bitte versuch es noch einmal."), warten(350)]);
+  zeigen(b, erg === true ? "gut" : "fehler", erg === true ? gut : erg || "Nicht gespeichert. Bitte versuch es noch einmal.");
+  await zurueck(b, erg === true ? 1400 : 4000);
+  return erg === true;
+}
+
+export async function kopieren(b, text, sonst = "Kopieren geht hier nicht") {
+  if (b.dataset.stand) return;
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    ok = false;
+  }
+  zeigen(b, ok ? "gut" : "fehler", ok ? "Kopiert" : sonst);
+  await zurueck(b, ok ? 1400 : 4000);
+  return ok;
+}

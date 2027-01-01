@@ -1,0 +1,168 @@
+{
+ "eiChance": 0.25,
+ "tempo": {
+  "grund": 0.05,
+  "jeZeitalter": 0.02,
+  "jeSeltenheit": 0.5,
+  "jeStern": 0.2,
+  "max": 2
+ },
+ "maxSterne": 5,
+ "liste": [
+  {
+   "id": "wollnashorn",
+   "zeitalter": "steinzeit",
+   "name": "Wollnashorn",
+   "bonus": "heilung"
+  },
+  {
+   "id": "riesenhirsch",
+   "zeitalter": "steinzeit",
+   "name": "Riesenhirsch",
+   "bonus": "schluessel"
+  },
+  {
+   "id": "reitochse",
+   "zeitalter": "muscheln",
+   "name": "Reit-Ochse",
+   "bonus": "eier"
+  },
+  {
+   "id": "pony",
+   "zeitalter": "muscheln",
+   "name": "Pony",
+   "bonus": "fpunkte"
+  },
+  {
+   "id": "onager",
+   "zeitalter": "bronzezeit",
+   "name": "Wildesel",
+   "bonus": "heilung"
+  },
+  {
+   "id": "dromedar",
+   "zeitalter": "bronzezeit",
+   "name": "Dromedar",
+   "bonus": "schluessel"
+  },
+  {
+   "id": "lydischesross",
+   "zeitalter": "muenzen",
+   "name": "Lydisches Ross",
+   "bonus": "eier"
+  },
+  {
+   "id": "maultier",
+   "zeitalter": "muenzen",
+   "name": "Maultier",
+   "bonus": "fpunkte"
+  },
+  {
+   "id": "roemerross",
+   "zeitalter": "rom",
+   "name": "Römer-Ross",
+   "bonus": "heilung"
+  },
+  {
+   "id": "kriegselefant",
+   "zeitalter": "rom",
+   "name": "Kriegselefant",
+   "bonus": "schluessel"
+  },
+  {
+   "id": "schlachtross",
+   "zeitalter": "mittelalter",
+   "name": "Schlachtross",
+   "bonus": "eier"
+  },
+  {
+   "id": "steppenpony",
+   "zeitalter": "mittelalter",
+   "name": "Steppenpony",
+   "bonus": "fpunkte"
+  },
+  {
+   "id": "schimmel",
+   "zeitalter": "banken",
+   "name": "Schimmel",
+   "bonus": "heilung"
+  },
+  {
+   "id": "kutschpferd",
+   "zeitalter": "banken",
+   "name": "Kutschpferd",
+   "bonus": "schluessel"
+  },
+  {
+   "id": "mustang",
+   "zeitalter": "entdeckungen",
+   "name": "Mustang",
+   "bonus": "eier"
+  },
+  {
+   "id": "lama",
+   "zeitalter": "entdeckungen",
+   "name": "Lama",
+   "bonus": "fpunkte"
+  },
+  {
+   "id": "rennpferd",
+   "zeitalter": "aktien",
+   "name": "Rennpferd",
+   "bonus": "heilung"
+  },
+  {
+   "id": "postpferd",
+   "zeitalter": "aktien",
+   "name": "Postpferd",
+   "bonus": "schluessel"
+  },
+  {
+   "id": "dampfross",
+   "zeitalter": "industrie",
+   "name": "Dampfross",
+   "bonus": "eier"
+  },
+  {
+   "id": "eisenochse",
+   "zeitalter": "industrie",
+   "name": "Eisen-Ochse",
+   "bonus": "fpunkte"
+  },
+  {
+   "id": "rennkamel",
+   "zeitalter": "fiat",
+   "name": "Rennkamel",
+   "bonus": "heilung"
+  },
+  {
+   "id": "stahlhengst",
+   "zeitalter": "fiat",
+   "name": "Stahl-Hengst",
+   "bonus": "schluessel"
+  },
+  {
+   "id": "neonross",
+   "zeitalter": "digital",
+   "name": "Neon-Ross",
+   "bonus": "eier"
+  },
+  {
+   "id": "hoverwolf",
+   "zeitalter": "digital",
+   "name": "Hover-Wolf",
+   "bonus": "fpunkte"
+  }
+ ],
+ "beuteRatio": 5,
+ "zweitBonus": {
+  "jeSeltenheit": 0.5,
+  "jeStern": 0.2,
+  "werte": {
+   "heilung": 0.002,
+   "schluessel": 0.1,
+   "eier": 0.1,
+   "fpunkte": 0.1
+  }
+ }
+}

@@ -1,0 +1,96 @@
+#ma, #ma * { box-sizing: border-box; }
+#ma { position: absolute; left: 9px; right: 9px; bottom: 53px; pointer-events: none; color: #f2fff8; font: 700 12px/16px Inter, sans-serif; text-shadow: 0 1px 2px #000, 0 0 3px #000; 
+  --lf: hsl(var(--ton, 150) 72% 52%); --ls: hsl(var(--ton, 150) 95% 76%); --sf: #52e5ff; --platte: #08111ad1; --ef: #ffab3d; --akzent: #ffd98a; --rahmen: #ffd98a80; --knauf: #08111ad9; --rille: #050b11b3; --leer: #ffffff1f; }
+#ma em { font-style: normal; }
+#ma [hidden] { display: none !important; }
+#ma-zahl { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#ma-zahl b { font-size: 18px; line-height: 20px; }
+#ma-zahl small { font-size: 12px; opacity: .85; }
+#ma-zahl, .ma-t { padding: 0 6px; border-radius: 5px; background: var(--platte); }
+#ma-zahl { color: var(--lz-s, #fff); }
+#ma-evo em, #ma-zahl b, .ma-t { text-shadow: 0 1px 2px #000, 0 0 7px currentColor; }
+#ma-evo { color: var(--neon, var(--akzent)); white-space: nowrap; }
+.ma-b { position: relative; overflow: hidden; background: var(--rille); border-radius: 9px; }
+.ma-b :is(i, u) { position: absolute; inset: 0; border-radius: inherit; transition: transform .22s ease-out; }
+.ma-b.l :is(i, u) { transform: translateX(calc((1 - var(--m)) * 100%)); }
+.ma-b.s :is(i, u) { transform: translateX(calc((var(--s) - 1) * 100%)); }
+.ma-b.e i { transform: translateX(calc((var(--e) - 1) * 100%)); background: var(--ef); opacity: .85; }
+.ma-b.l i { background: linear-gradient(#fff6, #fff0 50%), var(--lf); }
+.ma-b.s i { background: linear-gradient(#fff6, #fff0 50%), var(--sf); }
+.ma-b u { background: #fff; opacity: .8; transition: transform .55s .3s ease-in; }
+.ma-b:not(.e) i::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 9px; background: linear-gradient(90deg, #fff0, #fff); }
+.ma-b.l i::after { inset: 0 auto 0 0; scale: -1 1; }
+#ma.heiss .ma-b.e i { opacity: 1; box-shadow: 0 0 6px var(--ef); }
+#ma.not :is(#ma-zahl, .ma-b.l) { animation: ma-puls .9s ease-in-out infinite; }
+@keyframes ma-puls { 50% { opacity: .5; } }
+#ma.bruch :is(.ma-b.s, .ma-t) { animation: ma-bruch .5s linear; }
+@keyframes ma-bruch { 20%, 60% { translate: -3px 0; } 40%, 80% { translate: 3px 0; } }
+#ma-muni { display: flex; align-items: center; gap: 4px; color: var(--neon, #dbe6ee); }
+
+#ma-z { display: flex; gap: 5px; }
+#ma-z i { position: relative; width: 15px; height: 15px; }
+#ma-z u { position: absolute; inset: 0; background: center / contain no-repeat; }
+#ma-z u:first-child { filter: grayscale(1); opacity: .4; }
+#ma-z u:last-child { clip-path: inset(calc(var(--r) * 100%) 0 0); opacity: .85; }
+#ma-z i.los { animation: ma-los .7s ease-out; }
+@keyframes ma-los { 25% { scale: 1.45; filter: brightness(1.7) drop-shadow(0 0 4px var(--akzent)); } }
+#ma.heilt .ma-b.l { animation: ma-heilt .7s ease-out; }
+@keyframes ma-heilt { 30% { filter: brightness(1.6); } }
+
+#ma { display: grid; grid-template: 20px 12px 5px 18px / 1fr 50px 1fr; column-gap: 7px; row-gap: 3px; align-items: center; }
+#ma-evo { grid-area: 1 / 2 / span 4; place-self: center; width: 50px; height: 50px; display: grid; place-items: center; align-content: center; border-radius: 50%; background: var(--knauf); border: 2px solid var(--rahmen); font: 700 21px/19px Rajdhani, sans-serif; }
+#ma-evo span { font: 700 12px/10px Inter, sans-serif; }
+#ma-zahl { grid-area: 1 / 1; justify-self: end; }
+.ma-t { white-space: nowrap; grid-area: 1 / 3; justify-self: start; color: color-mix(in srgb, var(--sf) 78%, #fff); }
+.ma-b { border-radius: 2px; }
+.ma-b.l { grid-area: 2 / 1; height: 12px; transform: skewX(24deg); }
+.ma-b.s { grid-area: 2 / 3; height: 12px; transform: skewX(-24deg); }
+.ma-b.e { grid-area: 3 / 3; height: 4px; transform: skewX(-24deg); }
+#ma-seg { grid-area: 3 / 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+#ma-seg s { height: 4px; background: var(--leer); transform: skewX(24deg); }
+#ma-seg s.voll { background: var(--akzent); }
+#ma-z { grid-area: 4 / 1; justify-self: end; }
+#ma-muni { grid-area: 4 / 3; font-size: 12px; }
+
+.uhtml.kampf #herausfordern { min-height: var(--tipp, 44px); }
+.kampf #verlust { top: auto; bottom: 138px; }
+#ma.still, #ma.still *, #ma.still *::after { animation: none !important; transition: none !important; }
+#ma .ma-b:not(.e) i { transition: transform .3s ease-out; }
+#ma .ma-b u { background: #ffd9a0; opacity: .95; transition: transform .8s .45s ease-in; }
+#ma.treffer:not(.not) .ma-b.l { animation: ma-treffer .35s ease-out; }
+@keyframes ma-treffer { 30% { filter: brightness(2); } }
+#boss-knopf .bal u { position: absolute; inset: 0 auto 0 0; background: #ffd9a0; transition: width .8s .45s ease-in; }
+#boss-knopf .bal i { z-index: 1; transition: width .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { #boss-knopf .bal :is(i, u) { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { #ma, #ma * { animation: none !important; transition: none !important; } }
+@media (orientation: landscape) and (max-height: 500px) { .kampf #herausfordern { left: auto; right: 84px; transform: none; } }
+
+#ma .ma-b.l i, #ma .ma-b.e i { overflow: hidden; }
+#ma .ma-b.l i::before, #ma .ma-b.e i::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(105deg, #fff0 0 16px, #ffffff70 22px, #fff0 28px 46px); background-size: 200% 100%; animation: ma-fluss 1.3s linear infinite; }
+@keyframes ma-fluss { from { translate: -46px 0; } to { translate: 0 0; } }
+#ma.treffer { animation: ma-ruck .34s linear; }
+@keyframes ma-ruck { 15% { translate: -6px 2px; } 35% { translate: 5px -2px; } 55% { translate: -4px 1px; } 75% { translate: 2px 0; } }
+#ma.treffer:not(.not) .ma-b.l { animation: ma-blitz .4s ease-out; }
+@keyframes ma-blitz { 20% { filter: brightness(2.6) saturate(.4); } }
+#ma .ma-b u { background: linear-gradient(90deg, #ff3b2f, #ffb03a); transition: transform .7s .4s cubic-bezier(.6,0,.9,.4); }
+#ma .ma-funke { position: absolute; z-index: 3; width: 3px; height: 3px; border-radius: 1px; background: #ffe2a0; box-shadow: 0 0 6px 2px #ff8a2a; pointer-events: none; animation: ma-funke .55s ease-in forwards; }
+@keyframes ma-funke { to { translate: var(--dx) var(--dy); opacity: 0; rotate: 200deg; } }
+#ma.heilt .ma-b.l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, #fff0 35%, #e9ffd9 50%, #fff0 65%); animation: ma-schwung .7s ease-out forwards; }
+@keyframes ma-schwung { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+#ma.not :is(#ma-zahl, .ma-b.l) { animation: ma-herz 1s ease-out infinite; }
+@keyframes ma-herz { 10% { filter: brightness(1.9) drop-shadow(0 0 7px #ff3b2f); scale: 1.06; } 22% { filter: none; scale: 1; } 34% { filter: brightness(1.6) drop-shadow(0 0 5px #ff3b2f); scale: 1.04; } 55% { filter: none; scale: 1; } }
+#ma .ma-b.e { height: 11px; }
+#ma .ma-b.e::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #fff0 0 9px, #05080ccc 9px 11px); }
+#ma .ma-b.e i { opacity: 1; background: linear-gradient(#fff9, #fff0 55%), var(--ef); transition: transform .18s ease-out; }
+#ma .ma-b.e i::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 14px; background: linear-gradient(90deg, #fff0, #fff); }
+#ma.heiss .ma-b.e { animation: ma-bereit .45s ease-in-out infinite alternate; }
+@keyframes ma-bereit { to { filter: brightness(1.8) drop-shadow(0 0 7px var(--ef)); } }
+#ma-muni.schuss span { display: inline-block; animation: ma-zahlsprung .22s ease-out; }
+@keyframes ma-zahlsprung { 30% { scale: 1.5; color: #ffe2a0; } }
+#ma .ma-huelse { position: absolute; z-index: 3; width: 9px; height: 4px; border-radius: 1px 3px 3px 1px; background: linear-gradient(#ffe7a8, #a86f1d); pointer-events: none; animation: ma-huelse .6s cubic-bezier(.3,.5,.8,1) forwards; }
+@keyframes ma-huelse { 40% { translate: var(--dx) -22px; rotate: 160deg; } to { translate: calc(var(--dx) * 2) 16px; rotate: 420deg; opacity: 0; } }
+#ma.still *::before, #ma.still .ma-funke, #ma.still .ma-huelse { display: none !important; }
+@media (prefers-reduced-motion: reduce) { #ma *::before, #ma .ma-funke, #ma .ma-huelse { display: none !important; } }
+
+.kampf #ma > #ma-zahl { position: relative; top: -13px; background: #080c14; padding: 0 5px; font-size: 12px; line-height: 14px; }
+.kampf #ma > #ma-zahl b { font-size: 13px; line-height: 14px; }
