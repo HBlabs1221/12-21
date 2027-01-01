@@ -1,4 +1,4 @@
-import { halten } from "./bedienung.js?v=219";
+import { halten } from "./bedienung.js?v=220";
 export const ZUGANG = { url: "https://ghjbatbqycnvhstvsgpe.supabase.co", key: "sb_publishable__iIExxDEKDpCzA9gIMLDyQ_pvSc8CXs", frei: true };
 
 const MERKER = "the-game-rangliste";

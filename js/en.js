@@ -1697,6 +1697,7 @@ export default {
   "Der Einstieg läuft. Der nächste Hinweis kommt, sobald etwas dran ist.": "The tutorial is on. The next tip appears when it's time.",
   "Geschafft. Schließe jetzt das Fenster.": "Done. Now close the window.",
 
+  "Der Ausbauen-Knopf tauscht beim Antippen die Farben, passend zu deinem Schild": "The upgrade button now swaps its colors when you tap it, matching your sign",
   "In der Rangliste stehen jetzt die Titel aller Spieler, die ihn zeigen": "The leaderboard now shows the titles of all players who share theirs",
   "Schon dabei? Schalte in der Rangliste „Alle Mitspieler dürfen meinen Titel sehen“ ein": "Already on it? Turn on “All players may see my title” in the leaderboard",
   "Ein Punkt zeigt dir den ganzen Weg zu Neuigkeiten und zur Tagesbelohnung": "A dot now shows you the whole way to news and your daily reward",

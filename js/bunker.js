@@ -1,11 +1,11 @@
-import { alsPilot, pilot } from "./pilot.js?v=219";
-import { oberwelt } from "./oberwelt.js?v=219";
-import { roboterStarten } from "./roboter.js?v=219";
-import { stufenBild, bildHolen } from "./stufenbild.js?v=219";
-import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=219";
-import { restKurz } from "./bauzeit.js?v=219";
-import { aus, schleifenFilm } from "./anim.js?v=219";
-import { querschnittLeben } from "./bunker-leben.js?v=219";
+import { alsPilot, pilot } from "./pilot.js?v=220";
+import { oberwelt } from "./oberwelt.js?v=220";
+import { roboterStarten } from "./roboter.js?v=220";
+import { stufenBild, bildHolen } from "./stufenbild.js?v=220";
+import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=220";
+import { restKurz } from "./bauzeit.js?v=220";
+import { aus, schleifenFilm } from "./anim.js?v=220";
+import { querschnittLeben } from "./bunker-leben.js?v=220";
 
 export const WEHR = [["Geschütz", (n) => "Überfall-Abwehr +" + n + "\u00a0%"], ["Mauer", (n) => "Überfall nimmt " + 4 * n + "\u00a0% weniger"]];
 const WEHR_BILD = ["geschuetz", "mauer"].map((n) => (s) => "bilder/bunker/" + n + "-" + String(s).padStart(2, "0") + ".webp");

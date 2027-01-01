@@ -1,4 +1,4 @@
-import { ruhig } from "./tipp.js?v=219";
+import { ruhig } from "./tipp.js?v=220";
 
 const HALTEN = 900;
 export function halten(b, tun) {

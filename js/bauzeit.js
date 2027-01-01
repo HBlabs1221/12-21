@@ -1,4 +1,4 @@
-import { mechPruefen } from "./bauteile.js?v=219";
+import { mechPruefen } from "./bauteile.js?v=220";
 
 
 export const bauzeit = (liste, stufe) => liste[stufe % liste.length];
