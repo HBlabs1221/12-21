@@ -1,4 +1,4 @@
-import { roboterMalen, gangBild, probeBild, posenDa } from "./roboter.js?v=216";
+import { roboterMalen, gangBild, probeBild, posenDa } from "./roboter.js?v=217";
 const B = 756, H = 1344, LEITER = 378, HOCH = 58, SCHRITT = 36;
 export const BODEN = [450, 611, 768, 928, 1085, 1243];
 const SICHTBAR = [[84, 0, 221, H], [322, 0, 111, H], [450, 0, 222, H]];

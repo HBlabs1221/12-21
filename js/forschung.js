@@ -1,4 +1,4 @@
-import { reiseExp, reisePunkte } from "./perma.js?v=216";
+import { reiseExp, reisePunkte } from "./perma.js?v=217";
 
 const ANZAHL = 12, MAX = 12;
 const MARKEN = 11;

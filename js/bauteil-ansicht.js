@@ -1,7 +1,7 @@
-import { BAUTEILE } from "./bauteile.js?v=216";
-import { STELLEN, teilMerken } from "./zentrale-arme.js?v=216";
-import { teilBild } from "./teil-bild.js?v=216";
-import { ruhig } from "./tipp.js?v=216";
+import { BAUTEILE } from "./bauteile.js?v=217";
+import { STELLEN, teilMerken } from "./zentrale-arme.js?v=217";
+import { teilBild } from "./teil-bild.js?v=217";
+import { ruhig } from "./tipp.js?v=217";
 
 export const PUNKTE = [
   [0.555, 0.473],
