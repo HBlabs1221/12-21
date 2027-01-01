@@ -1,22 +1,22 @@
-import { rigsPruefen } from "./rigs.js?v=229";
-import { ausbauPruefen, bauPruefen } from "./bauzeit.js?v=229";
-import { handelPruefen } from "./handel.js?v=229";
-import { neueForschung, forschungPruefen } from "./forschung.js?v=229";
-import { reiseExp, permaBaum } from "./perma.js?v=229";
-import { loginPruefen } from "./login.js?v=229";
-import { erfolgePruefen } from "./erfolge.js?v=229";
-import { raketenPruefen } from "./faehigkeiten.js?v=229";
-import { statistikPruefen } from "./statistik.js?v=229";
-import { bauplaenePruefen, neueBauplaene } from "./bauplaene.js?v=229";
-import { taeglichPruefen } from "./taeglich.js?v=229";
-import { drohnePruefen } from "./drohne.js?v=229";
-import { zielPruefen, ziel2Pruefen } from "./zieldrohne.js?v=229";
-import { bunkerPruefen, wehrPruefen } from "./bunker.js?v=229";
-import { uhrPruefen } from "./uhr.js?v=229";
-import { einstiegPruefen, neuerEinstieg } from "./einstieg.js?v=229";
-import { schildPruefen } from "./schild.js?v=229";
-import { neuerMech, mechPruefen } from "./bauteile.js?v=229";
-import { pilotPruefen } from "./pilot.js?v=229";
+import { rigsPruefen } from "./rigs.js?v=240";
+import { ausbauPruefen, bauPruefen } from "./bauzeit.js?v=240";
+import { handelPruefen } from "./handel.js?v=240";
+import { neueForschung, forschungPruefen } from "./forschung.js?v=240";
+import { reiseExp, permaBaum } from "./perma.js?v=240";
+import { loginPruefen } from "./login.js?v=240";
+import { erfolgePruefen } from "./erfolge.js?v=240";
+import { raketenPruefen } from "./faehigkeiten.js?v=240";
+import { statistikPruefen } from "./statistik.js?v=240";
+import { bauplaenePruefen, neueBauplaene } from "./bauplaene.js?v=240";
+import { taeglichPruefen } from "./taeglich.js?v=240";
+import { drohnePruefen } from "./drohne.js?v=240";
+import { zielPruefen, ziel2Pruefen } from "./zieldrohne.js?v=240";
+import { bunkerPruefen, wehrPruefen } from "./bunker.js?v=240";
+import { uhrPruefen } from "./uhr.js?v=240";
+import { einstiegPruefen, neuerEinstieg } from "./einstieg.js?v=240";
+import { schildPruefen } from "./schild.js?v=240";
+import { neuerMech, mechPruefen } from "./bauteile.js?v=240";
+import { pilotPruefen } from "./pilot.js?v=240";
 
 const SCHLUESSEL = "the-game-spielstand";
 const SCHLUESSEL_SICHERUNG = "the-game-spielstand-sicherung";
@@ -273,6 +273,8 @@ export function pruefen(stand) {
   }
   stand.gemeinsam.tech = tech;
   stand.gemeinsam.forschung = forschungPruefen(stand.gemeinsam.forschung);
+  const muniLauf = stand.gemeinsam.ausbauLauf?.art === "muni" ? stand.gemeinsam.ausbauLauf : stand.gemeinsam.ausbauLauf?.muni, mm = stand.gemeinsam.mech;
+  if (muniLauf && !Array.isArray(muniLauf.i) && !mm?.muniUp && mm?.muni?.[muniLauf.i] >= 1) mm.muni[muniLauf.i] = Number(mm.muni[muniLauf.i]) + 1;
   stand.gemeinsam.mech = mechPruefen(stand.gemeinsam.mech);
   const lauf = stand.gemeinsam.ausbauLauf, dr = stand.gemeinsam.drohne, zl = stand.gemeinsam.zieldrohne;
   for (const a of lauf?.art ? [lauf] : Object.values(lauf || {})) {

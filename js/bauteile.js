@@ -35,12 +35,34 @@ export function muniMischen(liste) {
 const GRUND = 700, WUCHS = 1.6;
 const WUCHS_DROHNE = 1.395;
 
-export const neuerMech = () => ({ evo: 1, lv: Array(12).fill(1), muni: Array(12).fill(1), muniAlt: 1 });
+export const MUNI_UPDATES = [["Geschossspitze", "kritSchaden"], ["Mantel", "block"], ["Kern", "bossjaeger"], ["Hülse", "sammler"], ["Zünder", "krit"], ["Drall", "ausweichen"], ["Kaliber", "schutzschild"], ["Leuchtspur", "raub"], ["Treibpulver", "tempo"], ["Zündhütchen", "perma-zeitalter-tempo"], ["Ladedruck", "perma-startstaerke"], ["Präzisionsguss", "beute"]];
+const summe = (u, von, bis) => u.lv.slice(von, bis).reduce((a, v) => a + (u.evo - 1) * 12 + v, 0);
+const wirkungLevel = (u) => 1 + (11 * summe(u, 0, 8)) / 1152, schadenLevel = (u) => 1 + (11 * summe(u, 8, 12)) / 576;
+const spiegel = (u) => Math.floor(1 + (11 * summe(u, 0, 12)) / 1728);
+const muniEvo = (u) => (u.evo < 12 && u.lv.every((v) => v >= 12) && (u.evo++, u.lv.fill(0)), u);
+const muniAusLevel = (L) => {
+  const s = Math.ceil((144 * (L - 1)) / 11), evo = Math.min(12, Math.floor(s / 12) + 1);
+  return { evo, lv: Array(12).fill(s - (evo - 1) * 12) };
+};
+export function muniBuchen(mech, [i, k], n) {
+  const u = mech?.muniUp?.[i];
+  if (!u || !(k >= 0 && k < 12)) return;
+  u.lv[k] = Math.min(12, u.lv[k] + n);
+  muniEvo(u);
+  mech.muni[i] = spiegel(u);
+}
+
+export const neuerMech = () => ({ evo: 1, lv: Array(12).fill(1), muni: Array(12).fill(1), muniUp: Array.from({ length: 12 }, () => muniAusLevel(1)), muniAlt: 1 });
 export function mechPruefen(roh) {
   const m = roh && typeof roh === "object" ? roh : {};
   const ganz = (x) => Math.min(12, Math.max(1, Math.floor(Number(x)) || 1));
   const zwoelf = (l) => Array.from({ length: 12 }, (_, i) => ganz(Array.isArray(l) ? l[i] : 1));
-  const mech = { evo: ganz(m.evo), lv: zwoelf(m.lv), muni: zwoelf(m.muni), muniAlt: ganz("muniAlt" in m ? m.muniAlt : m.evo) };
+  const alt = zwoelf(m.muni), zahl = (x, max) => Math.min(max, Math.max(0, Math.floor(Number(x)) || 0));
+  const muniUp = alt.map((L, i) => {
+    const u = m.muniUp?.[i];
+    return Array.isArray(u?.lv) ? muniEvo({ evo: Math.max(1, zahl(u.evo, 12)), lv: Array.from({ length: 12 }, (_, k) => zahl(u.lv[k], 12)) }) : muniAusLevel(L);
+  });
+  const mech = { evo: ganz(m.evo), lv: zwoelf(m.lv), muni: muniUp.map(spiegel), muniUp, muniAlt: ganz("muniAlt" in m ? m.muniAlt : m.evo) };
   return mech.evo < 12 && mech.lv.every((l) => l >= 12) ? { ...mech, evo: mech.evo + 1, lv: Array(12).fill(1) } : mech;
 }
 
@@ -66,8 +88,15 @@ export function bauteilSystem(api) {
   };
   const muniOffen = () => Math.min(m().evo, Math.max(m().muniAlt || 1, api.muniPlaene()));
   const muniWerte = (i, l) => Object.fromEntries(Object.entries(MUNITION[i].werte).map(([k, v]) => [k, k === "weitere" ? v : v * (1 + MUNI_WIRKUNG * (l - 1))]));
-  const munition = (i = muniOffen() - 1, l = m().muni[i]) => ({ name: MUNITION[i].name, werte: muniWerte(i, l), text: MUNITION[i].text(muniWerte(i, l)) });
-  const muniPlan = (i, menge) => (i < muniOffen() ? Array.from({ length: Math.min(12 - m().muni[i], menge) }, (_, k) => m().muni[i] + k) : []);
+  const up = (i) => m().muniUp[i];
+  const munition = (i = muniOffen() - 1, l = wirkungLevel(up(i))) => ({ name: MUNITION[i].name, werte: muniWerte(i, l), text: MUNITION[i].text(muniWerte(i, l)) });
+  const naechstes = (i) => up(i).lv.indexOf(Math.min(...up(i).lv));
+  const fertigMuni = (i) => up(i).evo >= 12 && up(i).lv.every((v) => v >= 12);
+  const mit = (i, k) => ({ evo: up(i).evo, lv: up(i).lv.map((v, j) => (j === k ? Math.min(12, v + 1) : v)) });
+  const muniKosten = (i, k, mehr = 0) => {
+    const T = Array.from({ length: 11 }, (_, l) => kosten(l + 1, i + 1)).reduce((a, b) => a + b, 0), r = 1.6 ** (10 / 12);
+    return Math.max(1, Math.round((((T * r ** (up(i).evo - 1) * (r - 1)) / (r ** 12 - 1) / 144) * (up(i).lv[k] + mehr + 1)) / 6.5));
+  };
   return {
     evo: () => m().evo,
     fertig: () => m().evo >= 12 && m().lv.every((l) => l >= 12),
@@ -80,16 +109,20 @@ export function bauteilSystem(api) {
     evoFaktor: () => 1 + 0.15 * (m().evo - 1),
     munition,
     muniOffen,
-    muniWirkung: () => muniMischen(Array.from({ length: muniOffen() }, (_, i) => [muniWerte(i, m().muni[i]), i === muniOffen() - 1 ? 1 : MUNI_ALT])),
+    muniWirkung: () => muniMischen(Array.from({ length: muniOffen() }, (_, i) => [muniWerte(i, wirkungLevel(up(i))), i === muniOffen() - 1 ? 1 : MUNI_ALT])),
     muniLevel: (i) => m().muni[i],
-    muniPreis: (i, menge) => muniPlan(i, menge).reduce((s, l) => s + kosten(l, i + 1), 0),
-    muniSchaden: () => MUNI_SCHADEN * m().muni.reduce((s, l) => s + l - 1, 0),
-    muniBauen(i, menge) {
-      if (api.belegt?.("muni")) return 0;
+    muniStand: (i) => ({ evo: up(i).evo, lv: [...up(i).lv], fertig: fertigMuni(i) }),
+    muniText: (i, k) => munition(i, wirkungLevel(mit(i, k))).text,
+    muniProzent: (i, k) => 100 * MUNI_SCHADEN * (schadenLevel(k === undefined ? up(i) : mit(i, k)) - 1),
+    muniPreis: (i, k = naechstes(i)) => (i < muniOffen() && up(i).lv[k] < 12 ? muniKosten(i, k) : 0),
+    muniSchaden: () => MUNI_SCHADEN * m().muniUp.reduce((s, u) => s + schadenLevel(u) - 1, 0),
+    muniBauen(i, k, menge = 1) {
+      if (api.belegt?.("muni") || i >= muniOffen()) return 0;
       let gebaut = 0;
-      for (const l of muniPlan(i, api.starten ? 1 : menge)) {
-        if (!api.bezahlen(kosten(l, i + 1))) break;
-        api.starten ? api.starten("muni", i, l - 1) : (m().muni[i] = l + 1);
+      for (let n = api.starten ? 1 : menge; n > 0; n--) {
+        const ziel = k ?? naechstes(i);
+        if (up(i).lv[ziel] >= 12 || !api.bezahlen(muniKosten(i, ziel))) break;
+        api.starten ? api.starten("muni", [i, ziel], up(i).lv[ziel]) : muniBuchen(m(), [i, ziel], 1);
         gebaut++;
       }
       return gebaut;

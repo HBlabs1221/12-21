@@ -1,60 +1,60 @@
-import { sprache, spracheMerken, t as uebersetzt } from "./sprache.js?v=229";
-import { zahl, zahlFest, btc, dauer } from "./format.js?v=229";
-import * as speicher from "./speicher.js?v=229";
-import { storyLeben } from "./story-leben.js?v=229";
-import { alsPilot, pilotFragen, pilotSetzen } from "./pilot.js?v=229";
-import { fensterWache } from "./fenster.js?v=229";
-import { uhrFragen, uhrPruefen, uhrSchritt, uhrSicher, uhrZeit } from "./uhr.js?v=229";
-import { testEnde } from "./test-ende.js?v=229";
-import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=229";
-import { RIG_EXTRA, ausbauBuchen, ausbauDauer, bauzeit, bauSchritt, kategorie, restKurz } from "./bauzeit.js?v=229";
-import { kampfSystem, TOD_SEKUNDEN } from "./kampf.js?v=229";
-import { tierSystem } from "./tiere.js?v=229";
-import { dungeonSystem } from "./dungeons.js?v=229";
-import { ANZAHL as SKILL_ANZAHL, RAKETEN_UPDATES, faehigkeitenSystem } from "./faehigkeiten.js?v=229";
-import { loginTag } from "./login.js?v=229";
-import { eliteWert, eventRest, eventSekunden, taeglichSystem } from "./taeglich.js?v=229";
-import { techSystem } from "./tech.js?v=229";
-import { forschungSystem, anzeige, tagNummer } from "./forschung.js?v=229";
-import { abwehrErstatten, geldDaten, geldFaktor, geldUmstellen, umtauschen, zeitalterWechseln, zurueckAufAnfang } from "./geld.js?v=229";
-import { drohnenSystem, drohnePruefen } from "./drohne.js?v=229";
-import { zielSystem } from "./zieldrohne.js?v=229";
-import { schildSystem } from "./schild.js?v=229";
-import { LEBEN_SCHRIFT, LEBEN_FLUESSIG, lebenFarbe, NEON_FARBEN, neonFarbe, SCHILDER, schildTeile, schildWahl, SCHILD_SCHRIFT, schriftGeht, schriftWahl } from "./farben.js?v=229";
-import { karteSetzen } from "./karte.js?v=229";
-import { bauteilSystem, BAUTEILE } from "./bauteile.js?v=229";
-import { tonSystem, tonWerte } from "./ton.js?v=229";
-import { erfolgeSystem } from "./erfolge.js?v=229";
-import { mechLevel } from "./statistik.js?v=229";
-import { FREI as ONLINE_FREI, onlineDienst, onlineSeite } from "./onlinestand.js?v=229";
-import { VERANTWORTLICH, rechtBereit, rechtText } from "./recht.js?v=229";
-import { allesLoeschen } from "./loeschen.js?v=229";
-import { avatarBild, eigenerAvatar, nameFehler, nameGesperrt, nameSauber, ranglisteDienst, ranglisteSeite } from "./rangliste.js?v=229";
-import { bauplanSystem } from "./bauplaene.js?v=229";
-import { kampfAnzeige, mechSeite, techSeite, haushaltSeite, tradingSeite, miningSeite, zeitreiseSeite } from "./artefakt-ui.js?v=229";
-import { blitzen, funken, zaehlen } from "./tipp.js?v=229";
-import { gleiten, halten } from "./bedienung.js?v=229";
-import { einkommenMelden, fehlen, grau, kopieren, sagen, speichernZeigen, wackeln } from "./antwort.js?v=229";
-import { bauplanMoment } from "./bauplan-moment.js?v=229";
-import { teileSystem } from "./teile.js?v=229";
-import * as grafik from "./grafik.js?v=229";
-import { haushaltSystem } from "./haushalt.js?v=229";
-import { abhaken, dran, vonVorn, zeigen as einstiegZeigen } from "./einstieg.js?v=229";
-import { auftrittOffen, auftrittZeigen, bossHilfe, bossRat, hilfeNiederlage, hilfeSieg, bossUrsache, kartenOffen, kartenPruefen, kartenQuelle, medailleMerken, medaillenZeile, fehlHinweis, neuAn, neuListe, satzLeiste, GOLD, goldZeigen, goldBeute, ueberLaden, ueberStand, ueberTempo, ueberZuenden, ueberSchritt, ueberErstesMal, UEBER, ziele, zielZeigen } from "./neu.js?v=229";
-import { aufstiegZeigen, bossNiederlageZeigen, geschafftZeigen, grossZu, zeitreiseErgebnis } from "./gross.js?v=229";
-import { bunkerSystem, bunkerSeite } from "./bunker.js?v=229";
-import { farmSystem } from "./farm.js?v=229";
-import * as Rig from "./rigs.js?v=229";
-import * as Handel from "./handel.js?v=229";
-import { reittierSystem } from "./reittiere.js?v=229";
-import { permaSystem } from "./perma.js?v=229";
-import { G } from "./gemini.js?v=229";
-import { drohneMalen } from "./drohne-bild.js?v=229";
-import { sammelFlug } from "./sammel-flug.js?v=229";
-import { buehneStarten, buehneZeigen, buehnenFenster, heilStufe, kulisseLaden, nachGegnern } from "./buehne.js?v=229";
-import { lookAnwenden, lookNr, METALLE, metallFarbe } from "./look.js?v=229";
-import { versionBeiRueckkehr, versionPruefen } from "./version.js?v=229";
-import "./ohne-netz.js?v=229";
+import { sprache, spracheMerken, t as uebersetzt } from "./sprache.js?v=240";
+import { zahl, zahlFest, btc, dauer } from "./format.js?v=240";
+import * as speicher from "./speicher.js?v=240";
+import { storyLeben } from "./story-leben.js?v=240";
+import { alsPilot, pilotFragen, pilotSetzen } from "./pilot.js?v=240";
+import { fensterWache } from "./fenster.js?v=240";
+import { uhrFragen, uhrPruefen, uhrSchritt, uhrSicher, uhrZeit } from "./uhr.js?v=240";
+import { testEnde } from "./test-ende.js?v=240";
+import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=240";
+import { RIG_EXTRA, ausbauBuchen, ausbauDauer, bauzeit, bauSchritt, kategorie, restKurz } from "./bauzeit.js?v=240";
+import { kampfSystem, TOD_SEKUNDEN } from "./kampf.js?v=240";
+import { tierSystem } from "./tiere.js?v=240";
+import { dungeonSystem } from "./dungeons.js?v=240";
+import { ANZAHL as SKILL_ANZAHL, RAKETEN_UPDATES, faehigkeitenSystem } from "./faehigkeiten.js?v=240";
+import { loginTag } from "./login.js?v=240";
+import { eliteWert, eventRest, eventSekunden, taeglichSystem } from "./taeglich.js?v=240";
+import { techSystem } from "./tech.js?v=240";
+import { forschungSystem, anzeige, tagNummer } from "./forschung.js?v=240";
+import { abwehrErstatten, geldDaten, geldFaktor, geldUmstellen, umtauschen, zeitalterWechseln, zurueckAufAnfang } from "./geld.js?v=240";
+import { drohnenSystem, drohnePruefen } from "./drohne.js?v=240";
+import { zielSystem } from "./zieldrohne.js?v=240";
+import { schildSystem } from "./schild.js?v=240";
+import { LEBEN_SCHRIFT, LEBEN_FLUESSIG, lebenFarbe, NEON_FARBEN, neonFarbe, SCHILDER, schildTeile, schildWahl, SCHILD_SCHRIFT, schriftGeht, schriftWahl, designTon } from "./farben.js?v=240";
+import { karteSetzen } from "./karte.js?v=240";
+import { bauteilSystem, BAUTEILE } from "./bauteile.js?v=240";
+import { tonSystem, tonWerte } from "./ton.js?v=240";
+import { erfolgeSystem } from "./erfolge.js?v=240";
+import { mechLevel } from "./statistik.js?v=240";
+import { FREI as ONLINE_FREI, onlineDienst, onlineSeite } from "./onlinestand.js?v=240";
+import { VERANTWORTLICH, rechtBereit, rechtText } from "./recht.js?v=240";
+import { allesLoeschen } from "./loeschen.js?v=240";
+import { avatarBild, eigenerAvatar, nameFehler, nameGesperrt, nameSauber, ranglisteDienst, ranglisteSeite } from "./rangliste.js?v=240";
+import { bauplanSystem } from "./bauplaene.js?v=240";
+import { kampfAnzeige, mechSeite, techSeite, haushaltSeite, tradingSeite, miningSeite, zeitreiseSeite } from "./artefakt-ui.js?v=240";
+import { blitzen, funken, zaehlen } from "./tipp.js?v=240";
+import { gleiten, halten } from "./bedienung.js?v=240";
+import { einkommenMelden, fehlen, grau, kopieren, sagen, speichernZeigen, wackeln } from "./antwort.js?v=240";
+import { bauplanMoment } from "./bauplan-moment.js?v=240";
+import { teileSystem } from "./teile.js?v=240";
+import * as grafik from "./grafik.js?v=240";
+import { haushaltSystem } from "./haushalt.js?v=240";
+import { abhaken, dran, vonVorn, zeigen as einstiegZeigen } from "./einstieg.js?v=240";
+import { auftrittOffen, auftrittZeigen, bossHilfe, bossRat, hilfeNiederlage, hilfeSieg, bossUrsache, kartenOffen, kartenPruefen, kartenQuelle, medailleMerken, medaillenZeile, fehlHinweis, neuAn, neuListe, satzLeiste, GOLD, goldZeigen, goldBeute, ueberLaden, ueberStand, ueberTempo, ueberZuenden, ueberSchritt, ueberErstesMal, UEBER, ziele, zielZeigen } from "./neu.js?v=240";
+import { aufstiegZeigen, bossNiederlageZeigen, geschafftZeigen, grossZu, zeitreiseErgebnis } from "./gross.js?v=240";
+import { bunkerSystem, bunkerSeite } from "./bunker.js?v=240";
+import { farmSystem } from "./farm.js?v=240";
+import * as Rig from "./rigs.js?v=240";
+import * as Handel from "./handel.js?v=240";
+import { reittierSystem } from "./reittiere.js?v=240";
+import { permaSystem } from "./perma.js?v=240";
+import { G } from "./gemini.js?v=240";
+import { drohneMalen } from "./drohne-bild.js?v=240";
+import { sammelFlug } from "./sammel-flug.js?v=240";
+import { buehneStarten, buehneZeigen, buehnenFenster, heilStufe, kulisseLaden, nachGegnern } from "./buehne.js?v=240";
+import { lookAnwenden, lookNr, METALLE, metallFarbe } from "./look.js?v=240";
+import { versionBeiRueckkehr, versionPruefen } from "./version.js?v=240";
+import "./ohne-netz.js?v=240";
 
 const $ = (id) => document.getElementById(id);
 
@@ -88,7 +88,7 @@ let letztesSpeichern = Date.now();
 
 
 async function json(pfad) {
-  const holen = () => fetch(pfad + "?v=229");
+  const holen = () => fetch(pfad + "?v=240");
   const antwort = await holen().catch(holen);
   if (!antwort.ok) throw new Error(pfad + " konnte nicht geladen werden");
   return antwort.json();
@@ -165,7 +165,7 @@ const bauRest = (art, i) => ausbauLauf(art, i).rest;
 const warten = (art) => ({
   belegt: () => bauBelegt(art),
   starten: (i, n, von) => {
-    const ganz = ausbauDauer(daten.einstellungen[["drohne", "ziel", "rakete"].includes(art) ? "bauzeitDrohne" : "bauzeit"], von, n);
+    const ganz = ausbauDauer(daten.einstellungen.bauzeit, von, n);
     laeufe()[kategorie(art, i)] = { art, i, n, rest: ganz, ganz };
   },
 });
@@ -973,7 +973,7 @@ const GRUPPEN = [
   },
   {
     id: "geld",
-    name: "Geld",
+    name: "Basis",
     reiter: [
       ["bunker-fenster", "Bunker", () => bunkerZeichnen()],
       ["handel-fenster", "BTC-Handel", () => handelZeichnen(), "bitcoin"],
@@ -1136,13 +1136,27 @@ const hilfeDa = () => {
 };
 const werteBezahlbar = () => upgradesHier().some(kaufbar);
 const teileFrei = () => (bauBelegt("teil") ? 0 : bauteile.baubar()), techFrei = () => (frei("tech") && !bauBelegt("tech") ? forschung.moeglich() : 0);
-const AUSBAU_REITER = { held: "mech-fenster", fortschritt: "tech-fenster", geld: "mining-fenster", zeitreise: "zeitmaschine-fenster" };
+const muniBezahlbar = () => !bauBelegt("muni") && Array.from({ length: bauteile.muniOffen() }, (_, i) => bauteile.muniStand(i).lv.some((l, k) => l < 12 && guthaben() >= bauteile.muniPreis(i, k))).some(Boolean);
+const raketeBezahlbar = () => { const i = frei("faehigkeiten") && !bauBelegt("rakete") ? raketeBillig() : undefined; return frei("faehigkeiten") && (!!freieRakete() || (i !== undefined && guthaben() >= faehigkeiten.levelKosten(i))); };
+const basisBereit = (mining) => {
+  const r = stand.gemeinsam.rigs, zahlbar = (i) => bunker.darf(i) && guthaben() >= bunker.preis(stand.gemeinsam.bunker[i]);
+  const wehr = (i) => bunker.wehrDarf(i) && guthaben() >= bunker.preis(stand.gemeinsam.wehr[i]);
+  const rig = (i) => { const p = Rig.preis(r, i < 12 ? "rig" : RIG_EXTRA[i - 12], i); return p !== null && p <= seite().btc.menge; };
+  return [
+    ["bunker-fenster", (!bauBelegt("bunker") && stand.gemeinsam.bunker.some((_, i) => zahlbar(i))) || (!bauBelegt("wehr") && [0, 1].some(wehr)) ? 1 : 0],
+    ["mining-fenster", mining],
+    ["rigs-fenster", frei("bitcoin") && rigsOffen() && !bauBelegt("rig") && [...Array(15).keys()].some(rig) ? 1 : 0],
+  ];
+};
+const AUSBAU_REITER = { held: "mech-fenster", fortschritt: "tech-fenster", zeitreise: "zeitmaschine-fenster" };
 function abzeichenZeichnen() {
   const bereit = (gruppe) => teile.alle().filter((t) => t.gruppe === gruppe && !bauBelegt("teile", t.id) && teile.baubar(t.id)).length;
+  const basis = basisBereit(frei("bitcoin") ? bereit("mining") : 0);
+  AUSBAU_REITER.geld = (basis.find(([, x]) => x) || basis[0])[0];
   const n = {
-    held: teileFrei() + (!bauBelegt("drohne") && sammelDrohne.baubar(guthaben()) ? 1 : 0) + (!bauBelegt("schild") && schild.baubar() ? 1 : 0) + (werteBezahlbar() ? 1 : 0),
+    held: teileFrei() + (!bauBelegt("drohne") && sammelDrohne.baubar(guthaben()) ? 1 : 0) + (!bauBelegt("schild") && schild.baubar() ? 1 : 0) + (werteBezahlbar() ? 1 : 0) + (!bauBelegt("ziel") && zielDrohne.baubar(guthaben()) ? 1 : 0) + (muniBezahlbar() ? 1 : 0) + (raketeBezahlbar() ? 1 : 0),
     fortschritt: techFrei(),
-    geld: (frei("bitcoin") ? bereit("mining") : 0),
+    geld: basis.reduce((a, [, x]) => a + x, 0),
     zeitreise: bereit("zeit"),
   };
   zielZeigen($("arena"), kampf.imDungeon() || kammerOffen || einstiegId || $("pilot-frage") || kampf.zustand().boss || !$("beute-streifen").hidden ? [] : ziele(n.held, n.fortschritt, taeglich.truheBereit(), bossFehltJetzt()), (gruppe, fenster, reiter) => (gruppe === "truhe" ? aufgabenZeigen() : zumAusbau(gruppe, fenster, undefined, reiter)));
@@ -1150,7 +1164,7 @@ function abzeichenZeichnen() {
     const t = n[b.dataset.id] > 99 ? "99+" : String(n[b.dataset.id] || "");
     if (b.dataset.n !== t) b.dataset.n = t;
   }
-  for (const k of $("reiter").children) k.classList.toggle("geht", n[offeneGruppe] > 0 && k.dataset.reiter === AUSBAU_REITER[offeneGruppe]);
+  for (const k of $("reiter").children) k.classList.toggle("geht", offeneGruppe === "geld" ? basis.some(([r, x]) => x && r === k.dataset.reiter) : n[offeneGruppe] > 0 && k.dataset.reiter === AUSBAU_REITER[offeneGruppe]);
   menuePunkte();
 }
 
@@ -1670,6 +1684,10 @@ const raketenPlatz = () => {
   return faehigkeiten.plaetze() > alle.length ? 0 : offen[faehigkeiten.plaetze() - 1 - (alle.length - offen.length)] || 0;
 };
 function faehigkeitenZeichnen() {
+  const sammelt = faehigkeiten.sammeln(), sk = $("raketen-sammeln");
+  sk.textContent = sammelt ? "Sammeln: an · feuert nur auf Elite und Boss" : "Sammeln: aus";
+  sk.setAttribute("aria-pressed", sammelt);
+  sk.onclick = () => (faehigkeiten.sammelnSchalten(), faehigkeitenZeichnen(), sichern());
   const alle = Array.from({ length: SKILL_ANZAHL }, (_, i) => faehigkeiten.werte(i));
   const combos = faehigkeiten.combos(), top = faehigkeiten.staerkste();
   $("combo-zeile").replaceChildren(el("h3", "", "Combos: beide Raketen anlegen"), ...faehigkeiten.fusionen().map((f) => {
@@ -1784,7 +1802,7 @@ function raketenAusbau() {
   rKarte.zeigen({
     art: "rakete", i: [w.nr, rUp], lauf: ausbauLauf("rakete"), geld, wahl: rUp,
     kacheln: w.lv.map((x, k) => ({ text: "Lv " + x, fertig: x >= 12, up: x < 12 && geld >= w.preise[k] })),
-    name: RAKETEN_UPDATES[rUp][0], zeile: evo(w) + "Level " + st + "/12", balken: st, preis: voll ? 0 : preis, zeit: bauzeit(daten.einstellungen.bauzeitDrohne, st),
+    name: RAKETEN_UPDATES[rUp][0], zeile: evo(w) + "Level " + st + "/12", balken: st, preis: voll ? 0 : preis, zeit: bauzeit(daten.einstellungen.bauzeit, st),
     wert: kurz(w.wirkung), nachher: voll || w.nachher(rUp) === w.wirkung ? "" : kurz(w.nachher(rUp)), info: w.name,
     zusatz: w.rang < 11 ? "Alle 12 auf Level 12, dann kommt Evo " + (w.rang + 2) + "." : "",
     grund: w.wartet ? "🔒 Bauplan fehlt" : voll ? "Fertig" : "",
@@ -2310,21 +2328,30 @@ function stufeBuchen(u) {
   return true;
 }
 const AUSBAU_NAME = { tech: "Tech-Baum", drohne: "Sammel-Drohne", ziel: "Ziel-Drohne", schild: "Schutzschild", teil: "Bauteil", muni: "Munition", rakete: "Rakete", werkstatt: "Raketen-Werkstatt", bunker: "Bunker", wehr: "Verteidigung", firma: "Firma", farm: "Mining", teile: "Zubehör", rig: "Rig-Shop", perma: "Perma-Baum" };
+const evoStand = () => [
+  ["Bauteile", bauteile.evo()],
+  ...Array.from({ length: bauteile.muniOffen() }, (_, i) => [bauteile.munition(i).name, bauteile.muniStand(i).evo]),
+  ["Sammel-Drohne", sammelDrohne.evo()], ["Ziel-Drohne", zielDrohne.evo()],
+  ...faehigkeiten.aktive().map((i) => faehigkeiten.werte(i)).map((w) => [w.name, w.rang + 1]),
+];
+const evoMelden = (zeilen) => (document.querySelector(".fenster:not([hidden])") ? setTimeout(() => evoMelden(zeilen), 500) : infoZeigen(() => ({ titel: "Neue Evo erreicht", zeilen, knoepfe: [{ text: "Weiter", zu: true, aktion: () => {} }] })));
 function bauTakt(sekunden) {
   const da = [], evoDa = [];
   for (const [k, a] of Object.entries(laeufe())) {
     if ((a.rest -= sekunden) > 0) continue;
     delete laeufe()[k];
-    const evo = bauteile.evo(), muni = bauteile.muniOffen(), wert = a.art === "teil" ? bauteile.wert(a.i) : 0;
+    const vorher = new Map(evoStand()), muni = bauteile.muniOffen(), evo = bauteile.evo(), wert = a.art === "teil" ? bauteile.wert(a.i) : 0;
     ausbauBuchen(stand.gemeinsam, a, seite());
     const neu = bauteile.evo() > evo;
-    if (neu) evoDa.push("EVO " + bauteile.evo() + "!" + (bauteile.muniOffen() > muni ? " Neue Munition: " + bauteile.munition().name : ""));
-    else da.push(AUSBAU_NAME[a.art]);
+    for (const [name, e] of evoStand()) if (vorher.has(name) && e > vorher.get(name)) evoDa.push(name + ": Evo " + e);
+    if (bauteile.muniOffen() > muni) evoDa.push("Neue Munition: " + bauteile.munition().name);
+    if (!neu) da.push(AUSBAU_NAME[a.art]);
     if (a.art === "teil") mechZeichnen.teilFertig(a.i, neu ? 0 : bauteile.wert(a.i) - wert);
     if (a.art === "rakete" || a.art === "werkstatt") faehigkeitenZeichnen();
   }
   if (da.length || evoDa.length) {
-    kurzMeldung(evoDa[0] || (da.length > 1 ? "Ausbau fertig: " + da.length + " Stück" : "Ausbau fertig: " + da[0]));
+    if (evoDa.length) evoMelden(evoDa);
+    else kurzMeldung(da.length > 1 ? "Ausbau fertig: " + da.length + " Stück" : "Ausbau fertig: " + da[0]);
     anzeigeAktualisieren();
     if (!$("info").hidden) infoZeichnen();
     sichern();
@@ -2476,7 +2503,7 @@ const mechSkin = () => {
   const s = stand.gemeinsam.figur.skin;
   return s && s <= bauteile.evo() ? s : 0;
 };
-const look = () => ({ rahmen: lookNr(stand.gemeinsam.figur.rahmen, bauteile.evo(), mechSkin() || bauteile.evo()), schrift: lookNr(stand.gemeinsam.figur.schrift, bauteile.evo(), 0) });
+const look = () => ({ rahmen: lookNr(stand.gemeinsam.figur.rahmen, bauteile.evo(), mechSkin() || bauteile.evo()), schrift: lookNr(stand.gemeinsam.figur.schrift, bauteile.evo(), 0), ton: designTon(schildWahl(stand.gemeinsam.einstellungen.schild), stand.gemeinsam.einstellungen.schildUm === 1) });
 const aussehenEvo = () => mechSkin() || bauteile.evo();
 const schildTon = () => neonFarbe(stand.gemeinsam.figur.schildFarbe, bauteile.evo(), aussehenEvo()).farbe;
 
@@ -3766,6 +3793,7 @@ function knoepfeVerbinden() {
       stand.gemeinsam.einstellungen[key] = i;
       sichern();
       schildZeigen();
+      lookAnwenden(look());
     });
     return k;
   }));
@@ -4094,7 +4122,6 @@ async function start() {
     meldung: (t) => kurzMeldung(t),
     ausbauLauf,
     bauzeit: (von) => bauzeit(daten.einstellungen.bauzeit, von),
-    bauzeitDrohne: (von) => bauzeit(daten.einstellungen.bauzeitDrohne, von),
     zaehlen: tagZaehlen,
     geaendert: () => {
       anzeigeAktualisieren();

@@ -36,7 +36,7 @@ export function raketenPruefen(r) {
   const stufe = Array.from({ length: ANZAHL }, (_, i) => (Number(r.stufe[i]) >= 0 ? Math.min(LETZTE, ganz(r.stufe[i], 0)) : -1));
   stufe[0] = Math.max(0, stufe[0]);
   const up = Array.from({ length: 12 }, (_, i) => (stufe[i] >= 0 ? upPruefen(r.up?.[i]) : null));
-  return { stufe, up, an: [...new Set(Array.isArray(r.an) ? r.an : [])].filter((i) => stufe[i] >= 0), plaetze: ganz(r.plaetze, 0), frei: ganz("frei" in r ? r.frei : r.plaetze, 1), bonus: Math.max(1, Number(r.bonus) || 1), werkstatt: Math.min(12, ganz(r.werkstatt, 0)), ...gemerkt(r, "vorrat"), ...gemerkt(r, "bau") };
+  return { stufe, up, ...(r.sammeln ? { sammeln: true } : {}), an: [...new Set(Array.isArray(r.an) ? r.an : [])].filter((i) => stufe[i] >= 0), plaetze: ganz(r.plaetze, 0), frei: ganz("frei" in r ? r.frei : r.plaetze, 1), bonus: Math.max(1, Number(r.bonus) || 1), werkstatt: Math.min(12, ganz(r.werkstatt, 0)), ...gemerkt(r, "vorrat"), ...gemerkt(r, "bau") };
 }
 
 export function faehigkeitenSystem(api) {
@@ -291,6 +291,7 @@ export function faehigkeitenSystem(api) {
         if (!n || zeit - (letzte[i] ?? -PAUSE) < PAUSE - 1e-9 || zeit - letzteRakete < ABSTAND - 1e-9) continue;
         const ziele = kampf.ziele(), arten = (fusion(i)?.paar || [i]).map((k) => d().aktiv[k].art).filter(Boolean);
         if (!ziele.length) continue;
+        if (r().sammeln && !ziele.some((g) => g.boss || g.zwischen || g.typ === "elite")) continue;
         const laeuft = arten.filter((x) => x !== "heil");
         if (laeuft.length ? laeuft.some(an) : arten.length && kampf.voll?.()) continue;
         if (d().aktiv[i].wert && ziele.reduce((s, g) => s + g.leben, 0) - flug.reduce((s, f) => s + f.m, 0) <= api.grundSchaden()) continue;
@@ -322,6 +323,8 @@ export function faehigkeitenSystem(api) {
       const top = Math.max(...l.map((f) => f.wert));
       return l.map((f) => ({ ...f, beste: f.wert === top }));
     },
+    sammeln: () => !!r().sammeln,
+    sammelnSchalten: () => void (r().sammeln = !r().sammeln),
     lagerFuellen: () => void (r().vorrat = {}),
     werkstatt: () => ({ stufe: werk(), max: Math.min(12, api.hoechstes?.() ?? 12), plaetze: plaetzeLager(), kosten: werk() < 12 ? api.werkstattKosten(werk() + 1) : 0 }),
     werkstattKaufen() {

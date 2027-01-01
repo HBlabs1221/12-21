@@ -1,3 +1,4 @@
+import { kampfSchub } from "./duesen.js?v=240";
 const ROHR = [176 - 114.5, 89 - 80];
 export function zielRaum(cv, stufe, wurzel = "") {
   const g = cv.getContext("2d"), B = (p) => Object.assign(new Image(), { src: wurzel + p });
@@ -31,7 +32,7 @@ export function zielRaum(cv, stufe, wurzel = "") {
     const soll = Math.max(-0.2, Math.min(0.3, Math.atan2(Z.y - y, Z.x - x) * 0.45));
     a += ruhig ? soll - a : (soll - a) * Math.min(1, dt * 6);
     const c = Math.cos(a), sn = Math.sin(a), LX = x + (c * ROHR[0] - sn * ROHR[1]) * s, LY = y + (sn * ROHR[0] + c * ROHR[1]) * s;
-    if (dr.naturalWidth) g.save(), g.translate(x, y), g.rotate(a), g.drawImage(dr, -114.5 * s, -80 * s, 229 * s, 160 * s), g.restore();
+    if (dr.naturalWidth) g.save(), g.translate(x, y), g.rotate(a), g.drawImage(dr, -114.5 * s, -80 * s, 229 * s, 160 * s), window.EFFEKTE !== "aus" && kampfSchub(g, drNr, s, t), g.restore();
     const k = Math.min(1, u / 0.45), e = k * k * (3 - 2 * k), KX = V.x + (Z.x - V.x) * e, KY = V.y + (Z.y - V.y) * e;
     const an = Math.max(0, Math.min(1, (u - 0.45) / 0.2)) * (u > 2.6 ? Math.max(0, (2.8 - u) / 0.2) : 1);
     g.save();

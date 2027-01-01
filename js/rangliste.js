@@ -1,11 +1,11 @@
-import { halten } from "./bedienung.js?v=229";
+import { halten } from "./bedienung.js?v=240";
 export const ZUGANG = { url: "https://ghjbatbqycnvhstvsgpe.supabase.co", key: "sb_publishable__iIExxDEKDpCzA9gIMLDyQ_pvSc8CXs", frei: true };
 
 const MERKER = "the-game-rangliste";
 const dehnen = (woerter) => woerter.split(",").map((w) => [...w].map((c) => c + "+").join("")).join("|");
-export const LANG = dehnen("pimmel,sackratte,sacksau,sackgesicht,arschloch,arschgeige,arschgesicht,arschkrampe,schlampe,hurensohn,scheiss,schwuchtel,missgeburt,motherfucker,asshole,dickhead,cocksucker,siegheil,hitler,faggot,bastard,bollocks,moderator,hblabs");
+export const LANG = dehnen("pimmel,sackratte,sacksau,sackgesicht,arschloch,arschgeige,arschgesicht,arschkrampe,schlampe,hurensohn,scheiss,schwuchtel,missgeburt,motherfucker,asshole,dickhead,cocksucker,siegheil,hitler,faggot,bastard,bollocks,moderator,hblabs,ritzenlurch,arschritze,schwanzlutscher,drecksau,drecksack,hackfresse,pissnelke,pissgesicht,nuttensohn,hurenbock");
 export const KURZ = [dehnen("fuck,shit,fotz,wichs,wixx,wixer,nigg,porn,penis,vagina,fick,muschi,titte,nutte,kacke,pisse,möse,bitch,whore,slut,cunt,dildo,pussy,wanker,retard,spast,kanake,admin"), "(^|[^c])h+u+r+e+", "(^|[^g])n+a+z+i+($|[^fmr])"].join("|");
-export const EXAKT = dehnen("arsch,sex,anal,anus,cock,rape,rapist,fag,kys,twat,mongo");
+export const EXAKT = dehnen("arsch,sex,anal,anus,cock,rape,rapist,fag,kys,twat,mongo,ritze,pisser,spacko,nutten");
 export const frist = (ms) => AbortSignal.timeout?.(ms);
 export const POWER_MAX = 1e18;
 

@@ -1,5 +1,5 @@
-import { mechPruefen } from "./bauteile.js?v=229";
-import { raketeBuchen } from "./faehigkeiten.js?v=229";
+import { mechPruefen, muniBuchen } from "./bauteile.js?v=240";
+import { raketeBuchen } from "./faehigkeiten.js?v=240";
 
 
 export const bauzeit = (liste, stufe) => liste[stufe % liste.length];
@@ -29,13 +29,13 @@ export function ausbauPruefen(roh) {
 function einPruefen(roh, hoechstens = 14655) {
   const zahlen = [].concat(roh?.i ?? 0), n = Number(roh?.n), rest = Number(roh?.rest);
   if (!AUSBAU_ARTEN.includes(roh?.art) || !(n >= 1 && n <= 12) || !(rest > 0)) return null;
-  if (MIT_NAME.includes(roh.art) ? typeof roh.i !== "string" || !/^[a-z][\w-]{0,39}$/i.test(roh.i) : zahlen.length !== (["tech", "perma", "rakete"].includes(roh.art) ? 2 : 1) || !zahlen.every((x) => Number.isInteger(x) && x >= 0 && x < 100)) return null;
+  if (MIT_NAME.includes(roh.art) ? typeof roh.i !== "string" || !/^[a-z][\w-]{0,39}$/i.test(roh.i) : zahlen.length !== (["tech", "perma", "rakete", "muni"].includes(roh.art) ? 2 : 1) || !zahlen.every((x) => Number.isInteger(x) && x >= 0 && x < 100)) return null;
   return { art: roh.art, i: roh.i, n: Math.floor(n), rest: Math.min(hoechstens, rest), ganz: Math.min(hoechstens, Math.max(rest, Number(roh.ganz) || 0)) };
 }
 export function ausbauBuchen(g, { art, i, n }, s) {
   const bis12 = (l) => l && i in l && (l[i] = Math.min(12, l[i] + n));
   if (art === "teil") bis12(g.mech.lv), (g.mech = mechPruefen(g.mech));
-  if (art === "muni") bis12(g.mech.muni);
+  if (art === "muni" && Array.isArray(i)) muniBuchen(g.mech, i, n);
   if (art === "bunker") bis12(g.bunker);
   if (art === "wehr") bis12(g.wehr);
   const r = s?.faehigkeiten?.raketen;
