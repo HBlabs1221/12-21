@@ -1,6 +1,6 @@
 
-import { zielFolge } from "./zieldrohne.js?v=225";
-import { tagNummer } from "./forschung.js?v=225";
+import { zielFolge } from "./zieldrohne.js?v=226";
+import { tagNummer } from "./forschung.js?v=226";
 
 export const TOD_SEKUNDEN = 5;
 const PORTAL_SEKUNDEN = 3.2;

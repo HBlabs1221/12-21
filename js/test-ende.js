@@ -1,4 +1,4 @@
-import { geldUmstellen } from "./geld.js?v=225";
+import { geldUmstellen } from "./geld.js?v=226";
 const STAND = "the-game-spielstand", SCHALTER = "the-game-testmodus", RAFFER = "the-game-echter-test";
 
 export function testEnde(ablage, zeitalter) {

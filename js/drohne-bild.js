@@ -1,4 +1,4 @@
-import "./bunker-bild.js?v=225";
+import "./bunker-bild.js?v=226";
 const B = 184, H = 150;
 const DUESEN = [
   [[114, 129], [72, 117]],

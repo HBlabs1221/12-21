@@ -1,6 +1,6 @@
-import { fehlen } from "./antwort.js?v=225";
-import { restKurz } from "./bauzeit.js?v=225";
-import { wirkungFarbe } from "./farben.js?v=225";
+import { fehlen } from "./antwort.js?v=226";
+import { restKurz } from "./bauzeit.js?v=226";
+import { wirkungFarbe } from "./farben.js?v=226";
 
 export function laufText(lauf, art, i = 0) {
   if (!lauf) return null;

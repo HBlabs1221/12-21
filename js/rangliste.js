@@ -1,4 +1,4 @@
-import { halten } from "./bedienung.js?v=225";
+import { halten } from "./bedienung.js?v=226";
 export const ZUGANG = { url: "https://ghjbatbqycnvhstvsgpe.supabase.co", key: "sb_publishable__iIExxDEKDpCzA9gIMLDyQ_pvSc8CXs", frei: true };
 
 const MERKER = "the-game-rangliste";
@@ -121,7 +121,7 @@ export function ranglisteDienst({ zugang = ZUGANG, platz = globalThis.localStora
   };
 }
 
-export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avatar, titel = () => "", profil }) {
+export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avatar, titel = () => "", profil, online }) {
   const namensFeld = (text, unten) => {
     const b = el("b", "rang-name", text);
     if (unten) b.append(el("small", "rang-titel", unten));
@@ -134,6 +134,13 @@ export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avat
     return k;
   };
   const hinweis = (t) => el("p", "hinweis", t);
+  const sichern = async () => {
+    const d = online && online();
+    if (!d) return;
+    const r = await (d.daten().code ? d.sichern() : d.einschalten());
+    if (r !== "ok") throw Object.assign(new Error(r === "frage" ? "Online liegt ein anderer Spielstand. Öffne Einstellungen → Spielstand." : "Die Online-Sicherung ging nicht. Bitte später nochmal."), { art: "sicherung" });
+  };
+  const PFLICHT = "Zur Rangliste gehört die Online-Sicherung: Dein Spielstand wird laufend online gesichert. Deinen Code findest du unter Einstellungen → Spielstand, schreib ihn auf.";
 
   function formular() {
     const fehler = nameFehler(name());
@@ -142,20 +149,22 @@ export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avat
     zeile.append(bild(avatar() || evo()), namensFeld(nameSauber(name()), titel()));
     const ja = Object.assign(el("input"), { type: "checkbox" });
     const schalter = el("label", "schalter");
-    schalter.append(ja, " Ja, ich will in die Rangliste.");
+    schalter.append(ja, " Ja, ich will in die Rangliste, mit Online-Sicherung.");
     const meldung = hinweis(dienst.daten().alt ? VERLOREN : "");
     box.replaceChildren(
       zeile,
-      hinweis("Datenschutz: Erst wenn du mitmachst, werden Spielername, Titel, Power, Avatar-Nummer und zwei zufällige Kennungen an unseren Speicher bei Supabase (EU) gesendet. Eine Kennung steckt in deinem Spielstand, damit du nach einem Gerätewechsel nicht doppelt in der Liste stehst. Dabei wird technisch auch deine IP-Adresse verarbeitet; gegen Missbrauch zählen wir neue Einträge kurz unter einem Hash davon. Name, Titel, Power und Avatar sehen alle Mitspieler. Gegen Schummeln wird die Power auf Glaubwürdigkeit geprüft (dafür werden dein höchster Wert und die Zeit deiner letzten Meldung gespeichert); unglaubwürdige Einträge werden für andere ausgeblendet. Nimm nicht deinen echten Namen. Du kannst deinen Eintrag hier jederzeit löschen. Fragen zum Datenschutz: HB Labs, 1221game.hblabs@gmail.com"),
+      hinweis(PFLICHT),
+      hinweis("Datenschutz: Erst wenn du mitmachst, werden Spielername, Titel, Power, Avatar-Nummer und zwei zufällige Kennungen an unseren Speicher bei Supabase (EU) gesendet. Eine Kennung steckt in deinem Spielstand, damit du nach einem Gerätewechsel nicht doppelt in der Liste stehst. Dabei wird technisch auch deine IP-Adresse verarbeitet; gegen Missbrauch zählen wir neue Einträge kurz unter einem Hash davon. Name, Titel, Power und Avatar sehen alle Mitspieler. Gegen Schummeln wird die Power auf Glaubwürdigkeit geprüft (dafür werden dein höchster Wert und die Zeit deiner letzten Meldung gespeichert); unglaubwürdige Einträge werden für andere ausgeblendet. Nimm nicht deinen echten Namen. Für die Online-Sicherung werden außerdem dein Spielstand ohne Profil-Namen, eine Geräte-Kennung und ein Hash deines Codes gesendet. Über die Kennung im Spielstand prüft der Server, dass es zu deinem Eintrag eine Sicherung gibt. Wird 12 Monate lang nichts gesichert, löschen wir sie (ganz neue, nur einmal gesicherte Stände mit Level unter 5 schon nach 30 Tagen). Du kannst deinen Eintrag hier und deinen Online-Stand unter Einstellungen jederzeit löschen. Fragen zum Datenschutz: HB Labs, 1221game.hblabs@gmail.com"),
       schalter,
       knopf("Mitmachen", "", async () => {
         if (!ja.checked) return (meldung.textContent = "Ohne dein Ja wird nichts gesendet.");
         meldung.textContent = "Sende …";
         try {
+          if (!spieler().probe) await sichern();
           await dienst.beitreten(name(), avatar() || evo());
           zeigen();
         } catch (e) {
-          meldung.textContent = e.status === 429 ? "Gerade zu viele neue Einträge. Bitte später nochmal." : "Keine Verbindung. Bitte später nochmal.";
+          meldung.textContent = e.art ? e.message : e.status === 429 ? "Gerade zu viele neue Einträge. Bitte später nochmal." : "Keine Verbindung. Bitte später nochmal.";
         }
       }),
       meldung,
@@ -193,7 +202,28 @@ export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avat
       const titelSchalter = el("label", "schalter");
       titelSchalter.append(an, " Alle Mitspieler dürfen meinen Titel sehen");
       an.addEventListener("change", () => dienst.titelZeigen(an.checked).catch(() => {}));
+      const fehlt = [];
+      if (r.gesichert === false) {
+        const bis = r.frist && Date.parse(r.frist) > Date.now() ? new Date(r.frist).toLocaleDateString("de-DE") : "";
+        const m = hinweis("");
+        fehlt.push(
+          hinweis(bis ? "Dein Eintrag ist für andere nur noch bis " + bis + " sichtbar." : "Andere sehen deinen Eintrag gerade nicht."),
+          hinweis(PFLICHT),
+          knopf("Online-Sicherung einschalten", "", async () => {
+            m.textContent = "Sende …";
+            try {
+              await sichern();
+              await dienst.senden();
+              zeigen();
+            } catch (e) {
+              m.textContent = e.art ? e.message : "Keine Verbindung. Bitte später nochmal.";
+            }
+          }),
+          m,
+        );
+      }
       box.replaceChildren(
+        ...fehlt,
         hinweis("Spieler in der Rangliste: " + r.anzahl + (r.platz ? " · Dein Platz: " + r.platz : "")),
         liste,
         titelSchalter,
