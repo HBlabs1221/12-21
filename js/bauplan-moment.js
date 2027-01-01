@@ -1,4 +1,4 @@
-import { blitzen, ruhig } from "./tipp.js?v=227";
+import { blitzen, ruhig } from "./tipp.js?v=228";
 
 const HOECHSTENS = 5;
 let laufend = null;

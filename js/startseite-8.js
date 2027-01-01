@@ -1,4 +1,4 @@
-import { LOGO, mech } from "./startseite.js?v=227";
+import { LOGO, mech } from "./startseite.js?v=228";
 const b = (n) => (/^(logo|rad-)/.test(n) ? "bilder/startseiten/gemeinsam/" : "bilder/startseiten/mech/") + n + ".webp";
 const VORN = [0, 0.44, 0.88, 1.32, 2.3, 2.74], HINTEN = [0.22, 0.66, 1.1, 2.08, 2.52, 2.96];
 const kugeln = (zeiten, x, y) => zeiten.map((t) => `<img class="s08-s" style="--x:${x}%;--y:${y}%;--v:${t}s" src="${b("kugel")}" alt="">`).join("");
