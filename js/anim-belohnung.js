@@ -1,4 +1,4 @@
-import { effekt, aus, streifen, da, feld } from "./anim.js?v=224";
+import { effekt, aus, streifen, da, feld } from "./anim.js?v=225";
 
 export const levelWert = (text) => +(/Lv\s*(\d+)/.exec(text || "") || [0, 0])[1];
 const klemm = (x) => Math.min(1, Math.max(0, x));

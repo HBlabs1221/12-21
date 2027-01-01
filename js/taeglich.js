@@ -1,4 +1,4 @@
-import { tagNummer } from "./forschung.js?v=224";
+import { tagNummer } from "./forschung.js?v=225";
 
 const ganz = (x) => Math.max(0, Math.floor(Number(x)) || 0);
 export const TRUHE_AB = 10;

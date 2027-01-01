@@ -1,5 +1,5 @@
-import { andocken, KONTAKT } from "./zentrale-effekte.js?v=224";
-import { armArbeitet, armAuftrag } from "./zentrale-arme.js?v=224";
+import { andocken, KONTAKT } from "./zentrale-effekte.js?v=225";
+import { armArbeitet, armAuftrag } from "./zentrale-arme.js?v=225";
 export const PLAETZE = [
   { nr: 0, name: "Bauteile", ziel: [0.478, 0.834], satz: "Hier baue ich ihn aus. Fang mit einem Teil an, das leuchtet." },
   { nr: 1, name: "Munition", ziel: [0.5, 0.611], satz: "Neue Munition. Die alte wirkt schwächer weiter." },

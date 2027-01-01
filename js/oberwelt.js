@@ -1,9 +1,9 @@
 const G = [[[294,392,297],[690,262,241]],[[278,385,302],[667,313,220]],[[306,383,296],[693,320,191]],[[240,381,295],[625,256,217]],[[289,384,288],[677,304,239]],[[329,396,319],[729,318,201]],[[299,391,305],[694,307,177]],[[366,385,266],[755,318,201]],[[334,399,194],[737,291,233]],[[311,367,365],[682,329,348]],[[278,398,231],[680,306,220]],[[302,396,286],[702,306,225]]];
 const ROHR = [[[.21,.14],[.02,.79]],[[.02,.17],[.16,.9]],[[.16,.13],[.08,.81]],[[.01,.2],[.02,.89]],[[.02,.08],[.18,.91]],[[.08,.15],[.02,.89]],[[.23,.12],[.12,.75]],[[.09,.06],[.27,.92]],[[.13,.2],[.01,.86]],[[.45,.32],[.26,.79]],[[.04,.23],[.02,.8]],[[.04,.21],[.02,.93]]];
 const zwei = (n) => String(n).padStart(2, "0");
-import { mauern } from "./mauer.js?v=224";
-import { hintergrund } from "./hintergrund.js?v=224";
-import { goldBeute } from "./bunker-beute.js?v=224";
+import { mauern } from "./mauer.js?v=225";
+import { hintergrund } from "./hintergrund.js?v=225";
+import { goldBeute } from "./bunker-beute.js?v=225";
 export const wellenGroesse = (evo) => 5 + Math.min(12, Math.max(1, evo));
 export const istRaubzug = (welle) => welle % 2 === 1;
 export const angriffsArt = (nr, flieger) => (nr % 3 === 0 ? "rakete" : flieger ? "kugel" : "kanone");
