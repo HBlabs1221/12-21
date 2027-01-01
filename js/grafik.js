@@ -1,6 +1,6 @@
 
-import { fernVon } from "./fernwaffen.js?v=218";
-import { G, TIER_DATEI, REITTIER_DATEI } from "./gemini.js?v=218";
+import { fernVon } from "./fernwaffen.js?v=219";
+import { G, TIER_DATEI, REITTIER_DATEI } from "./gemini.js?v=219";
 
 const U = "#2e1c12";
 const S = `stroke="${U}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -350,7 +350,7 @@ export function setTeilBild(teil, set, q = 0) {
     const kraft = Math.max(0, q);
     const auflage = alsBild(["muni", set.thema, kraft].join("|"), () => svg(64, 64, veredelung("schild", kraft, set)));
     const hinten = kraft >= 6 ? ", " + alsBild(["muni-aura"], () => svg(64, 64, aura())) : "";
-    return `${auflage}, url("bilder/fern/muni-${set.thema}.webp?v=218")${hinten}`;
+    return `${auflage}, url("bilder/fern/muni-${set.thema}.webp?v=219")${hinten}`;
   }
   if (set && ["berserker", "bollwerk", "sturm", "pluenderer"].includes(set.thema) && teil !== "schild") {
     const kraft = Math.max(0, q);
@@ -406,9 +406,9 @@ export function stueckBild(platz, zeitalter, id, leer) {
   if (leer) return leerPlatzBild(platz);
   const datei = ITEM_PLAETZE.includes(platz) ? platz : platz === "ring" ? "ring1" : "waffe";
   const fw = datei === "waffe" && zeitalter ? fernVon(zeitalter.nummer, id) : null;
-  if (fw) return `url("bilder/fern/${fw.icon}.webp?v=218")`;
+  if (fw) return `url("bilder/fern/${fw.icon}.webp?v=219")`;
   if (platz === "schild" && zeitalter && zeitalter.nummer >= 1 && zeitalter.nummer <= 12) return G("munition/" + MUNITION[zeitalter.nummer - 1]);
-  if (zeitalter && zeitalter.nummer >= 1 && zeitalter.nummer <= 12) return `url("bilder/items/z${zeitalter.nummer}/${datei}.webp?v=218")`;
+  if (zeitalter && zeitalter.nummer >= 1 && zeitalter.nummer <= 12) return `url("bilder/items/z${zeitalter.nummer}/${datei}.webp?v=219")`;
   const art = platz.startsWith("ring") ? "ring" : platz;
   const v = varianten.get(id) || 0;
   return alsBild(["stueck", art, zeitalter.id, v, leer ? 1 : 0].join("|"), () => {
@@ -863,7 +863,7 @@ let eiWeiss = null;
 function eiFaerben(farbe) {
   if (eiLaeuft[farbe]) return;
   eiLaeuft[farbe] = true;
-  if (!eiWeiss) eiWeiss = new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "bilder/gemini/eier/ei.webp?v=218"; });
+  if (!eiWeiss) eiWeiss = new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "bilder/gemini/eier/ei.webp?v=219"; });
   eiWeiss.then((i) => {
     if (!i) return;
     const c = document.createElement("canvas");

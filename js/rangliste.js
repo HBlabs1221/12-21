@@ -1,4 +1,4 @@
-import { halten } from "./bedienung.js?v=218";
+import { halten } from "./bedienung.js?v=219";
 export const ZUGANG = { url: "https://ghjbatbqycnvhstvsgpe.supabase.co", key: "sb_publishable__iIExxDEKDpCzA9gIMLDyQ_pvSc8CXs", frei: true };
 
 const MERKER = "the-game-rangliste";
@@ -78,7 +78,7 @@ export function ranglisteDienst({ zugang = ZUGANG, platz = globalThis.localStora
     await anfrage("/rest/v1/rangliste?on_conflict=id", {
       token: a.access,
       kopf: { Prefer: "resolution=merge-duplicates,return=minimal" },
-      body: { id: a.id, name: d.name, power: Math.min(POWER_MAX, s.power), avatar: avatarZahl(s.avatar || d.avatar) },
+      body: { id: a.id, name: d.name, power: Math.min(POWER_MAX, s.power), avatar: avatarZahl(s.avatar || d.avatar), ...(d.titelJa !== undefined && { titel: (d.titelJa && s.titel) || null }) },
     });
     return true;
   }
@@ -91,9 +91,10 @@ export function ranglisteDienst({ zugang = ZUGANG, platz = globalThis.localStora
       const fehler = nameFehler(name);
       if (fehler) throw new Error(fehler);
       if (!aktiv || spieler().probe) return false;
-      merken({ ...lesen(), ja: true, name: nameSauber(name), avatar: avatarZahl(avatar) });
+      merken({ ...lesen(), ja: true, name: nameSauber(name), avatar: avatarZahl(avatar), ...(!lesen().ja && { titelJa: true }) });
       return senden();
     },
+    titelZeigen: (an) => (merken({ ...lesen(), titelJa: !!an }), senden()),
     async liste() {
       if (!aktiv || !lesen().ja) return null;
       const a = await anmelden();
@@ -145,7 +146,7 @@ export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avat
     const meldung = hinweis(dienst.daten().alt ? VERLOREN : "");
     box.replaceChildren(
       zeile,
-      hinweis("Datenschutz: Erst wenn du mitmachst, werden Spielername, Power, Avatar-Nummer und eine zufällige Kennung an unseren Speicher bei Supabase (EU) gesendet. Dabei wird technisch auch deine IP-Adresse verarbeitet. Name, Power und Avatar sehen alle Mitspieler. Nimm nicht deinen echten Namen. Du kannst deinen Eintrag hier jederzeit löschen. Fragen zum Datenschutz: HB Labs, 1221game.hblabs@gmail.com"),
+      hinweis("Datenschutz: Erst wenn du mitmachst, werden Spielername, Titel, Power, Avatar-Nummer und eine zufällige Kennung an unseren Speicher bei Supabase (EU) gesendet. Dabei wird technisch auch deine IP-Adresse verarbeitet; gegen Missbrauch zählen wir neue Einträge kurz unter einem Hash davon. Name, Titel, Power und Avatar sehen alle Mitspieler. Nimm nicht deinen echten Namen. Du kannst deinen Eintrag hier jederzeit löschen. Fragen zum Datenschutz: HB Labs, 1221game.hblabs@gmail.com"),
       schalter,
       knopf("Mitmachen", "", async () => {
         if (!ja.checked) return (meldung.textContent = "Ohne dein Ja wird nichts gesendet.");
@@ -185,12 +186,17 @@ export function ranglisteSeite({ box, dienst, el, zahl, spieler, evo, name, avat
       const liste = el("ol", "rang-liste");
       r.top.forEach((z, i) => {
         const zeile = el("li", z.ich ? "ich" : "");
-        zeile.append(bild(z.avatar), el("span", "", i + 1 + "."), namensFeld(String(z.name), z.ich && titel()), el("b", "", "⚔ " + zahl(Number(z.power) || 0)));
+        zeile.append(bild(z.avatar), el("span", "", i + 1 + "."), namensFeld(String(z.name), z.ich ? titel() : titel(z.titel || null)), el("b", "", "⚔ " + zahl(Number(z.power) || 0)));
         liste.append(zeile);
       });
+      const an = Object.assign(el("input"), { type: "checkbox", checked: !!dienst.daten().titelJa });
+      const titelSchalter = el("label", "schalter");
+      titelSchalter.append(an, " Alle Mitspieler dürfen meinen Titel sehen");
+      an.addEventListener("change", () => dienst.titelZeigen(an.checked).catch(() => {}));
       box.replaceChildren(
         hinweis("Spieler in der Rangliste: " + r.anzahl + (r.platz ? " · Dein Platz: " + r.platz : "")),
         liste,
+        titelSchalter,
         ...(profil ? [knopf("Name oder Avatar ändern", "still", profil)] : []),
         loeschen(),
       );
