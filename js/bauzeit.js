@@ -1,5 +1,5 @@
-import { mechPruefen } from "./bauteile.js?v=228";
-import { raketeBuchen } from "./faehigkeiten.js?v=228";
+import { mechPruefen } from "./bauteile.js?v=229";
+import { raketeBuchen } from "./faehigkeiten.js?v=229";
 
 
 export const bauzeit = (liste, stufe) => liste[stufe % liste.length];

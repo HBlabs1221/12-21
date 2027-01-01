@@ -1,7 +1,7 @@
-import { ZUGANG, frist } from "./rangliste.js?v=228";
-import { halten } from "./bedienung.js?v=228";
-import { kopieren, speichernZeigen, wackeln } from "./antwort.js?v=228";
-import { ausText, kappen, VERSION } from "./speicher.js?v=228";
+import { ZUGANG, frist } from "./rangliste.js?v=229";
+import { halten } from "./bedienung.js?v=229";
+import { kopieren, speichernZeigen, wackeln } from "./antwort.js?v=229";
+import { ausText, kappen, VERSION } from "./speicher.js?v=229";
 
 export const FREI = true;
 
