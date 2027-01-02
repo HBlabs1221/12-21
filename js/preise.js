@@ -1,4 +1,4 @@
-import { EVENTS_FREI } from "./events.js?v=250";
+import { EVENTS_FREI } from "./events.js?v=251";
 
 const ARTEN = { boss: "Wochen-Boss", arena: "Arena", welt: "Welt-Boss besiegt" };
 export const preisStufe = (platz, stufen) => (platz >= 1 && stufen.find((s) => platz <= s.bis)) || stufen.at(-1);

@@ -1,9 +1,13 @@
 .teileplan #buehne { container-type: size; }
 .teileplan #buehne > * { --mb: min(254px, calc((100cqh - 88px) * 1.171)); --mx: 245px; }
-.uhtml #ausruestung-bereich.teileplan #buehne:not(#_) { flex: 1 1 0; min-height: 236px; cursor: pointer; }
+.uhtml #ausruestung-bereich.teileplan #buehne:not(#_) { flex: 1 1 0; min-height: 120px; cursor: pointer; }
 .uhtml #ausruestung-bereich.teileplan #auswahl:not(#_) { position: relative; inset: auto; height: auto; flex: none; overflow: visible; padding-bottom: 8px; }
 .teileplan #plaetze, .teileplan #zlinien { display: none; }
 .uhtml #ausruestung-bereich.teileplan :is(#mechbild, .bk-licht):not(#_) { position: absolute; left: calc(var(--mx) - var(--kx, .5) * var(--mb)); bottom: calc(80px - (1 - var(--ku, 1)) * var(--mb) * .8537); width: var(--mb); height: calc(var(--mb) * .8537); max-width: none; }
+@container (max-height: 205px) {
+  .teileplan #buehne > * { --mb: min(254px, calc((100cqh - 48px) * 1.171)); }
+  .uhtml #ausruestung-bereich.teileplan :is(#mechbild, .bk-licht):not(#_):not(#_) { bottom: calc(44px - (1 - var(--ku, 1)) * var(--mb) * .8537); }
+}
 .teileplan #plattform { left: 95px; bottom: 14px; width: 300px; height: 128px; }
 .teileplan #plattform::after { left: calc(50% - var(--kw, .6) * 131px); width: calc(var(--kw, .6) * 262px); top: 51px; }
 

@@ -1,6 +1,6 @@
-import { spielerListe, EVENTS_FREI } from "./events.js?v=250";
-import { nameGesperrt } from "./rangliste.js?v=250";
-import { fahneBild } from "./fahne.js?v=250";
+import { spielerListe, EVENTS_FREI } from "./events.js?v=251";
+import { nameGesperrt } from "./rangliste.js?v=251";
+import { fahneBild } from "./fahne.js?v=251";
 
 export const KAEMPFE = 5;
 export const ARENA_DATENSCHUTZ = "Datenschutz: Bist du in der Rangliste, kannst du in der Arena antreten und wirst anderen als Gegner gezeigt. Mitspieler sehen dabei Name, Avatar, Titel, Fahne, Power, die Evo deines Mechs und deine Arena-Punkte. Die Evo lesen wir aus deiner Online-Sicherung. Montags merken wir uns deinen Platz für die Preise. Wir löschen die Arena-Werte nach 5 Wochen oder sofort mit deinem Ranglisten-Eintrag.";

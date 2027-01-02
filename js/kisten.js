@@ -1,6 +1,6 @@
-import { karte, karteHtml } from "./ausbau-karte.js?v=250";
-import { restKurz } from "./bauzeit.js?v=250";
-import { steht } from "./tipp.js?v=250";
+import { karte, karteHtml } from "./ausbau-karte.js?v=251";
+import { restKurz } from "./bauzeit.js?v=251";
+import { steht } from "./tipp.js?v=251";
 
 export const PLAETZE = 12, WIRKT_SEK = 600, GLUECK_MAX = 144;
 export const kisteBild = (q) => "bilder/kisten/kiste-" + (q + 1) + ".webp";

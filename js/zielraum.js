@@ -1,5 +1,5 @@
-import { steht } from "./tipp.js?v=250";
-import { kampfSchub } from "./duesen.js?v=250";
+import { steht } from "./tipp.js?v=251";
+import { kampfSchub } from "./duesen.js?v=251";
 const ROHR = [176 - 114.5, 89 - 80];
 export function zielRaum(cv, stufe, wurzel = "") {
   const g = cv.getContext("2d"), B = (p) => Object.assign(new Image(), { src: wurzel + p });

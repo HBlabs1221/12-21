@@ -1,8 +1,8 @@
-import { ZUGANG, frist } from "./rangliste.js?v=250";
-import { halten } from "./bedienung.js?v=250";
-import { kopieren, speichernZeigen, wackeln } from "./antwort.js?v=250";
-import { allesOnlineLoeschen, MAIL_DATENSCHUTZ, MAIL_PFLICHT, PFLICHT_DATENSCHUTZ } from "./konto.js?v=250";
-import { ausText, kappen, VERSION } from "./speicher.js?v=250";
+import { ZUGANG, frist } from "./rangliste.js?v=251";
+import { halten } from "./bedienung.js?v=251";
+import { kopieren, speichernZeigen, wackeln } from "./antwort.js?v=251";
+import { allesOnlineLoeschen, MAIL_DATENSCHUTZ, MAIL_PFLICHT, PFLICHT_DATENSCHUTZ } from "./konto.js?v=251";
+import { ausText, kappen, VERSION } from "./speicher.js?v=251";
 
 export const FREI = true;
 

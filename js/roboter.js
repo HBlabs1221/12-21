@@ -11,7 +11,7 @@ const schau = (x, y, blick) => O(x, y, blick, 3.5);
 const wisch = (x, y, blick, vor, hoch, dauer = 5.5) => O(x, y, blick, dauer, { werk: "wischen", ziel: [vor, hoch] });
 const GRUEN = "110,255,120", ROT = "255,70,50", WARM = "255,190,90", BLAU = "90,215,255";
 
-import { steht } from "./tipp.js?v=250";
+import { steht } from "./tipp.js?v=251";
 export const RAEUME = [
   {
     lampe: [50, 33], licht: [[26.5, 39.5, 2.2, GRUEN, 1.6]],

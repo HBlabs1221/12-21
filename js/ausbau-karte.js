@@ -1,7 +1,7 @@
-import { fehlen } from "./antwort.js?v=250";
-import { restKurz } from "./bauzeit.js?v=250";
-import { wirkungFarbe } from "./farben.js?v=250";
-import { ERKLAERUNG } from "./erklaerung.js?v=250";
+import { fehlen } from "./antwort.js?v=251";
+import { restKurz } from "./bauzeit.js?v=251";
+import { wirkungFarbe } from "./farben.js?v=251";
+import { ERKLAERUNG } from "./erklaerung.js?v=251";
 
 export function laufText(lauf, art, i = 0) {
   if (!lauf) return null;

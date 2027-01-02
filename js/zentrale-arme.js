@@ -1,4 +1,4 @@
-import { einrasten } from "./zentrale-effekte.js?v=250";
+import { einrasten } from "./zentrale-effekte.js?v=251";
 
 export const ARM = 100, UNTERARM = 91.4;
 export const WERKZEUG = { l: { l: 72, a: 0 }, r: { l: 72.7, a: 9.35 } };

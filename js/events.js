@@ -1,5 +1,5 @@
-import { avatarBild, nameGesperrt } from "./rangliste.js?v=250";
-import { fahneBild } from "./fahne.js?v=250";
+import { avatarBild, nameGesperrt } from "./rangliste.js?v=251";
+import { fahneBild } from "./fahne.js?v=251";
 
 export const EVENTS_FREI = { boss: true, nachrichten: true, feedback: true, arena: true, preise: true };
 export const BOSS_DATENSCHUTZ = "Datenschutz: Bist du in der Rangliste, senden wir nach jedem Boss-Kampf deinen Schaden. Mitspieler sehen ihn mit Name, Avatar, Titel und Fahne aus deinem Ranglisten-Eintrag. Montags merken wir uns deinen Platz für die Preise. Wir löschen diese Werte nach 5 Wochen oder sofort mit deinem Ranglisten-Eintrag.";

@@ -1,4 +1,4 @@
-import { ZUGANG, frist } from "./rangliste.js?v=250";
+import { ZUGANG, frist } from "./rangliste.js?v=251";
 
 export const MAIL_FREI = true;
 export const MAIL_PFLICHT = true;

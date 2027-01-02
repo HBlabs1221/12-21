@@ -2741,6 +2741,7 @@ export default {
   "Boss-Bestenliste und Welt-Boss": "Boss ranking and world boss",
   "Fertig-Meldungen": "Done notifications",
   "Feedback im Spiel": "In-game feedback",
+  "Mech-Menü: „Ausbauen“ ist auch auf kleinen Bildschirmen immer zu sehen": "Mech menu: “Upgrade” is now always visible on small screens too",
   "Impressum & Datenschutz": "Legal notice & Privacy",
   "Impressum": "Legal notice",
   "E-Mail: 1221game.hblabs@gmail.com": "Email: 1221game.hblabs@gmail.com",

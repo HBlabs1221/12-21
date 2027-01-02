@@ -1,4 +1,4 @@
-import { KNOTEN, verdeckt, vorher } from "./forschung.js?v=250";
+import { KNOTEN, verdeckt, vorher } from "./forschung.js?v=251";
 
 const ganz = (x) => Math.max(0, Math.floor(Number(x)) || 0);
 export const MECH_PLAENE = 144;

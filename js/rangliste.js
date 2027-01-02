@@ -1,5 +1,5 @@
-import { halten } from "./bedienung.js?v=250";
-import { fahneBild } from "./fahne.js?v=250";
+import { halten } from "./bedienung.js?v=251";
+import { fahneBild } from "./fahne.js?v=251";
 export const ZUGANG = { url: "https://ghjbatbqycnvhstvsgpe.supabase.co", key: "sb_publishable__iIExxDEKDpCzA9gIMLDyQ_pvSc8CXs", frei: true };
 
 const MERKER = "the-game-rangliste";

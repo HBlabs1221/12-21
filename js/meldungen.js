@@ -1,4 +1,4 @@
-import { ZUGANG, frist } from "./rangliste.js?v=250";
+import { ZUGANG, frist } from "./rangliste.js?v=251";
 
 export const MELDUNGEN_FREI = true;
 export const DATENSCHUTZ = "Datenschutz: Erst wenn du es einschaltest, werden die Melde-Adresse deines Geräts und die Zeitpunkte, zu denen etwas fertig wird, an unseren Speicher bei Supabase (EU) gesendet. Was fertig wird, bleibt auf deinem Gerät. Die Meldung stellt der Dienst deines Geräts oder Browsers zu, zum Beispiel Apple, Google oder Mozilla, auch in den USA. Technisch wird dabei deine IP-Adresse verarbeitet; gegen Missbrauch zählen wir Anfragen kurz unter einem Hash davon. Einen Zeitpunkt löschen wir, sobald er gemeldet ist oder du zurückkommst. Die Adresse löschen wir, wenn du ausschaltest oder 60 Tage nicht gespielt hast.";
@@ -42,7 +42,7 @@ export function meldungenDienst({ zugang = ZUGANG, frei = MELDUNGEN_FREI, platz 
     async einschalten() {
       if ((await welt.Notification.requestPermission()) !== "granted") return false;
       const { key } = await anfrage("push_schluessel_lesen");
-      await nav.serviceWorker.register("sw.js?v=250");
+      await nav.serviceWorker.register("sw.js?v=251");
       const abo = await abonnieren(await nav.serviceWorker.ready, key);
       await nacheinander(() => setzen(abo.endpoint, []));
       platz.setItem(MERKER, JSON.stringify({ an: true, key, adresse: abo.endpoint }));

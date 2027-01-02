@@ -1,6 +1,6 @@
-import { zahl } from "./format.js?v=250";
-import { ruhig } from "./tipp.js?v=250";
-import { restKurz } from "./bauzeit.js?v=250";
+import { zahl } from "./format.js?v=251";
+import { ruhig } from "./tipp.js?v=251";
+import { restKurz } from "./bauzeit.js?v=251";
 
 let proSek = () => 0;
 export const einkommenMelden = (f) => (proSek = f);

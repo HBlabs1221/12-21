@@ -1,7 +1,7 @@
-import { BOSS_DATENSCHUTZ, spielerListe } from "./events.js?v=250";
-import { nameGesperrt } from "./rangliste.js?v=250";
-import { duellSeite } from "./duell.js?v=250";
-import { preisSeite } from "./preise.js?v=250";
+import { BOSS_DATENSCHUTZ, spielerListe } from "./events.js?v=251";
+import { nameGesperrt } from "./rangliste.js?v=251";
+import { duellSeite } from "./duell.js?v=251";
+import { preisSeite } from "./preise.js?v=251";
 
 export const DAUER = 60, VERSUCHE = 2;
 export const BOSSE = { tag: "Tages-Boss", woche: "Wochen-Boss" };

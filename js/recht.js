@@ -1,8 +1,8 @@
-import { ARENA_DATENSCHUTZ } from "./duell.js?v=250";
-import { BOSS_DATENSCHUTZ, FEEDBACK_DATENSCHUTZ, NACHRICHTEN_DATENSCHUTZ } from "./events.js?v=250";
-import { PFLICHT_DATENSCHUTZ } from "./konto.js?v=250";
-import { DATENSCHUTZ as MELDUNGEN_DATENSCHUTZ } from "./meldungen.js?v=250";
-import { FAHNE_DATENSCHUTZ } from "./rangliste.js?v=250";
+import { ARENA_DATENSCHUTZ } from "./duell.js?v=251";
+import { BOSS_DATENSCHUTZ, FEEDBACK_DATENSCHUTZ, NACHRICHTEN_DATENSCHUTZ } from "./events.js?v=251";
+import { PFLICHT_DATENSCHUTZ } from "./konto.js?v=251";
+import { DATENSCHUTZ as MELDUNGEN_DATENSCHUTZ } from "./meldungen.js?v=251";
+import { FAHNE_DATENSCHUTZ } from "./rangliste.js?v=251";
 export const VERANTWORTLICH = { name: "Harry Banmann", anschrift: "Ströbling 22, 72574 Bad Urach" };
 
 export const rechtBereit = (v = VERANTWORTLICH) => !!(v.name.trim() && v.anschrift.trim());

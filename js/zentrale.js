@@ -1,8 +1,8 @@
-import { andocken, KONTAKT } from "./zentrale-effekte.js?v=250";
-import { armArbeitet, armAuftrag } from "./zentrale-arme.js?v=250";
-import { schleifenFilm } from "./anim.js?v=250";
-import { steht } from "./tipp.js?v=250";
-import { pilot } from "./pilot.js?v=250";
+import { andocken, KONTAKT } from "./zentrale-effekte.js?v=251";
+import { armArbeitet, armAuftrag } from "./zentrale-arme.js?v=251";
+import { schleifenFilm } from "./anim.js?v=251";
+import { steht } from "./tipp.js?v=251";
+import { pilot } from "./pilot.js?v=251";
 export const PLAETZE = [
   { nr: 0, name: "Bauteile", ziel: [0.478, 0.834], satz: "Hier baue ich ihn aus. Fang mit einem Teil an, das leuchtet." },
   { nr: 1, name: "Munition", ziel: [0.5, 0.611], satz: "Neue Munition. Die alte wirkt schwächer weiter." },
@@ -100,12 +100,14 @@ export function aufstellen(q, evo) {
   film(q, evo);
 }
 
-function film(q, neu) {
+export function film(q, neu) {
   const b = q("#buehne");
   if (!b.dataset) return;
   if (neu) b.dataset.evo = neu;
+  const teile = q("#ausruestung-bereich").classList.contains("teileplan");
+  if (!teile && q("#ausruestung-bereich").classList.contains("offen")) return;
   const alt = b.querySelector("#zfilm"), evo = b.dataset.evo;
-  const flach = b.offsetHeight && b.offsetHeight < 0.8 * b.offsetWidth;
+  const flach = b.offsetHeight && b.offsetHeight < (teile ? 0.6 : 0.8) * b.offsetWidth;
   const src = steht("werkstatt") || flach || !evo ? "" : "bilder/video/werkstatt-" + (pilot() === "mutter" ? "frau-" : "mann-") + String(evo).padStart(2, "0") + ".mp4";
   if ((alt?.getAttribute("src") || "") === src) return;
   alt?.remove();
