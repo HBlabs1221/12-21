@@ -42,3 +42,16 @@ self.addEventListener("fetch", (e) => {
     else await merken(r, kopie);
   }).catch(() => {}));
 });
+
+self.addEventListener("push", (e) => e.waitUntil((async () => {
+  const d = await caches.open("12-21-meldungen").then((c) => c.match("liste")).then((a) => a.json()).catch(() => ({}));
+  const namen = [...new Set((d.liste || []).filter(([wann]) => wann <= Date.now() + 5000).map((x) => x[1]))];
+  await self.registration.showNotification(d.titel || "12:21", { body: namen.length ? d.fertig + namen.join(", ") : d.sonst || "Etwas ist fertig.", tag: "fertig", renotify: true, icon: seite + "bilder/symbol-1221-192.png" });
+})()));
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then((l) => {
+    const offen = l.find((c) => c.url.startsWith(seite));
+    return offen ? offen.focus() : self.clients.openWindow(seite);
+  }));
+});

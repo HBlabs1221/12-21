@@ -50,13 +50,13 @@
   <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="bilder/start/start-1668x2420.jpg">
   <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="bilder/start/start-2048x2732.jpg">
   <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="bilder/start/start-2064x2752.jpg">
-  <link rel="stylesheet" href="css/schriften.css?v=240">
-  <link rel="stylesheet" href="css/style.css?v=240">
-  <link rel="stylesheet" href="css/karten.css?v=240">
-  <link rel="stylesheet" href="css/holo-b.css?v=240">
-  <link rel="stylesheet" href="css/look.css?v=240">
-  <link rel="stylesheet" href="css/look-kampf.css?v=240">
-  <link rel="stylesheet" href="css/ausbau-karte.css?v=240">
+  <link rel="stylesheet" href="css/schriften.css?v=250">
+  <link rel="stylesheet" href="css/style.css?v=250">
+  <link rel="stylesheet" href="css/karten.css?v=250">
+  <link rel="stylesheet" href="css/holo-b.css?v=250">
+  <link rel="stylesheet" href="css/look.css?v=250">
+  <link rel="stylesheet" href="css/look-kampf.css?v=250">
+  <link rel="stylesheet" href="css/ausbau-karte.css?v=250">
   <script>
     (function () {
       var logo = " gemeinsam/logo gemeinsam/logo-aus gemeinsam/rad-oben gemeinsam/rad-unten", SEITEN = [
@@ -82,115 +82,126 @@
         l.href = href;
         document.head.appendChild(l);
       }, kern = nr >= 6 ? "" : "-w";
-      vor("preload", "css/startseite" + kern + ".css?v=240", "style");
-      vor("preload", "css/startseite-" + nr + ".css?v=240", "style");
-      vor("modulepreload", "js/startseite" + kern + ".js?v=240");
-      vor("modulepreload", "js/startseite-" + nr + ".js?v=240");
+      vor("preload", "css/startseite" + kern + ".css?v=250", "style");
+      vor("preload", "css/startseite-" + nr + ".css?v=250", "style");
+      vor("modulepreload", "js/startseite" + kern + ".js?v=250");
+      vor("modulepreload", "js/startseite-" + nr + ".js?v=250");
       (seite[1] + " gemeinsam/schild").split(" ").forEach(function (b) {
         vor("preload", "bilder/startseiten/" + b.replace("@", innerWidth > innerHeight ? "quer" : "hoch") + ".webp", "image");
       });
     })();
   </script>
   
-  <link rel="modulepreload" href="js/main.js?v=240">
-  <link rel="modulepreload" href="js/look.js?v=240">
-  <link rel="modulepreload" href="js/farben.js?v=240">
-  <link rel="modulepreload" href="js/sprache.js?v=240">
-  <link rel="modulepreload" href="js/format.js?v=240">
-  <link rel="modulepreload" href="js/speicher.js?v=240">
-  <link rel="modulepreload" href="js/schild.js?v=240">
-  <link rel="modulepreload" href="js/bauzeit.js?v=240">
-  <link rel="modulepreload" href="js/story-leben.js?v=240">
-  <link rel="modulepreload" href="js/rigs.js?v=240">
-  <link rel="modulepreload" href="js/handel.js?v=240">
-  <link rel="modulepreload" href="js/forschung.js?v=240">
-  <link rel="modulepreload" href="js/perma.js?v=240">
-  <link rel="modulepreload" href="js/pilot.js?v=240">
-  <link rel="modulepreload" href="js/login.js?v=240">
-  <link rel="modulepreload" href="js/erfolge.js?v=240">
-  <link rel="modulepreload" href="js/faehigkeiten.js?v=240">
-  <link rel="modulepreload" href="js/statistik.js?v=240">
-  <link rel="modulepreload" href="js/bauplaene.js?v=240">
-  <link rel="modulepreload" href="js/taeglich.js?v=240">
-  <link rel="modulepreload" href="js/drohne.js?v=240">
-  <link rel="modulepreload" href="js/duesen.js?v=240">
-  <link rel="modulepreload" href="js/antwort.js?v=240">
-  <link rel="modulepreload" href="js/zieldrohne.js?v=240">
-  <link rel="modulepreload" href="js/gross.js?v=240">
-  <link rel="modulepreload" href="js/bunker.js?v=240">
-  <link rel="modulepreload" href="js/oberwelt.js?v=240">
-  <link rel="modulepreload" href="js/mauer.js?v=240">
-  <link rel="modulepreload" href="js/hintergrund.js?v=240">
-  <link rel="modulepreload" href="js/bunker-beute.js?v=240">
-  <link rel="modulepreload" href="js/roboter.js?v=240">
-  <link rel="modulepreload" href="js/bunker-leben.js?v=240">
-  <link rel="modulepreload" href="js/bauteile.js?v=240">
-  <link rel="modulepreload" href="js/fenster.js?v=240">
-  <link rel="modulepreload" href="js/kampf.js?v=240">
-  <link rel="modulepreload" href="js/tiere.js?v=240">
-  <link rel="modulepreload" href="js/dungeons.js?v=240">
-  <link rel="modulepreload" href="js/tech.js?v=240">
-  <link rel="modulepreload" href="js/geld.js?v=240">
-  <link rel="modulepreload" href="js/ton-kampf.js?v=240">
-  <link rel="modulepreload" href="js/ton.js?v=240">
-  <link rel="modulepreload" href="js/onlinestand.js?v=240">
-  <link rel="modulepreload" href="js/rangliste.js?v=240">
-  <link rel="modulepreload" href="js/recht.js?v=240">
-  <link rel="modulepreload" href="js/tipp.js?v=240">
-  <link rel="modulepreload" href="js/bedienung.js?v=240">
-  <link rel="modulepreload" href="js/bauplan-moment.js?v=240">
-  <link rel="modulepreload" href="js/karte.js?v=240">
-  <link rel="modulepreload" href="js/artefakt-ui.js?v=240">
-  <link rel="modulepreload" href="js/intro.js?v=240">
-  <link rel="modulepreload" href="js/teile.js?v=240">
-  <link rel="modulepreload" href="js/grafik.js?v=240">
-  <link rel="modulepreload" href="js/fernwaffen.js?v=240">
-  <link rel="modulepreload" href="js/gemini.js?v=240">
-  <link rel="modulepreload" href="js/haushalt.js?v=240">
-  <link rel="modulepreload" href="js/neu.js?v=240">
-  <link rel="modulepreload" href="js/einstieg.js?v=240">
-  <link rel="modulepreload" href="js/farm.js?v=240">
-  <link rel="modulepreload" href="js/reittiere.js?v=240">
-  <link rel="modulepreload" href="js/drohne-bild.js?v=240">
-  <link rel="modulepreload" href="js/sammel-flug.js?v=240">
-  <link rel="modulepreload" href="js/bunker-bild.js?v=240">
-  <link rel="modulepreload" href="js/stufenbild.js?v=240">
-  <link rel="modulepreload" href="js/zielraum.js?v=240">
-  <link rel="modulepreload" href="js/buehne.js?v=240">
-  <link rel="modulepreload" href="js/version.js?v=240">
-  <link rel="modulepreload" href="js/uhr.js?v=240">
-  <link rel="modulepreload" href="js/test-ende.js?v=240">
-  <link rel="modulepreload" href="js/ohne-netz.js?v=240">
-  <link rel="modulepreload" href="js/loeschen.js?v=240">
-  <link rel="modulepreload" href="js/anim.js?v=240">
-  <link rel="modulepreload" href="js/anim-dungeon.js?v=240">
-  <link rel="modulepreload" href="js/anim-belohnung.js?v=240">
-  <link rel="modulepreload" href="js/anim-fusion.js?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/einstellungen.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/zeitalter.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/upgrades.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/gegner.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/waffen.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/tiere.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/dungeons.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/faehigkeiten.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/bitcoin.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/tech.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/haushalt.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/farm.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/reittiere.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/perma.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/teile.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/look.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/neuigkeiten.json?v=240">
-  <link rel="preload" as="fetch" crossorigin href="data/karten.json?v=240">
-  <link rel="modulepreload" href="js/zentrale.js?v=240">
-  <link rel="modulepreload" href="js/zentrale-effekte.js?v=240">
-  <link rel="modulepreload" href="js/zentrale-holo.js?v=240">
-  <link rel="modulepreload" href="js/ausbau-karte.js?v=240">
-  <link rel="modulepreload" href="js/bauteil-ansicht.js?v=240">
-  <link rel="modulepreload" href="js/teil-bild.js?v=240">
-  <link rel="modulepreload" href="js/zentrale-arme.js?v=240">
+  <link rel="modulepreload" href="js/main.js?v=250">
+  <link rel="modulepreload" href="js/look.js?v=250">
+  <link rel="modulepreload" href="js/farben.js?v=250">
+  <link rel="modulepreload" href="js/sprache.js?v=250">
+  <link rel="modulepreload" href="js/format.js?v=250">
+  <link rel="modulepreload" href="js/speicher.js?v=250">
+  <link rel="modulepreload" href="js/schild.js?v=250">
+  <link rel="modulepreload" href="js/bauzeit.js?v=250">
+  <link rel="modulepreload" href="js/boss.js?v=250">
+  <link rel="modulepreload" href="js/kisten.js?v=250">
+  <link rel="modulepreload" href="js/kiste-fall.js?v=250">
+  <link rel="modulepreload" href="js/story-leben.js?v=250">
+  <link rel="modulepreload" href="js/rigs.js?v=250">
+  <link rel="modulepreload" href="js/handel.js?v=250">
+  <link rel="modulepreload" href="js/forschung.js?v=250">
+  <link rel="modulepreload" href="js/perma.js?v=250">
+  <link rel="modulepreload" href="js/pilot.js?v=250">
+  <link rel="modulepreload" href="js/login.js?v=250">
+  <link rel="modulepreload" href="js/erfolge.js?v=250">
+  <link rel="modulepreload" href="js/faehigkeiten.js?v=250">
+  <link rel="modulepreload" href="js/fahne.js?v=250">
+  <link rel="modulepreload" href="js/schmuck.js?v=250">
+  <link rel="modulepreload" href="js/statistik.js?v=250">
+  <link rel="modulepreload" href="js/bauplaene.js?v=250">
+  <link rel="modulepreload" href="js/taeglich.js?v=250">
+  <link rel="modulepreload" href="js/drohne.js?v=250">
+  <link rel="modulepreload" href="js/duesen.js?v=250">
+  <link rel="modulepreload" href="js/antwort.js?v=250">
+  <link rel="modulepreload" href="js/zieldrohne.js?v=250">
+  <link rel="modulepreload" href="js/gross.js?v=250">
+  <link rel="modulepreload" href="js/bunker.js?v=250">
+  <link rel="modulepreload" href="js/oberwelt.js?v=250">
+  <link rel="modulepreload" href="js/mauer.js?v=250">
+  <link rel="modulepreload" href="js/hintergrund.js?v=250">
+  <link rel="modulepreload" href="js/bunker-beute.js?v=250">
+  <link rel="modulepreload" href="js/roboter.js?v=250">
+  <link rel="modulepreload" href="js/bunker-leben.js?v=250">
+  <link rel="modulepreload" href="js/bauteile.js?v=250">
+  <link rel="modulepreload" href="js/fenster.js?v=250">
+  <link rel="modulepreload" href="js/kampf.js?v=250">
+  <link rel="modulepreload" href="js/tiere.js?v=250">
+  <link rel="modulepreload" href="js/dungeons.js?v=250">
+  <link rel="modulepreload" href="js/tech.js?v=250">
+  <link rel="modulepreload" href="js/geld.js?v=250">
+  <link rel="modulepreload" href="js/ton-kampf.js?v=250">
+  <link rel="modulepreload" href="js/ton.js?v=250">
+  <link rel="modulepreload" href="js/onlinestand.js?v=250">
+  <link rel="modulepreload" href="js/meldungen.js?v=250">
+  <link rel="modulepreload" href="js/konto.js?v=250">
+  <link rel="modulepreload" href="js/events.js?v=250">
+  <link rel="modulepreload" href="js/duell.js?v=250">
+  <link rel="modulepreload" href="js/preise.js?v=250">
+  <link rel="modulepreload" href="js/rangliste.js?v=250">
+  <link rel="modulepreload" href="js/recht.js?v=250">
+  <link rel="modulepreload" href="js/tipp.js?v=250">
+  <link rel="modulepreload" href="js/bedienung.js?v=250">
+  <link rel="modulepreload" href="js/bauplan-moment.js?v=250">
+  <link rel="modulepreload" href="js/karte.js?v=250">
+  <link rel="modulepreload" href="js/artefakt-ui.js?v=250">
+  <link rel="modulepreload" href="js/intro.js?v=250">
+  <link rel="modulepreload" href="js/teile.js?v=250">
+  <link rel="modulepreload" href="js/grafik.js?v=250">
+  <link rel="modulepreload" href="js/fernwaffen.js?v=250">
+  <link rel="modulepreload" href="js/gemini.js?v=250">
+  <link rel="modulepreload" href="js/haushalt.js?v=250">
+  <link rel="modulepreload" href="js/neu.js?v=250">
+  <link rel="modulepreload" href="js/einstieg.js?v=250">
+  <link rel="modulepreload" href="js/farm.js?v=250">
+  <link rel="modulepreload" href="js/reittiere.js?v=250">
+  <link rel="modulepreload" href="js/drohne-bild.js?v=250">
+  <link rel="modulepreload" href="js/sammel-flug.js?v=250">
+  <link rel="modulepreload" href="js/bunker-bild.js?v=250">
+  <link rel="modulepreload" href="js/stufenbild.js?v=250">
+  <link rel="modulepreload" href="js/zielraum.js?v=250">
+  <link rel="modulepreload" href="js/buehne.js?v=250">
+  <link rel="modulepreload" href="js/version.js?v=250">
+  <link rel="modulepreload" href="js/uhr.js?v=250">
+  <link rel="modulepreload" href="js/test-ende.js?v=250">
+  <link rel="modulepreload" href="js/ohne-netz.js?v=250">
+  <link rel="modulepreload" href="js/loeschen.js?v=250">
+  <link rel="modulepreload" href="js/anim.js?v=250">
+  <link rel="modulepreload" href="js/anim-dungeon.js?v=250">
+  <link rel="modulepreload" href="js/anim-belohnung.js?v=250">
+  <link rel="modulepreload" href="js/anim-fusion.js?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/einstellungen.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/zeitalter.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/upgrades.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/gegner.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/waffen.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/tiere.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/dungeons.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/faehigkeiten.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/bitcoin.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/tech.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/haushalt.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/farm.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/reittiere.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/perma.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/teile.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/look.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/neuigkeiten.json?v=250">
+  <link rel="preload" as="fetch" crossorigin href="data/karten.json?v=250">
+  <link rel="modulepreload" href="js/zentrale.js?v=250">
+  <link rel="modulepreload" href="js/zentrale-effekte.js?v=250">
+  <link rel="modulepreload" href="js/zentrale-holo.js?v=250">
+  <link rel="modulepreload" href="js/ausbau-karte.js?v=250">
+  <link rel="modulepreload" href="js/erklaerung.js?v=250">
+  <link rel="modulepreload" href="js/bauteil-ansicht.js?v=250">
+  <link rel="modulepreload" href="js/teil-bild.js?v=250">
+  <link rel="modulepreload" href="js/zentrale-arme.js?v=250">
 </head>
 <body>
   <div id="spiel">
@@ -215,6 +226,10 @@
 
     <main id="szene">
       <div id="kampf-kopf">
+        <button id="kampf-event" type="button"><b>Event</b></button>
+        <button id="kampf-kiste" type="button" aria-label="Kisten"><i aria-hidden="true"></i><b id="kampf-kiste-zahl">0</b></button>
+        <div id="kisten-wirkung" hidden><b id="kisten-wirkung-name"></b><span id="kisten-wirkung-zeit"></span></div>
+        <button id="kampf-rang" type="button" hidden><i style="background-image:url(bilder/ui/sym0.webp)" aria-hidden="true"></i><b>Rangliste</b></button>
         <button id="energie-chip" class="chip energie" type="button" aria-label="Energie"></button>
         <button id="ton-knopf" class="chip" type="button" aria-label="Ton aus" aria-pressed="false">🔊</button>
         <div id="stufe-text"></div>
@@ -224,7 +239,7 @@
         <div id="faehigkeit-leiste" aria-hidden="true"></div>
       </div>
       <div class="arena" id="arena">
-        <div id="tod-uhr" role="timer" hidden><span>Neuer Mech in</span><b id="tod-zahl"></b></div>
+        <div id="tod-uhr" role="timer" hidden><span id="tod-text">Mech ist gefallen … wird zusammengeflickt:</span><b id="tod-zahl"></b></div>
         <div class="kaempfer" id="spieler-box">
           <div class="balken"><div id="spieler-balken" class="fuellung"></div><span id="spieler-leben"></span></div>
           <div id="muni-anzeige" class="muni-anzeige" aria-label="Munition"><span class="muni-kiste"></span><span class="muni-reihe"></span><span class="muni-laden"><span class="muni-fuellung"></span></span></div>
@@ -250,7 +265,7 @@
   <div id="menue" class="fenster" hidden>
     <div class="karte">
       <div class="lk-kopf"><h2 class="lk-tafel">Einstellungen</h2><button id="menue-zu" class="lk-x" type="button" aria-label="Schließen"></button></div>
-      <nav id="menue-reiter" aria-label="Abschnitte"><button class="reiter-knopf" type="button" data-teil="ton">Ton</button><button class="reiter-knopf" type="button" data-teil="aussehen">Aussehen</button><button class="reiter-knopf" type="button" data-teil="spielstand">Spielstand</button><button class="reiter-knopf" type="button" data-teil="spiel">12:21</button><button class="reiter-knopf" type="button" data-teil="anzeige">Anzeige</button></nav>
+      <nav id="menue-reiter" aria-label="Abschnitte"><button class="reiter-knopf" type="button" data-teil="ton">Ton</button><button class="reiter-knopf" type="button" data-teil="aussehen">Aussehen</button><button class="reiter-knopf" type="button" data-teil="spielstand">Spielstand</button><button class="reiter-knopf" type="button" data-teil="spiel">12:21</button><button class="reiter-knopf" type="button" data-teil="anzeige">Anzeige</button><button class="reiter-knopf" type="button" data-teil="grafik">Grafik</button></nav>
       <section class="tafel" data-teil="ton">
         <h3>Ton</h3>
         <label class="schalter"><input id="ton-aus" type="checkbox"> Alles stumm</label>
@@ -283,7 +298,7 @@
       <section class="tafel" data-teil="spiel">
         <h3>Dein Fortschritt</h3>
         <div class="menue-kacheln">
-          <button id="erfolge-knopf" class="menue-kachel" type="button"><i style="background-image:url(bilder/ui/stern.webp)"></i><b>Erfolge</b><small>Belohnungen abholen</small></button>
+          <button id="erfolge-knopf" class="menue-kachel" type="button"><i style="background-image:url(bilder/ui/stern.webp)"></i><b>Erfolge</b><small>Dauerhafte Boni</small></button>
           <button id="statistik-knopf" class="menue-kachel" type="button"><i style="background-image:url(bilder/ui/ziel/04.webp)"></i><b>Statistik</b><small>Deine Zahlen</small></button>
           <button id="rangliste-knopf" class="menue-kachel" type="button" hidden><i style="background-image:url(bilder/ui/sym0.webp)"></i><b>Rangliste</b><small>Wer ist stärker?</small></button>
           <button id="login-knopf" class="menue-kachel" type="button"><i style="background-image:url(bilder/ui/sym3.webp)"></i><b>12-Tage-Serie</b><small>Tägliche Belohnung</small></button>
@@ -318,7 +333,25 @@
         <div id="leben-schrift" class="farbwahl"></div>
         <p>Lebens-Anzeige: Flüssigkeit</p>
         <div id="leben-fluessig" class="farbwahl"></div>
+      </section>
+      <section class="tafel" data-teil="grafik">
+        <h3>Animationen</h3>
+        <p class="hinweis">Weniger Bewegung spart Akku. Das Spiel läuft normal weiter.</p>
+        <label class="schalter">Animationen <select id="effekte-wahl" class="knopf klein"><option value="voll">Alles</option><option value="sparsam">Sparsam</option><option value="aus">Aus</option></select></label>
+        <p id="bewegung-hinweis" class="hinweis" hidden>Dein Gerät hat „Bewegung reduzieren“ an. Darum stehen die Animationen still.</p>
+        <label class="schalter"><input type="checkbox" data-grafik="hintergrund"> Hintergrund: Himmel und Licht</label>
+        <label class="schalter"><input type="checkbox" data-grafik="werkstatt"> Werkstatt-Filme</label>
+        <label class="schalter"><input type="checkbox" data-grafik="bunker"> Bewegung im Bunker</label>
+        <label class="schalter"><input type="checkbox" data-grafik="leuchten"> Leuchten und Pulsieren</label>
+        <label class="schalter"><input type="checkbox" data-grafik="kampf"> Kampf-Effekte</label>
+        <label class="schalter">Wetter-Effekte <select id="wetter-wahl" class="knopf klein"><option value="keine">Keine</option><option value="selten">Sehr wenig</option><option value="wenig">Wenig</option><option value="viel">Viel</option></select></label>
+      </section>
+      <section class="tafel" data-teil="grafik">
+        <h3>Farben</h3>
         <div id="schild-probe" aria-hidden="true">Ausbauen</div>
+        <label class="schalter">Die Farbe gilt für <select id="leuchten-wahl" class="knopf klein"><option value="alles">Alles</option><option value="knopf">Nur den Knopf</option></select></label>
+        <label class="schalter">Ausbaubar ↑ <select id="marke-geht" class="knopf klein"><option value="weiss">Weiß</option><option value="gruen">Grün</option><option value="gelb">Gelb</option><option value="cyan">Cyan</option><option value="pink">Pink</option><option value="orange">Orange</option><option value="rot">Rot</option></select></label>
+        <label class="schalter">Fertig ✓ <select id="marke-fertig" class="knopf klein"><option value="weiss">Weiß</option><option value="gruen">Grün</option><option value="gelb">Gelb</option><option value="cyan">Cyan</option><option value="pink">Pink</option><option value="orange">Orange</option><option value="rot">Rot</option></select></label>
         <p>Ausbau-Schild: Fläche und Wort</p>
         <div id="schild-um" class="farbwahl"></div>
         <p>Ausbau-Schild: Farbe</p>
@@ -326,8 +359,6 @@
         <p>Ausbau-Schild: Schrift</p>
         <div id="schild-schrift" class="farbwahl"></div>
         <p class="hinweis">Gesperrte Farben kann man auf diesem Schild nicht gut lesen.</p>
-        <label class="schalter">Effekte <select id="effekte-wahl" class="knopf klein"><option value="voll">Voll</option><option value="sparsam">Sparsam</option><option value="aus">Aus</option></select></label>
-        <label class="schalter">Wetter-Effekte <select id="wetter-wahl" class="knopf klein"><option value="keine">Keine</option><option value="selten">Sehr wenig</option><option value="wenig">Wenig</option><option value="viel">Viel</option></select></label>
       </section>
       <section class="tafel" data-teil="spielstand">
         <h3>Neu anfangen</h3>
@@ -373,28 +404,63 @@
     </div>
   </div>
 
+  <div id="arena-fenster" class="fenster" hidden>
+    <img id="arena-hinten" alt="">
+    <div id="arena-inhalt">
+      <h2 id="arena-titel">Tages-Boss</h2>
+      <div id="arena-wahl"><button type="button" data-boss="tag">Tages-Boss</button><button type="button" data-boss="woche">Wochen-Boss</button><button type="button" data-boss="duell" hidden>Arena</button></div>
+      <div id="arena-preise" hidden></div>
+      <div id="duell" hidden></div>
+      <div id="arena-platz"></div>
+      <b id="arena-name"></b>
+      <p>Echter Kampf, 1 Minute: so viel Schaden wie möglich.</p>
+      <p id="arena-best"></p>
+      <p id="arena-rest"></p>
+      <div id="arena-welt" hidden></div>
+      <button id="arena-start" type="button">Kampf starten</button>
+      <div class="arena-unten"><button id="arena-liste" type="button" hidden>Bestenliste</button><button id="arena-zu" type="button">Zurück</button></div>
+    </div>
+  </div>
+
+  <div id="event-kampf" hidden>
+    <div id="event-oben">
+      <b id="event-name"></b>
+      <span>1 Minute Schaden</span>
+      <div><b id="event-uhr">1:00</b><b id="event-schaden">0</b></div>
+    </div>
+    <button id="event-aufgeben" type="button">Aufgeben</button>
+  </div>
+
   <div id="profil-fenster" class="fenster" hidden>
     <div class="karte mitte">
       <h2>Dein Profil</h2>
-      <div id="profil-bild" aria-hidden="true"></div>
-      <p id="profil-schild"></p>
+      <div id="profil-oben"><div id="profil-bild" aria-hidden="true"></div><p id="profil-schild"></p><img id="profil-fahne" alt="Deine Fahne" hidden></div>
       <label class="profil-feld">Name <input id="profil-name" class="feld" type="text" maxlength="16" placeholder="Dein Spielername" autocomplete="off"></label>
       <label class="profil-feld">Mech-Name <input id="profil-mechname" class="feld" type="text" maxlength="16" placeholder="Name deines Mechs" autocomplete="off"></label>
       <label class="profil-feld">Geschlecht <select id="profil-geschlecht" class="feld"><option value="">keine Angabe</option><option value="w">weiblich</option><option value="m">männlich</option></select></label>
       <label class="profil-feld">Titel <select id="profil-titel" class="feld"></select></label>
-      <div id="profil-avatare" class="rang-wahl" role="group" aria-label="Avatar wählen"></div>
+      <details class="profil-klapp"><summary>Avatar ändern</summary><div id="profil-avatare" class="rang-wahl" role="group" aria-label="Avatar wählen"></div></details>
       <button id="profil-speichern" class="knopf" type="button">Speichern</button>
       <p id="profil-meldung" class="hinweis" role="status"></p>
+      <details class="profil-klapp"><summary>Länderflagge wählen</summary><div id="profil-laender"></div></details>
+      <details class="profil-klapp"><summary>Fahne bauen</summary><div id="profil-fahnenbau"></div></details>
       <div id="profil-werte"></div>
+      <details class="profil-klapp"><summary>Alle Werte</summary><div id="profil-kern"></div></details>
       <div class="knopf-paar">
         <button id="profil-erfolge" class="knopf still" type="button">Erfolge</button>
         <button id="profil-statistik" class="knopf still" type="button">Meine Statistik</button>
       </div>
-      <h3 id="profil-rangliste-titel" hidden>Rangliste</h3>
-      <div id="profil-rangliste"></div>
+      <details id="profil-rangliste-titel" class="profil-klapp" hidden><summary>Rangliste und Mitmachen</summary><div id="profil-rangliste"></div></details>
       <button class="knopf still" type="button" data-schliessen="profil-fenster">Zurück</button>
     </div>
   </div>
+  <div id="kisten-fenster" class="fenster" hidden>
+    <div class="karte">
+      <div class="lk-kopf"><h2 class="lk-tafel">Kisten</h2><button class="lk-x" type="button" aria-label="Schließen" data-schliessen="kisten-fenster"></button></div>
+      <div id="kisten-inhalt"></div>
+    </div>
+  </div>
+
   <div id="rangliste-fenster" class="fenster" hidden>
     <div class="karte">
       <div class="lk-kopf"><h2 class="lk-tafel">Rangliste</h2><button class="lk-x" type="button" aria-label="Schließen" data-schliessen="rangliste-fenster"></button></div>
@@ -444,13 +510,12 @@
     <button id="auto-stark" class="knopf still" type="button" aria-pressed="false">Auto stärkstes Upgrade: aus</button>
     <section id="upgrades" aria-label="Verbesserungen"></section>
     <div id="faehigkeiten-box" hidden>
-      <button id="raketen-sammeln" type="button" class="klein" aria-pressed="false">Sammeln: aus</button>
       <div id="raketen-plaetze" class="kachel-raster sechs"></div>
       <p id="platz-zeile" class="hinweis"></p>
       <p id="verst-kopf" class="hinweis">＋ Verstärkung für die Rakete darüber</p>
       <div id="passive-plaetze" class="kachel-raster sechs"></div>
       <div id="combo-zeile"></div>
-      <div id="raketen-wahl" hidden><h3>Rakete wählen</h3><div id="raketen-liste" class="kachel-raster vier namen"></div></div>
+      <div id="raketen-wahl"><div id="raketen-liste"></div></div>
       <div id="passive-wahl" hidden><h3>Verbesserung wählen</h3><div id="passive-liste" class="kachel-raster vier namen"></div></div>
     </div>
   </div>
@@ -511,7 +576,7 @@
   </section>
   <section id="zurueck" aria-label="Willkommen zurück" hidden>
     <div class="zurueck-rahmen">
-      <img class="zurueck-bild" src="bilder/ui/willkommen.webp?v=240" width="1344" height="756" alt="" loading="lazy">
+      <img class="zurueck-bild" src="bilder/ui/willkommen.webp?v=250" width="1344" height="756" alt="" loading="lazy">
       <video id="zurueck-film" class="zurueck-bild" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
     </div>
     <div class="zurueck-kopf"><b>Willkommen zurück</b><span id="zurueck-zeit"></span></div>
@@ -532,11 +597,11 @@
   <div id="kurzmeldung" hidden></div>
   <div id="lade-fehler" hidden></div>
 
-  <script src="js/bild-neu.js?v=240"></script>
-  <script type="module" src="js/intro.js?v=240"></script>
-  <script type="module" src="js/main.js?v=240"></script>
-  <script type="module" src="js/anim.js?v=240"></script>
-  <script type="module" src="js/anim-fusion.js?v=240"></script>
+  <script src="js/bild-neu.js?v=250"></script>
+  <script type="module" src="js/intro.js?v=250"></script>
+  <script type="module" src="js/main.js?v=250"></script>
+  <script type="module" src="js/anim.js?v=250"></script>
+  <script type="module" src="js/anim-fusion.js?v=250"></script>
   <script>
     setTimeout(function () {
       if (document.querySelector("#leiste .rund")) return;

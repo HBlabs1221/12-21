@@ -36,6 +36,8 @@ export function drohnenSystem(api) {
     stufe: (i) => s().lv[i],
     fertig: () => s().evo >= 12 && s().lv.every((v) => v >= 12),
     plaene: () => api.plaene(),
+    voll: () => s().lv.every((v) => v >= 12),
+    ohnePlan: () => s().evo < 12 && api.plaene() <= s().evo,
     geld: (i) => d().geldJeStufe * n(0, i),
     beute: (i) => Math.max(d().beuteJeStufe * n(1, i), 0.01 * (alt(0) + alt(2))),
     bauplaene: (i) => {

@@ -149,7 +149,7 @@ body.ruht #kino>*{animation-play-state:paused}
     }
     farbe = nacht ? w.nacht : w.tag;
   }
-  const an = () => !window.HOEHLE?.an && window.KINO_AN !== false && window.EFFEKTE !== 'aus';
+  const an = () => !window.HOEHLE?.an && window.KINO_AN !== false && (window.HINTERGRUND || window.EFFEKTE) !== 'aus';
   let muendung = 0, muendungOrt = null;
   function schichten() {
     const welt = wl(), D = document.body.dataset, name = /z\d+-s\d/.exec(welt?.style.backgroundImage)?.[0], nacht = D.zeit === '3', soll = an() && name ? name + nacht : '';

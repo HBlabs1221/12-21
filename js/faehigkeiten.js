@@ -36,7 +36,7 @@ export function raketenPruefen(r) {
   const stufe = Array.from({ length: ANZAHL }, (_, i) => (Number(r.stufe[i]) >= 0 ? Math.min(LETZTE, ganz(r.stufe[i], 0)) : -1));
   stufe[0] = Math.max(0, stufe[0]);
   const up = Array.from({ length: 12 }, (_, i) => (stufe[i] >= 0 ? upPruefen(r.up?.[i]) : null));
-  return { stufe, up, ...(r.sammeln ? { sammeln: true } : {}), an: [...new Set(Array.isArray(r.an) ? r.an : [])].filter((i) => stufe[i] >= 0), plaetze: ganz(r.plaetze, 0), frei: ganz("frei" in r ? r.frei : r.plaetze, 1), bonus: Math.max(1, Number(r.bonus) || 1), werkstatt: Math.min(12, ganz(r.werkstatt, 0)), ...gemerkt(r, "vorrat"), ...gemerkt(r, "bau") };
+  return { stufe, up, an: [...new Set(Array.isArray(r.an) ? r.an : [])].filter((i) => stufe[i] >= 0), plaetze: ganz(r.plaetze, 0), frei: ganz("frei" in r ? r.frei : r.plaetze, 1), bonus: Math.max(1, Number(r.bonus) || 1), werkstatt: Math.min(12, ganz(r.werkstatt, 0)), ...gemerkt(r, "vorrat"), ...gemerkt(r, "bau") };
 }
 
 export function faehigkeitenSystem(api) {
@@ -99,39 +99,26 @@ export function faehigkeitenSystem(api) {
     x.plaetze = n;
   }
 
-  const vorrat = () => (r().vorrat ||= {}), bau = () => (r().bau ||= {});
-  let letzte = {}, bis = {}, staerke = {}, brennt = [], zeit = 0;
-  const PAUSE = 2;
+  let letzte = {}, bis = {}, staerke = {}, brennt = [], zeit = 0, schuesse = {}, gewirkt = {};
+  const TAKT = 4;
   const FLUG = 3.15;
-  const ABSTAND = 1.5;
+  const ABSTAND = 0.6;
   const BAU_MIN = 12;
   const BAU_WARTEN = 44;
   const JE = BAU_WARTEN / 300;
   let flug = [];
-  let letzteRakete = -ABSTAND, gebaut = 0;
+  let letzteRakete = -ABSTAND;
   const werk = () => r().werkstatt || 0;
-  const plaetzeLager = () => 1 + Math.floor(werk() / 6) + (api.lagerPlus?.() || 0);
-  const bauMax = () => Math.min(12, Math.max(1, api.hoechstes?.() ?? 12));
-  const imBau = () => feuernd().filter((i) => lager(i) < plaetzeLager()).sort((a, b) => lager(a) - lager(b) || (bau()[b] || 0) - (bau()[a] || 0)).slice(0, bauMax());
   const fusion = (i) => (d().fusion || []).find((f) => f.paar.includes(i) && f.paar.every((k) => aktive().includes(k))) || null;
   const feuernd = () => aktive().filter((i) => (fusion(i)?.paar[0] ?? i) === i);
   const bauRoh = (i) => (fusion(i) || d().aktiv[i]).abklingen * (1 - 0.03 * werk());
-  const bauzeit = () => BAU_WARTEN * (1 + 0.03 * (12 - werk()));
+  const zyklus = () => BAU_WARTEN * (1 + 0.03 * (12 - werk()));
+  const kraftPlus = () => 1 + 0.01 * (api.lagerPlus?.() || 0);
   const schub = (i) => (takt(i) * Math.max(bauRoh(i), BAU_MIN)) / bauRoh(i);
-  const lager = (i) => Math.min(plaetzeLager(), vorrat()[i] ?? plaetzeLager());
   const takt = (i) => (api.takt ? api.takt(d().aktiv[i].wert ? "schaden" : "") : 1);
   const an = (art) => zeit < (bis[art] || 0);
   const mark = () => (an("mark") ? 1 + staerke.mark : 1);
-
-  function bauen(dran, sekunden) {
-    for (const i of dran) {
-      let n = lager(i);
-      bau()[i] = (bau()[i] || 0) + sekunden;
-      while (n < plaetzeLager() && bau()[i] >= bauzeit(i) - 1e-9) (bau()[i] -= bauzeit(i)), n++, gebaut++;
-      if (n >= plaetzeLager()) bau()[i] = 0;
-      vorrat()[i] = n;
-    }
-  }
+  const abstand = (i) => ((fusion(i) || d().aktiv[i]).wert ? TAKT : zyklus());
 
   function starten(i, kampf, ziele) {
     const f = fusion(i), teile = f ? f.paar : [i], a = f ? { ...f, id: d().aktiv[i].id } : d().aktiv[i];
@@ -142,7 +129,7 @@ export function faehigkeitenSystem(api) {
     for (let n = f ? 2 : 1; n > 0; n--) {
       if (a.wert) {
         const staerkeSalve = f ? f.wert * d().wachstum ** s * (1 + mittel(passivAn)) : salve(i);
-        const m = api.grundSchaden() * staerkeSalve * JE * schub(i) * mark() * (a.gross && (z.boss || z.zwischen || z.typ === "elite") ? 1 + a.gross : 1);
+        const m = api.grundSchaden() * staerkeSalve * JE * schub(i) * (TAKT / zyklus()) * kraftPlus() * mark() * (a.gross && (z.boss || z.zwischen || z.typ === "elite") ? 1 + a.gross : 1);
         kampf.zeigen("zauber", a.id);
         schlag(m, z, true);
         if (a.flaeche) for (const g of liste.slice(1, 1 + (a.hoechstens || Infinity))) schlag(m * a.flaeche, g);
@@ -150,8 +137,9 @@ export function faehigkeitenSystem(api) {
       }
       for (const k of teile) {
         const art = d().aktiv[k].art, x = d().aktiv[k];
-        if (art === "heil") kampf.heilen(nebenwert(x, s) * JE * (1 + passivAn(k)), "heilung", x.id);
-        else if (art) {
+        if (art === "heil") kampf.heilen(nebenwert(x, s) * JE * (abstand(i) / zyklus()) * (1 + passivAn(k)), "heilung", x.id);
+        else if (art && zeit - (gewirkt[art] ?? -Infinity) >= zyklus() - 1e-9) {
+          gewirkt[art] = zeit;
           staerke[art] = nebenwert(x, s);
           bis[art] = zeit + (art === "stoer" ? staerke.stoer * (z.boss ? 0.5 : 1) : x.dauer * dauer);
           if (art === "frost" && f) bis.frost += nebenwert(d().aktiv[f.paar[1]], s) * (z.boss ? 0.5 : 1);
@@ -196,9 +184,9 @@ export function faehigkeitenSystem(api) {
     },
     schrittPlaetze: () => void (r().plaetze !== plaetze() && fuellen()),
     werte(i) {
-      const m = i % 12, s = wirk(m), a = d().aktiv[m], gefunden = s >= 0, u = gefunden && up(m), q = gefunden ? u.evo - 1 : 0, p = passivAn(m), prozent = (x) => (x * 100).toFixed(1).replace(".", ",") + " %";
+      const m = i % 12, s = wirk(m), a = d().aktiv[m], gefunden = s >= 0, u = gefunden && up(m), q = gefunden ? u.evo - 1 : 0, p = passivAn(m), prozent = (x) => String(+(x * 100).toFixed(1)).replace(".", ",") + " %";
       const neben = { frost: (s) => prozent(nebenwert(a, s)) + " langsamer", nebel: (s) => prozent(nebenwert(a, s)) + " schwächer", stoer: (s) => nebenwert(a, s).toFixed(1).replace(".", ",") + " Sek.", heil: (s) => prozent(nebenwert(a, s) * JE * (1 + passivAn(i))) + " Leben", mark: (s) => prozent(nebenwert(a, s)) + " mehr Schaden" };
-      const wirkungBei = (s, p) => [a.wert && "Schaden ×" + (a.wert * JE * d().wachstum ** s * (1 + p) * schub(i)).toFixed(2).replace(".", ","), a.art && neben[a.art](s)].filter(Boolean).join(", ");
+      const wirkungBei = (s, p) => [a.wert && "Schaden ×" + (a.wert * JE * d().wachstum ** s * (1 + p) * schub(i) * (BAU_WARTEN / zyklus()) * kraftPlus()).toFixed(2).replace(".", ","), a.art && neben[a.art](s)].filter(Boolean).join(", ");
       return {
         nr: i,
         sorte: i < 12 ? a.sorte || "" : "",
@@ -215,7 +203,7 @@ export function faehigkeitenSystem(api) {
           const neu = { ...u, lv: u.lv.map((v, j) => (j === k ? v + 1 : v)) };
           return wirkungBei(stufeA(neu), pVon(neu));
         },
-        abklingen: i < 12 ? Math.round(bauzeit(i)) : 0,
+        abklingen: 0,
         abZeitalter: a.abZeitalter || 1,
         gefunden,
         rang: q,
@@ -272,6 +260,7 @@ export function faehigkeitenSystem(api) {
     kampfStart() {
       letzte = {};
       bis = {};
+      gewirkt = {};
       brennt = [];
       flug = [];
       zeit = 0;
@@ -285,48 +274,36 @@ export function faehigkeitenSystem(api) {
       }
       brennt = brennt.filter((b) => b.rest > 1e-9 && b.g.leben > 0);
       einschlagen(kampf);
-      bauen(imBau(), sekunden);
       for (const i of feuernd()) {
-        const n = (vorrat()[i] = lager(i));
-        if (!n || zeit - (letzte[i] ?? -PAUSE) < PAUSE - 1e-9 || zeit - letzteRakete < ABSTAND - 1e-9) continue;
-        const ziele = kampf.ziele(), arten = (fusion(i)?.paar || [i]).map((k) => d().aktiv[k].art).filter(Boolean);
+        if (zeit - (letzte[i] ?? -Infinity) < abstand(i) - 1e-9 || zeit - letzteRakete < ABSTAND - 1e-9) continue;
+        const ziele = kampf.ziele(), a = fusion(i) || d().aktiv[i];
         if (!ziele.length) continue;
-        if (r().sammeln && !ziele.some((g) => g.boss || g.zwischen || g.typ === "elite")) continue;
-        const laeuft = arten.filter((x) => x !== "heil");
-        if (laeuft.length ? laeuft.some(an) : arten.length && kampf.voll?.()) continue;
-        if (d().aktiv[i].wert && ziele.reduce((s, g) => s + g.leben, 0) - flug.reduce((s, f) => s + f.m, 0) <= api.grundSchaden()) continue;
-        vorrat()[i] = n - 1;
+        if (!a.wert && d().aktiv[i].art === "heil" && kampf.voll?.()) continue;
+        if (a.wert && ziele.reduce((s, g) => s + g.leben, 0) - flug.reduce((s, f) => s + f.m, 0) <= api.grundSchaden()) continue;
         letzte[i] = letzteRakete = zeit;
+        schuesse[i] = (schuesse[i] || 0) + 1;
         starten(i, kampf, ziele);
       }
     },
-    rest(i) {
-      const n = lager(i), offen = n ? 0 : Math.max(0, bauzeit(i) - (bau()[i] || 0));
-      return { sekunden: offen, anteil: offen / bauzeit(i), vorrat: n, lager: plaetzeLager() };
-    },
-    nachholen(sekunden) {
-      const vorher = gebaut;
-      for (let offen = sekunden, dran; offen > 1e-9 && (dran = imBau()).length; ) {
-        const s = Math.min(offen, Math.max(0.01, Math.min(...dran.map((i) => bauzeit(i) - (bau()[i] || 0)))));
-        bauen(dran, s);
-        offen -= s;
-      }
-      return gebaut - vorher;
-    },
+    rest: (i) => ({ sekunden: 0, anteil: 0, vorrat: -(schuesse[i] || 0) }),
     feuernd,
     fusion,
-    gebaut: () => gebaut,
-    kisten: () => ({ bau: imBau().length, max: bauMax(), fertig: feuernd().reduce((s, i) => s + lager(i), 0) }),
-    naechste: () => imBau().map((i) => ({ i, sekunden: Math.max(0, bauzeit(i) - (bau()[i] || 0)), anteil: (bau()[i] || 0) / bauzeit(i) })).sort((a, b) => a.sekunden - b.sekunden)[0] || null,
+    setzen(platz, i) {
+      if (i >= 12 || !(r().stufe[i] >= 0)) return false;
+      const vorher = fusion(i), alt = aktive(), neu = alt.filter((x) => x !== i), wo = alt.indexOf(i);
+      if (wo >= 0 && alt[platz] !== undefined) (neu.length = 0), neu.push(...alt), (neu[wo] = alt[platz]), (neu[platz] = i);
+      else neu.splice(platz, 1, i);
+      r().an = neu.slice(0, plaetze());
+      const f = fusion(i);
+      if (f && !vorher) globalThis.dispatchEvent?.(new CustomEvent("fusion", { detail: { nr: d().fusion.indexOf(f) + 1, paar: f.paar, name: f.name } }));
+      return true;
+    },
     combos() {
       const l = (d().fusion || []).map((f, i) => ({ nr: i + 1, name: f.name, paar: f.paar, wert: f.wertung * d().wachstum ** Math.max(0, r().stufe[f.paar[0]]) * (1 + passivAn(f.paar[0])), abwehr: !!f.abwehr })).filter((f) => f.paar.every((k) => r().stufe[k] >= 0));
       const top = Math.max(...l.map((f) => f.wert));
       return l.map((f) => ({ ...f, beste: f.wert === top }));
     },
-    sammeln: () => !!r().sammeln,
-    sammelnSchalten: () => void (r().sammeln = !r().sammeln),
-    lagerFuellen: () => void (r().vorrat = {}),
-    werkstatt: () => ({ stufe: werk(), max: Math.min(12, api.hoechstes?.() ?? 12), plaetze: plaetzeLager(), kosten: werk() < 12 ? api.werkstattKosten(werk() + 1) : 0 }),
+    werkstatt: () => ({ stufe: werk(), max: Math.min(12, api.hoechstes?.() ?? 12), plus: Math.round(100 * ((BAU_WARTEN * 1.36) / zyklus() - 1)), kosten: werk() < 12 ? api.werkstattKosten(werk() + 1) : 0 }),
     werkstattKaufen() {
       const s = werk();
       if (s >= Math.min(12, api.hoechstes?.() ?? 12) || api.belegt?.("werkstatt") || !api.bezahlen(api.werkstattKosten(s + 1))) return false;

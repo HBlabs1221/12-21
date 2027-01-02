@@ -1,4 +1,5 @@
-import { roboterMalen, gangBild, probeBild, posenDa } from "./roboter.js?v=240";
+import { steht } from "./tipp.js?v=250";
+import { roboterMalen, gangBild, probeBild, posenDa } from "./roboter.js?v=250";
 const B = 756, H = 1344, LEITER = 378, HOCH = 58, SCHRITT = 36;
 export const BODEN = [450, 611, 768, 928, 1085, 1243];
 const SICHTBAR = [[84, 0, 221, H], [322, 0, 111, H], [450, 0, 222, H]];
@@ -34,14 +35,14 @@ export function querschnittLeben(raster, raeume) {
     (r.x = zx), (r.y = zy), r.weg.shift();
     if (!r.weg.length) (r.klettert = false), (r.uhr = r.dauer = 2 + Math.random() * 5), (r.hau = !r.traegt && Math.random() < 0.5);
   }
-  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let alt = 0;
   const lauf = (jetzt) => {
     if (!c.isConnected) return;
     if (!c.offsetParent) return void setTimeout(requestAnimationFrame, 500, lauf);
-    requestAnimationFrame(lauf);
-    if (jetzt - alt < (window.EFFEKTE === "aus" ? 80 : 33)) return;
-    const dt = Math.min(0.1, (jetzt - alt) / 1000 || 0), offen = raeume();
+    const ruhig = steht("bunker");
+    ruhig ? setTimeout(requestAnimationFrame, 500, lauf) : requestAnimationFrame(lauf);
+    if (jetzt - alt < 33) return;
+    const dt = ruhig ? 0 : Math.min(0.1, (jetzt - alt) / 1000 || 0), offen = raeume();
     alt = jetzt;
     if (!posenDa()) return;
     while (leute.length < anzahl(offen.length)) {

@@ -1,4 +1,4 @@
-import { reiseExp, reisePunkte } from "./perma.js?v=240";
+import { reiseExp, reisePunkte } from "./perma.js?v=250";
 
 const ANZAHL = 12, MAX = 12;
 const MARKEN = 11;
@@ -10,7 +10,7 @@ export const KNOTEN = [
   { name: "Geld", prozent: 2, text: "Geld", x: 66, y: 241, vor: [1], wirkt: { beute: 0.02, produktion: 0.02 } },
   { name: "Beute", prozent: 1, text: "Baupläne aus Dungeons", x: 66, y: 144, vor: [3], wirkt: { beuteGlueck: 0.01 }, vorab: { bis: 3, text: "Chance auf Baupläne", wird: "Baupläne aus Dungeons" } },
   { name: "Dungeons", prozent: 1, text: "Chance auf 1 Bauplan mehr", x: 202, y: 144, vor: [6], wirkt: { setSelten: 0.01, leben: 0.005 }, dazu: "Leben", dazuJe: 0.5, neu: true,
-    frueh: { baeume: 2, name: "Raketen-Lager", text: "Rakete mehr im Lager", stueck: true, dazu: null, wirkt: { setSelten: 0.01, lager: 1 } } },
+    frueh: { baeume: 2, name: "Raketen-Kraft", text: "Raketen-Schaden", prozent: 1, dazu: null, wirkt: { setSelten: 0.01, lager: 1 } } },
   { name: "Krit", prozent: 1, text: "kritische Treffer", x: 202, y: 241, vor: [1, 2], wirkt: { kritFaktor: 0.01 } },
   { name: "Offline", prozent: 0.2, text: "Offline-Ertrag", x: 66, y: 48, vor: [4], wirkt: { offlineBeute: 0.002 } },
   { name: "Bunker", prozent: 0.7, text: "Bunker-Ertrag", x: 339, y: 144, vor: [10], wirkt: { bunkerErtrag: 0.007 } },

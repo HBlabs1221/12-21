@@ -1,22 +1,25 @@
-import { rigsPruefen } from "./rigs.js?v=240";
-import { ausbauPruefen, bauPruefen } from "./bauzeit.js?v=240";
-import { handelPruefen } from "./handel.js?v=240";
-import { neueForschung, forschungPruefen } from "./forschung.js?v=240";
-import { reiseExp, permaBaum } from "./perma.js?v=240";
-import { loginPruefen } from "./login.js?v=240";
-import { erfolgePruefen } from "./erfolge.js?v=240";
-import { raketenPruefen } from "./faehigkeiten.js?v=240";
-import { statistikPruefen } from "./statistik.js?v=240";
-import { bauplaenePruefen, neueBauplaene } from "./bauplaene.js?v=240";
-import { taeglichPruefen } from "./taeglich.js?v=240";
-import { drohnePruefen } from "./drohne.js?v=240";
-import { zielPruefen, ziel2Pruefen } from "./zieldrohne.js?v=240";
-import { bunkerPruefen, wehrPruefen } from "./bunker.js?v=240";
-import { uhrPruefen } from "./uhr.js?v=240";
-import { einstiegPruefen, neuerEinstieg } from "./einstieg.js?v=240";
-import { schildPruefen } from "./schild.js?v=240";
-import { neuerMech, mechPruefen } from "./bauteile.js?v=240";
-import { pilotPruefen } from "./pilot.js?v=240";
+import { fahneBild } from "./fahne.js?v=250";
+import { schmuckPruefen } from "./schmuck.js?v=250";
+import { rigsPruefen } from "./rigs.js?v=250";
+import { ausbauPruefen, bauPruefen } from "./bauzeit.js?v=250";
+import { handelPruefen } from "./handel.js?v=250";
+import { neueForschung, forschungPruefen } from "./forschung.js?v=250";
+import { reiseExp, permaBaum } from "./perma.js?v=250";
+import { loginPruefen } from "./login.js?v=250";
+import { erfolgePruefen } from "./erfolge.js?v=250";
+import { raketenPruefen } from "./faehigkeiten.js?v=250";
+import { statistikPruefen } from "./statistik.js?v=250";
+import { bauplaenePruefen, neueBauplaene } from "./bauplaene.js?v=250";
+import { taeglichPruefen } from "./taeglich.js?v=250";
+import { drohnePruefen } from "./drohne.js?v=250";
+import { zielPruefen, ziel2Pruefen } from "./zieldrohne.js?v=250";
+import { bunkerPruefen, wehrPruefen } from "./bunker.js?v=250";
+import { uhrPruefen } from "./uhr.js?v=250";
+import { einstiegPruefen, neuerEinstieg } from "./einstieg.js?v=250";
+import { schildPruefen } from "./schild.js?v=250";
+import { neuerMech, mechPruefen } from "./bauteile.js?v=250";
+import { kistenPruefen } from "./kisten.js?v=250";
+import { pilotPruefen } from "./pilot.js?v=250";
 
 const SCHLUESSEL = "the-game-spielstand";
 const SCHLUESSEL_SICHERUNG = "the-game-spielstand-sicherung";
@@ -72,7 +75,7 @@ export function neuerStand(startZeitalter) {
     gemeinsam: {
       einstellungen: {},
       pilot: "",
-      figur: { name: "", geschlecht: "", avatar: 0, titel: "", gesicht: 0, aussehen: {} },
+      figur: { name: "", geschlecht: "", avatar: 0, titel: "", fahne: "", gesicht: 0, aussehen: {} },
       erfolge: {},
       tech: { punkte: 0, stufen: {}, laeuft: {} },
       forschung: neueForschung(),
@@ -82,6 +85,7 @@ export function neuerStand(startZeitalter) {
       ausbauLauf: {},
       bunker: bunkerPruefen(),
       wehr: wehrPruefen(),
+      kisten: kistenPruefen(),
       zieldrohne: zielPruefen(),
       ziel2: ziel2Pruefen(),
       bauplaene: neueBauplaene(),
@@ -287,6 +291,7 @@ export function pruefen(stand) {
   stand.gemeinsam.ausbauLauf = ausbauPruefen(stand.gemeinsam.ausbauLauf);
   stand.gemeinsam.bunker = bunkerPruefen(stand.gemeinsam.bunker);
   stand.gemeinsam.wehr = wehrPruefen(stand.gemeinsam.wehr);
+  stand.gemeinsam.kisten = kistenPruefen(stand.gemeinsam.kisten);
   stand.gemeinsam.zieldrohne = zielPruefen(stand.gemeinsam.zieldrohne);
   stand.gemeinsam.ziel2 = ziel2Pruefen(stand.gemeinsam.ziel2, stand.gemeinsam.zieldrohne, stand.gemeinsam.schild);
   stand.gemeinsam.uhr = uhrPruefen(stand.gemeinsam.uhr);
@@ -309,6 +314,8 @@ export function pruefen(stand) {
     name: typeof fig.name === "string" ? fig.name.slice(0, 16) : "",
     mechName: typeof fig.mechName === "string" ? fig.mechName.replace(/[<>]/g, "").slice(0, 16) : "",
     geschlecht: ["w", "m"].includes(fig.geschlecht) ? fig.geschlecht : "",
+    fahne: fahneBild(fig.fahne) ? fig.fahne : "",
+    schmuck: schmuckPruefen(fig.schmuck),
     avatar: Number.isInteger(fig.avatar) && ((fig.avatar >= 1 && fig.avatar <= 12) || (fig.avatar >= 101 && fig.avatar <= 244)) ? fig.avatar : 0,
     titel: typeof fig.titel === "string" ? fig.titel.slice(0, 20) : "",
     skin: Number.isInteger(fig.skin) && fig.skin >= 1 && fig.skin <= 12 ? fig.skin : 0,

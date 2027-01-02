@@ -13,7 +13,7 @@ export function spracheMerken(w) {
 }
 
 const BUCHSTABEN = /[A-Za-zÄÖÜäöüß]{2}/, EINHEIT = /\d(?:[KMBT]|[a-z]{2})(?![A-Za-zÄÖÜäöüß])/g;
-const zahlen = (s) => s.replace(/(\d),(\d{1,2})(?!\d)/g, "$1.$2").replace(/(\d)\s%/g, "$1%");
+const zahlen = (s) => s.replace(/(\d),(\d{1,2}(?!\d)|\d{3}(?=\s?%))/g, "$1.$2").replace(/(\d)\s%/g, "$1%");
 const LISTE = /(, | und | \+ | = )/;
 const MENGE = /^([+−×-]?[\d.,/]+(?:[KMBT]|[a-z]{2})?(?: ?%)? )([\s\S]+)$/;
 const RAND = [
@@ -72,7 +72,7 @@ export function uebersetzer(woerter) {
   }
   function kern(s, tief) {
     if (genau.has(sauber(s)) || tief > 5) return direkt(s, tief);
-    for (const r of [/(, )/, LISTE]) {
+    for (const r of [/(, )(?![^(]*\))/, /(, )/, LISTE]) {
       if (!r.test(s)) continue;
       const liste = s.split(r).map((x, i) => (i % 2 ? [x === " und " ? " and " : x, true] : stueck(x, tief + 1)));
       if (liste.every((x) => x[1])) return [liste.map((x) => x[0]).join(""), true];
@@ -133,7 +133,7 @@ export let sprache = globalThis.document ? wahl() : "de";
 export let t = (s) => s;
 if (sprache === "en") {
   try {
-    t = uebersetzer((await import("./en.js?v=240")).default);
+    t = uebersetzer((await import("./en.js?v=250")).default);
     anzeigen();
   } catch (e) {
     console.warn("Englisch nicht geladen", e);

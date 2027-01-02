@@ -18,11 +18,7 @@
 :host(:not([data-effekte=aus])) .zh-ring i{animation:zhdreh 14s linear infinite}
 :host([data-effekte=voll]) .zh-ring i{animation-duration:9s}
 :host([data-effekte=voll]) .zh-ring.b i{animation-duration:5s;animation-direction:reverse}
-:host([data-effekte=voll]) .zh-scan{animation:zhscan 3.6s linear infinite}
-:host([data-effekte=voll]) .zh-kegel{animation:zhkegel 2.8s ease-in-out infinite}
 }
 :host([data-effekte=sparsam]) .zh-ring.b i{animation:none!important}
 @keyframes zhdreh{to{transform:rotate(1turn)}}
-@keyframes zhscan{0%{opacity:0;transform:none}10%{opacity:.5}80%{opacity:.4}100%{opacity:0;transform:translateY(-76px)}}
-@keyframes zhkegel{50%{opacity:.35}}
-#zholo#zholo{left:-6px;bottom:186px;transform:scale(.62)}
+#zholo#zholo{left:-6px;bottom:max(186px,27% + 48px);transform:scale(.62)}

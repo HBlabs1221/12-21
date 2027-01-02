@@ -1,7 +1,8 @@
-import { ZUGANG, frist } from "./rangliste.js?v=240";
-import { halten } from "./bedienung.js?v=240";
-import { kopieren, speichernZeigen, wackeln } from "./antwort.js?v=240";
-import { ausText, kappen, VERSION } from "./speicher.js?v=240";
+import { ZUGANG, frist } from "./rangliste.js?v=250";
+import { halten } from "./bedienung.js?v=250";
+import { kopieren, speichernZeigen, wackeln } from "./antwort.js?v=250";
+import { allesOnlineLoeschen, MAIL_DATENSCHUTZ, MAIL_PFLICHT, PFLICHT_DATENSCHUTZ } from "./konto.js?v=250";
+import { ausText, kappen, VERSION } from "./speicher.js?v=250";
 
 export const FREI = true;
 
@@ -175,7 +176,9 @@ export function onlineDienst({ zugang = ZUGANG, frei = FREI, platz = globalThis.
   };
 }
 
-export function onlineSeite({ box, dienst, el, stand, zu, nummer, melden, zahl }) {
+const DATENSCHUTZ = "Datenschutz: Erst wenn du es einschaltest oder einen Code lädst, werden dein Spielstand, eine zufällige Geräte-Kennung und ein Hash deines Codes an unseren Speicher bei Supabase (EU) gesendet. Dabei wird technisch auch deine IP-Adresse verarbeitet; gegen Missbrauch zählen wir Anfragen kurz unter einem Hash davon. Dein Profil-Name bleibt auf dem Gerät. Im Spielstand steckt auch die Zufalls-Kennung der Rangliste, damit du nach einem Gerätewechsel nicht doppelt stehst. Wir behalten die letzten 5 Stände. Wird 12 Monate lang nichts gesichert, löschen wir sie (ganz neue, nur einmal gesicherte Stände mit Level unter 5 schon nach 30 Tagen). Du kannst alles hier jederzeit löschen. Fragen zum Datenschutz: HB Labs, 1221game.hblabs@gmail.com";
+
+export function onlineSeite({ box, dienst, konto, el, stand, zu, nummer, melden, zahl, pflicht = MAIL_PFLICHT, warten = () => false }) {
   const knopf = (text, klasse, tun) => {
     const k = Object.assign(el("button", "knopf " + klasse, text), { type: "button" });
     k.addEventListener("click", () => tun(k));
@@ -213,22 +216,120 @@ export function onlineSeite({ box, dienst, el, stand, zu, nummer, melden, zahl }
   };
   const titel = () => el("h3", "", "Online-Sicherung");
 
-  const vorLaden = (g) => {
+  const vorLaden = (g, ...mehr) => {
+    const hier = weitVon(stand()), achtung = el("p", "hinweis achtung", "Achtung: Online bist du weniger weit als hier. Laden wirft dich zurück.");
+    achtung.setAttribute("role", "alert");
     box.replaceChildren(
       titel(),
       hinweis(hierSatz()),
       hinweis("Online: " + satzStand(g.stand, g.info.gespeichert)),
+      ...(weitVon(g.stand).some((n, i) => n < hier[i]) ? [achtung] : []),
       hinweis("Laden ersetzt den Stand auf diesem Gerät. Vorher entsteht hier eine Sicherung („Sicherung holen“)."),
       halteKnopf("Online-Stand laden", () => {
         const ok = dienst.annehmen(g);
+        if (ok && g.code === kontoCode) konto.gemerkt(g.code);
         zeigen(ok ? "Online-Stand geladen." : "Nichts geändert: Auf dem Gerät war kein Platz für die Sicherung.");
       }),
+      ...mehr,
       knopf("Abbrechen", "still", () => zeigen()),
       ...g.versionen.filter((v) => v.nr !== g.info.nr).map((v) => knopf("Anderen Stand ansehen: " + satz(v), "still klein", () => holen(g.code, v.nr))),
     );
     return false;
   };
   const holen = (code, nr) => machen(async () => vorLaden(await dienst.holen(code, nr)));
+
+  let kontoCode = "";
+  const verbunden = () => !!konto?.aktiv && !!konto.daten().code && konto.daten().code === dienst.daten().code;
+  async function verbinden(ersetzen) {
+    if (!dienst.daten().code) await dienst.einschalten();
+    else await dienst.sichern();
+    if (!(await konto.verbinden(dienst.daten().code, ersetzen))) throw new Error("Im Konto liegt schon ein anderer Spielstand. Bitte melde dich nochmal an.");
+    return "Verbunden. Auf einem neuen Gerät meldest du dich einfach mit deiner E-Mail an.";
+  }
+  let tor = null, torPlatz = null, dran = false;
+  const torNoetig = () => pflicht && !!konto?.aktiv && !zu() && !konto.angemeldet();
+  function torPruefen() {
+    if (torNoetig() === !!tor || dran || (!tor && warten())) return;
+    if (tor) {
+      const t = tor;
+      tor = null;
+      torPlatz.replaceWith(box);
+      return t.remove();
+    }
+    tor = Object.assign(document.createElement("dialog"), { id: "anmelde-tor" });
+    tor.setAttribute("aria-label", "Anmelden");
+    box.replaceWith((torPlatz = document.createComment("")));
+    tor.append(box);
+    tor.addEventListener("cancel", (e) => e.preventDefault());
+    tor.addEventListener("close", () => tor?.showModal());
+    document.body.append(tor);
+    tor.showModal();
+    mailSeite();
+  }
+  if (pflicht && konto?.aktiv) torPruefen(), setInterval(torPruefen, 500);
+
+  async function anmelden(ziffern) {
+    dran = true;
+    kontoCode = await konto.pruefen(ziffern);
+    if (kontoCode === null) return "";
+    if (!kontoCode || kontoCode === dienst.daten().code) return verbinden(false);
+    let g;
+    try {
+      g = await dienst.holen(kontoCode);
+    } catch (e) {
+      if (e.art !== "unbekannt") throw e;
+      return verbinden(true);
+    }
+    const alt = el("p", "hinweis");
+    alt.append("Oder du verbindest diese E-Mail mit dem Stand auf diesem Gerät. Der andere bleibt dann online, aber nur noch mit seinem Code. Schreib ihn vorher auf: ", el("b", "", codeZeigen(kontoCode)));
+    return vorLaden(g, alt, halteKnopf("Code ist notiert: dieses Gerät verbinden", () => machen(() => verbinden(true))));
+  }
+  function mailSeite(meldung = "") {
+    const k = konto.daten(), m = hinweis(meldung);
+    m.setAttribute("role", "status");
+    const schritt = (feld, tun) => async (b) => {
+      b.disabled = true;
+      m.textContent = "Einen Moment …";
+      try {
+        const r = await tun(feld.value);
+        if (r !== false) zeigen(r || "");
+      } catch (e) {
+        dran = false;
+        m.textContent = grund(e);
+        if (e.art === "mail" || e.art === "ziffern") wackeln(feld);
+      }
+      b.disabled = false;
+    };
+    const feld = Object.assign(el("input", "feld"), k.wartet ? { type: "text", inputMode: "numeric", autocomplete: "one-time-code", maxLength: 12, placeholder: "Ziffern aus der E-Mail" } : { type: "email", autocomplete: "email", maxLength: 254, placeholder: "Deine E-Mail-Adresse", value: k.mail || "" });
+    feld.setAttribute("aria-label", feld.placeholder);
+    const schicken = (mail) => konto.senden(mail).then(() => (mailSeite(), false));
+    const an = el("p", "hinweis"), adresse = el("b", "", k.wartet);
+    adresse.setAttribute("translate", "no");
+    an.append("Wir haben dir Ziffern geschickt an: ", adresse);
+    box.replaceChildren(
+      el("h3", "", "Anmelden mit E-Mail"),
+      ...(pflicht
+        ? [hinweis("Zum Spielen brauchst du eine Anmeldung. Das geht einmal je Gerät, danach spielst du auch ohne Internet."), hinweis("Dein bisheriger Spielstand bleibt und wird mit deiner E-Mail verbunden.")]
+        : [hinweis("Damit holst du deinen Spielstand auf jedes Gerät, ohne den langen Code. Das ist freiwillig, dein Code gilt weiter."), ...(dienst.daten().code ? [] : [hinweis("Dabei schaltest du auch die Online-Sicherung ein.")])]),
+      ...(k.wartet
+        ? [
+            an,
+            hinweis("Nichts da? Schau auch im Spam-Ordner nach."),
+            feld,
+            knopf("Anmelden", "", schritt(feld, anmelden)),
+            knopf("Neue Ziffern schicken", "still", schritt(feld, () => schicken(k.wartet))),
+            knopf("Andere Adresse", "still", () => (konto.andere(), mailSeite())),
+          ]
+        : [feld, knopf("Ziffern schicken", "", schritt(feld, schicken))]),
+      m,
+      ...(tor ? [] : [knopf("Zurück", "still", () => (konto.andere(), zeigen()))]),
+      ...(k.refresh ? [kontoWeg()] : []),
+      hinweis(pflicht ? PFLICHT_DATENSCHUTZ : MAIL_DATENSCHUTZ),
+      ...(pflicht || dienst.daten().code ? [] : [hinweis(DATENSCHUTZ)]),
+    );
+  }
+  const kontoWeg = () => halteKnopf(pflicht ? "E-Mail-Anmeldung löschen, dann neu anmelden" : "E-Mail-Anmeldung löschen", () => machen(() => konto.loeschen(), "Deine E-Mail-Adresse ist gelöscht. Dein Spielstand und dein Code gelten weiter."));
+  const mailKnopf = (text) => (konto?.aktiv ? [knopf(text, "still", () => mailSeite())] : []);
 
   function einrichten(meldung) {
     const ja = Object.assign(el("input"), { type: "checkbox" });
@@ -241,7 +342,7 @@ export function onlineSeite({ box, dienst, el, stand, zu, nummer, melden, zahl }
     box.replaceChildren(
       titel(),
       hinweis("Damit holst du dein Spiel auf ein anderes Gerät oder nach einem Verlust zurück. Für die Rangliste ist sie Pflicht, sonst ist sie freiwillig."),
-      hinweis("Datenschutz: Erst wenn du es einschaltest oder einen Code lädst, werden dein Spielstand, eine zufällige Geräte-Kennung und ein Hash deines Codes an unseren Speicher bei Supabase (EU) gesendet. Dabei wird technisch auch deine IP-Adresse verarbeitet; gegen Missbrauch zählen wir Anfragen kurz unter einem Hash davon. Dein Profil-Name bleibt auf dem Gerät. Im Spielstand steckt auch die Zufalls-Kennung der Rangliste, damit du nach einem Gerätewechsel nicht doppelt stehst. Wir behalten die letzten 5 Stände. Wird 12 Monate lang nichts gesichert, löschen wir sie (ganz neue, nur einmal gesicherte Stände mit Level unter 5 schon nach 30 Tagen). Du kannst alles hier jederzeit löschen. Fragen zum Datenschutz: HB Labs, 1221game.hblabs@gmail.com"),
+      hinweis(DATENSCHUTZ),
       schalter,
       knopf("Einschalten", "", () => {
         if (!ja.checked) return (m.textContent = "Ohne dein Ja wird nichts gesendet.");
@@ -251,6 +352,7 @@ export function onlineSeite({ box, dienst, el, stand, zu, nummer, melden, zahl }
       }),
       code,
       knopf("Mit Code laden", "still", () => (codeLesen(code.value) ? holen(code.value) : (wackeln(code), (m.textContent = "Der Code stimmt nicht. Bitte prüfe die 20 Zeichen.")))),
+      ...mailKnopf("Mit E-Mail anmelden"),
       m,
     );
   }
@@ -275,21 +377,31 @@ export function onlineSeite({ box, dienst, el, stand, zu, nummer, melden, zahl }
     reihe.append(
       hinweis("Ohne Online-Sicherung sehen andere deinen Ranglisten-Eintrag nicht."),
       halteKnopf("Code ist notiert: auf diesem Gerät ausschalten", () => (dienst.ausschalten(), zeigen("Ausgeschaltet. Dein Online-Stand bleibt mit dem Code abrufbar."))),
-      halteKnopf("Online-Stand löschen", () => machen(() => dienst.loeschen(), "Dein Online-Stand ist gelöscht. Auf dem Gerät ist alles noch da.")),
+      halteKnopf("Online-Stand löschen", () => machen(() => allesOnlineLoeschen(dienst, konto), "Dein Online-Stand ist gelöscht. Auf dem Gerät ist alles noch da.")),
     );
     return reihe;
   };
 
   function zeigen(meldung = "") {
+    dran = false;
+    const vorher = !!tor;
+    torPruefen();
+    if (tor) return mailSeite(meldung);
+    if (vorher && meldung) melden(meldung);
     const d = dienst.daten();
     if (zu()) return box.replaceChildren(titel(), hinweis("Mit Test-Spielständen gibt es keine Online-Sicherung."));
+    if (konto?.aktiv && konto.daten().wartet && !meldung) return mailSeite();
     if (!d.code) return einrichten(meldung);
     if (d.frage) return frage(d, meldung);
     const code = el("p", "feld", "•••• •••• •••• •••• ••••");
     const m = hinweis(meldung);
     m.setAttribute("role", "status");
+    const mit = el("p", "hinweis"), adresse = el("b", "", verbunden() ? konto.daten().mail : "");
+    adresse.setAttribute("translate", "no");
+    mit.append("Verbunden mit: ", adresse);
     box.replaceChildren(
       titel(),
+      ...(verbunden() ? [mit] : []),
       hinweis(d.info ? "Zuletzt online: " + satz(d.info) : "Noch nicht online gesichert. Das Spiel versucht es weiter."),
       hinweis("Dein Code. Halte ihn geheim: Wer ihn hat, kann deinen Spielstand laden und löschen. Ohne Code gibt es kein Zurückholen, auch nicht durch uns. Schreib ihn auf."),
       code,
@@ -306,6 +418,7 @@ export function onlineSeite({ box, dienst, el, stand, zu, nummer, melden, zahl }
         if (b.isConnected && (erg === "ok" || erg === "frage")) zeigen();
       }),
       knopf("Online-Stände ansehen", "still", () => holen()),
+      ...(verbunden() ? [kontoWeg()] : mailKnopf("Mit E-Mail verbinden")),
       m,
       ende(),
     );

@@ -94,7 +94,7 @@
   }
   const leer = () => void (eigen && !eigen.canvas.hidden && (eigen.canvas.hidden = true));
   function malen(dt, wind, z) {
-    const wahl = window.WETTER, arten = (window.WETTER_ALLE ? ARTEN : FREI)[z], E = window.EFFEKTE;
+    const wahl = window.WETTER, arten = (window.WETTER_ALLE ? ARTEN : FREI)[z], E = window.HINTERGRUND || window.EFFEKTE;
     const stufe = STUFEN[window.WETTER_STUFE === undefined ? 'selten' : window.WETTER_STUFE];
     if (window.HOEHLE?.an || !stufe || !wahl || !arten || E === 'aus' || matchMedia('(prefers-reduced-motion: reduce)').matches) return leer();
     const vorher = st.art;

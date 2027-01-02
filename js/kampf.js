@@ -1,6 +1,6 @@
 
-import { zielFolge } from "./zieldrohne.js?v=240";
-import { tagNummer } from "./forschung.js?v=240";
+import { zielFolge } from "./zieldrohne.js?v=250";
+import { tagNummer } from "./forschung.js?v=250";
 
 export const TOD_SEKUNDEN = 5;
 const PORTAL_SEKUNDEN = 3.2;
@@ -578,6 +578,7 @@ export function kampfSystem(api) {
     const schlag = api.schlagZeit();
     const l = api.lauf();
     kampfZeit += dt;
+    spielerLeben = Math.min(spielerLeben, api.maxLeben());
     const w = api.kampfWerte();
     const vorn = naechster();
     const sichtbar = vorn && vorn.x <= 1.02;
@@ -759,6 +760,7 @@ export function kampfSystem(api) {
   }
 
   return {
+    api,
     schritt(sekunden) {
       if (!gegner.length) welleStellen("mit");
       seitWelle += sekunden;
@@ -772,6 +774,7 @@ export function kampfSystem(api) {
       }
     },
     bossStarten,
+    lebenMal: (f) => (spielerLeben = Math.min(api.maxLeben(), spielerLeben * f)),
     weit: () => (k().bossWartet ? w().maxStufe : Math.max(k().weit || 1, Math.min(w().maxStufe, k().stufe))),
     levelWaehlen(n) {
       if (bossKampf || kosmos) return false;

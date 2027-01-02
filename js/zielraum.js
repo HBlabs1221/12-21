@@ -1,13 +1,14 @@
-import { kampfSchub } from "./duesen.js?v=240";
+import { steht } from "./tipp.js?v=250";
+import { kampfSchub } from "./duesen.js?v=250";
 const ROHR = [176 - 114.5, 89 - 80];
 export function zielRaum(cv, stufe, wurzel = "") {
   const g = cv.getContext("2d"), B = (p) => Object.assign(new Image(), { src: wurzel + p });
   let halle, stand, schwebt, dr, drNr, a = 0, alt = 0;
   const bild = (jetzt) => {
     if (!cv.offsetParent) return void setTimeout(requestAnimationFrame, 500, bild);
-    requestAnimationFrame(bild);
+    const ruhig = steht("werkstatt");
+    ruhig ? setTimeout(requestAnimationFrame, 500, bild) : requestAnimationFrame(bild);
     if (jetzt - alt < 33) return;
-    const ruhig = window.EFFEKTE === "aus" || matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t = ruhig ? 1.6 : jetzt / 1000, dt = Math.min(0.05, (jetzt - alt) / 1000);
     alt = jetzt;
     halle ||= B("bilder/zentrale/hintergrund.webp");

@@ -1,6 +1,7 @@
-import { kreuzerNah } from "./kampf.js?v=240";
-import { zahl } from "./format.js?v=240";
-import { grossVorladen } from "./gross.js?v=240";
+import { steht } from "./tipp.js?v=250";
+import { kreuzerNah } from "./kampf.js?v=250";
+import { zahl } from "./format.js?v=250";
+import { grossVorladen } from "./gross.js?v=250";
 
 let rahmen = null, letzte = 0, voraus = 0, begonnen = false, startFertig;
 export const nachStart = new Promise((ok) => (startFertig = ok));
@@ -28,7 +29,7 @@ export function buehneStarten(szene, fertig) {
     rahmen.title = "Kampf";
     rahmen.tabIndex = -1;
     rahmen.setAttribute("aria-hidden", "true");
-    rahmen.src = "buehne/index.html?v=240";
+    rahmen.src = "buehne/index.html?v=250";
     rahmen.addEventListener("load", () => {
       const w = buehnenFenster();
       if (!w?.BUEHNE) return;
@@ -80,7 +81,8 @@ export function buehneZeigen(z, o) {
     return r.width ? [r.x + r.width / 2 - f.x, r.y + r.height / 2 - f.y] : null;
   };
   w.GELDDA ||= () => document.querySelector("#chip-geld .stein").animate([{ scale: 1 }, { scale: 1.25 }, { scale: 1 }], 180);
-  w.EFFEKTE = window.EFFEKTE;
+  w.EFFEKTE = steht("kampf") ? "aus" : window.EFFEKTE;
+  w.HINTERGRUND = steht("hintergrund") ? "aus" : window.EFFEKTE;
   w.WETTER_STUFE = window.WETTER_STUFE;
   const krit = new Set(z.effekte.filter((e) => e.was === "krit").map((e) => e.g));
   const tot = z.effekte.some((e) => e.art === "heldTod");
@@ -100,8 +102,11 @@ export function buehneZeigen(z, o) {
   b.stand({
     za: o.dungeon ? o.dungeon.nummer : o.za,
     waehrung: o.za,
+    eventBoss: o.eventBoss,
     evo: o.evo,
     schildFarbe: o.schildFarbe,
+    schmuck: o.schmuck,
+    licht: o.licht,
     heil: heilStufe(o.zeitreisen, o.befreit),
     zeit: tagesZeit(z.stufe, z.boss),
     turm: !!z.kosmos,

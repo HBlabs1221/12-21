@@ -1,60 +1,70 @@
-import { sprache, spracheMerken, t as uebersetzt } from "./sprache.js?v=240";
-import { zahl, zahlFest, btc, dauer } from "./format.js?v=240";
-import * as speicher from "./speicher.js?v=240";
-import { storyLeben } from "./story-leben.js?v=240";
-import { alsPilot, pilotFragen, pilotSetzen } from "./pilot.js?v=240";
-import { fensterWache } from "./fenster.js?v=240";
-import { uhrFragen, uhrPruefen, uhrSchritt, uhrSicher, uhrZeit } from "./uhr.js?v=240";
-import { testEnde } from "./test-ende.js?v=240";
-import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=240";
-import { RIG_EXTRA, ausbauBuchen, ausbauDauer, bauzeit, bauSchritt, kategorie, restKurz } from "./bauzeit.js?v=240";
-import { kampfSystem, TOD_SEKUNDEN } from "./kampf.js?v=240";
-import { tierSystem } from "./tiere.js?v=240";
-import { dungeonSystem } from "./dungeons.js?v=240";
-import { ANZAHL as SKILL_ANZAHL, RAKETEN_UPDATES, faehigkeitenSystem } from "./faehigkeiten.js?v=240";
-import { loginTag } from "./login.js?v=240";
-import { eliteWert, eventRest, eventSekunden, taeglichSystem } from "./taeglich.js?v=240";
-import { techSystem } from "./tech.js?v=240";
-import { forschungSystem, anzeige, tagNummer } from "./forschung.js?v=240";
-import { abwehrErstatten, geldDaten, geldFaktor, geldUmstellen, umtauschen, zeitalterWechseln, zurueckAufAnfang } from "./geld.js?v=240";
-import { drohnenSystem, drohnePruefen } from "./drohne.js?v=240";
-import { zielSystem } from "./zieldrohne.js?v=240";
-import { schildSystem } from "./schild.js?v=240";
-import { LEBEN_SCHRIFT, LEBEN_FLUESSIG, lebenFarbe, NEON_FARBEN, neonFarbe, SCHILDER, schildTeile, schildWahl, SCHILD_SCHRIFT, schriftGeht, schriftWahl, designTon } from "./farben.js?v=240";
-import { karteSetzen } from "./karte.js?v=240";
-import { bauteilSystem, BAUTEILE } from "./bauteile.js?v=240";
-import { tonSystem, tonWerte } from "./ton.js?v=240";
-import { erfolgeSystem } from "./erfolge.js?v=240";
-import { mechLevel } from "./statistik.js?v=240";
-import { FREI as ONLINE_FREI, onlineDienst, onlineSeite } from "./onlinestand.js?v=240";
-import { VERANTWORTLICH, rechtBereit, rechtText } from "./recht.js?v=240";
-import { allesLoeschen } from "./loeschen.js?v=240";
-import { avatarBild, eigenerAvatar, nameFehler, nameGesperrt, nameSauber, ranglisteDienst, ranglisteSeite } from "./rangliste.js?v=240";
-import { bauplanSystem } from "./bauplaene.js?v=240";
-import { kampfAnzeige, mechSeite, techSeite, haushaltSeite, tradingSeite, miningSeite, zeitreiseSeite } from "./artefakt-ui.js?v=240";
-import { blitzen, funken, zaehlen } from "./tipp.js?v=240";
-import { gleiten, halten } from "./bedienung.js?v=240";
-import { einkommenMelden, fehlen, grau, kopieren, sagen, speichernZeigen, wackeln } from "./antwort.js?v=240";
-import { bauplanMoment } from "./bauplan-moment.js?v=240";
-import { teileSystem } from "./teile.js?v=240";
-import * as grafik from "./grafik.js?v=240";
-import { haushaltSystem } from "./haushalt.js?v=240";
-import { abhaken, dran, vonVorn, zeigen as einstiegZeigen } from "./einstieg.js?v=240";
-import { auftrittOffen, auftrittZeigen, bossHilfe, bossRat, hilfeNiederlage, hilfeSieg, bossUrsache, kartenOffen, kartenPruefen, kartenQuelle, medailleMerken, medaillenZeile, fehlHinweis, neuAn, neuListe, satzLeiste, GOLD, goldZeigen, goldBeute, ueberLaden, ueberStand, ueberTempo, ueberZuenden, ueberSchritt, ueberErstesMal, UEBER, ziele, zielZeigen } from "./neu.js?v=240";
-import { aufstiegZeigen, bossNiederlageZeigen, geschafftZeigen, grossZu, zeitreiseErgebnis } from "./gross.js?v=240";
-import { bunkerSystem, bunkerSeite } from "./bunker.js?v=240";
-import { farmSystem } from "./farm.js?v=240";
-import * as Rig from "./rigs.js?v=240";
-import * as Handel from "./handel.js?v=240";
-import { reittierSystem } from "./reittiere.js?v=240";
-import { permaSystem } from "./perma.js?v=240";
-import { G } from "./gemini.js?v=240";
-import { drohneMalen } from "./drohne-bild.js?v=240";
-import { sammelFlug } from "./sammel-flug.js?v=240";
-import { buehneStarten, buehneZeigen, buehnenFenster, heilStufe, kulisseLaden, nachGegnern } from "./buehne.js?v=240";
-import { lookAnwenden, lookNr, METALLE, metallFarbe } from "./look.js?v=240";
-import { versionBeiRueckkehr, versionPruefen } from "./version.js?v=240";
-import "./ohne-netz.js?v=240";
+import { LAENDER, FARBEN, FORMEN, MUSTER, ZEICHEN, STANDARD, fahneBild, fahneCode, fahneTeile } from "./fahne.js?v=250";
+import { sprache, spracheMerken, t as uebersetzt } from "./sprache.js?v=250";
+import { zahl, zahlFest, btc, dauer } from "./format.js?v=250";
+import * as speicher from "./speicher.js?v=250";
+import { storyLeben } from "./story-leben.js?v=250";
+import { alsPilot, pilotFragen, pilotSetzen } from "./pilot.js?v=250";
+import { fensterWache } from "./fenster.js?v=250";
+import { uhrFragen, uhrPruefen, uhrSchritt, uhrSicher, uhrZeit } from "./uhr.js?v=250";
+import { testEnde } from "./test-ende.js?v=250";
+import { ERKLAERUNG, RAKETE } from "./erklaerung.js?v=250";
+import { karte as ausbauKarte, karteHtml as ausbauHtml } from "./ausbau-karte.js?v=250";
+import { RIG_EXTRA, ausbauBuchen, ausbauDauer, bauzeit, bauSchritt, kategorie, restKurz } from "./bauzeit.js?v=250";
+import { kampfSystem, TOD_SEKUNDEN } from "./kampf.js?v=250";
+import { tierSystem } from "./tiere.js?v=250";
+import { dungeonSystem } from "./dungeons.js?v=250";
+import { ANZAHL as SKILL_ANZAHL, RAKETEN_UPDATES, faehigkeitenSystem } from "./faehigkeiten.js?v=250";
+import { loginTag } from "./login.js?v=250";
+import { eliteWert, eventRest, eventSekunden, taeglichSystem } from "./taeglich.js?v=250";
+import { techSystem } from "./tech.js?v=250";
+import { forschungSystem, anzeige, tagNummer } from "./forschung.js?v=250";
+import { abwehrErstatten, geldDaten, geldFaktor, geldUmstellen, umtauschen, zeitalterWechseln, zurueckAufAnfang } from "./geld.js?v=250";
+import { drohnenSystem, drohnePruefen } from "./drohne.js?v=250";
+import { zielSystem } from "./zieldrohne.js?v=250";
+import { schildSystem } from "./schild.js?v=250";
+import { kisteFallen, kisteOeffnen } from "./kiste-fall.js?v=250";
+import { kampfMit, kisteBild, kisteOffenBild, kistenSeite, kistenSystem, evoLevel, WIRKT_SEK, WIRKUNGEN, wirkungText } from "./kisten.js?v=250";
+import { preisSumme } from "./preise.js?v=250";
+import { arenaSeite, BOSSE, BOSS_FIGUR, BOSS_NAME } from "./boss.js?v=250";
+import { bossDienst, EVENTS_FREI, FEEDBACK_DATENSCHUTZ, FEEDBACK_MAX, feedbackSenden, NACHRICHTEN_DATENSCHUTZ, nachrichtenHolen, nachrichtText } from "./events.js?v=250";
+import { LEBEN_SCHRIFT, LEBEN_FLUESSIG, lebenFarbe, NEON_FARBEN, neonFarbe, SCHILDER, schildTeile, schildWahl, SCHILD_SCHRIFT, schriftGeht, schriftWahl, designTon } from "./farben.js?v=250";
+import { karteSetzen } from "./karte.js?v=250";
+import { bauteilSystem, BAUTEILE } from "./bauteile.js?v=250";
+import { tonSystem, tonWerte } from "./ton.js?v=250";
+import { erfolgeSystem } from "./erfolge.js?v=250";
+import { mechLevel } from "./statistik.js?v=250";
+import { FREI as ONLINE_FREI, onlineDienst, onlineSeite } from "./onlinestand.js?v=250";
+import { VERANTWORTLICH, rechtBereit, rechtText } from "./recht.js?v=250";
+import { allesOnlineLoeschen, kontoDienst } from "./konto.js?v=250";
+import { meldungenDienst, meldungenSeite } from "./meldungen.js?v=250";
+import { allesLoeschen } from "./loeschen.js?v=250";
+import { avatarBild, eigenerAvatar, nameFehler, nameGesperrt, nameSauber, ranglisteDienst, ranglisteSeite } from "./rangliste.js?v=250";
+import { bauplanSystem } from "./bauplaene.js?v=250";
+import { kampfAnzeige, mechSeite, techSeite, haushaltSeite, tradingSeite, miningSeite, zeitreiseSeite } from "./artefakt-ui.js?v=250";
+import { schleifenFilm } from "./anim.js?v=250";
+import { blitzen, funken, steht, zaehlen } from "./tipp.js?v=250";
+import { gleiten, halten } from "./bedienung.js?v=250";
+import { einkommenMelden, fehlen, grau, kopieren, sagen, speichernZeigen, wackeln } from "./antwort.js?v=250";
+import { bauplanMoment } from "./bauplan-moment.js?v=250";
+import { teileSystem } from "./teile.js?v=250";
+import * as grafik from "./grafik.js?v=250";
+import { haushaltSystem } from "./haushalt.js?v=250";
+import { abhaken, dran, vonVorn, zeigen as einstiegZeigen } from "./einstieg.js?v=250";
+import { auftrittOffen, auftrittZeigen, bossHilfe, bossRat, hilfeNiederlage, hilfeSieg, bossUrsache, kartenOffen, kartenPruefen, kartenQuelle, medailleMerken, medaillenZeile, fehlHinweis, neuAn, neuListe, satzLeiste, GOLD, goldZeigen, ueberLaden, ueberStand, ueberTempo, ueberZuenden, ueberSchritt, ueberErstesMal, UEBER, ziele, zielZeigen } from "./neu.js?v=250";
+import { aufstiegZeigen, bossNiederlageZeigen, geschafftZeigen, grossZu, zeitreiseErgebnis } from "./gross.js?v=250";
+import { bunkerSystem, bunkerSeite } from "./bunker.js?v=250";
+import { farmSystem } from "./farm.js?v=250";
+import * as Rig from "./rigs.js?v=250";
+import * as Handel from "./handel.js?v=250";
+import { reittierSystem } from "./reittiere.js?v=250";
+import { permaSystem } from "./perma.js?v=250";
+import { G } from "./gemini.js?v=250";
+import { drohneMalen } from "./drohne-bild.js?v=250";
+import { sammelFlug } from "./sammel-flug.js?v=250";
+import { buehneStarten, buehneZeigen, buehnenFenster, heilStufe, kulisseLaden, nachGegnern } from "./buehne.js?v=250";
+import { lookAnwenden, lookNr, METALLE, metallFarbe } from "./look.js?v=250";
+import { versionBeiRueckkehr, versionPruefen } from "./version.js?v=250";
+import "./ohne-netz.js?v=250";
 
 const $ = (id) => document.getElementById(id);
 
@@ -63,6 +73,7 @@ let stand;
 
 let speichernGesperrt = false;
 let kampf;
+let eventKampf = null;
 let tiere;
 let dungeons;
 let bauplaene;
@@ -88,7 +99,7 @@ let letztesSpeichern = Date.now();
 
 
 async function json(pfad) {
-  const holen = () => fetch(pfad + "?v=240");
+  const holen = () => fetch(pfad + "?v=250");
   const antwort = await holen().catch(holen);
   if (!antwort.ok) throw new Error(pfad + " konnte nicht geladen werden");
   return antwort.json();
@@ -283,6 +294,10 @@ function kampfWerte() {
     zweihandNebenschaden: daten.waffen.zweihandNebenschaden,
   };
 }
+let kisten = null;
+const kisteWert = (id) => (eventKampf || !kisten ? 0 : kisten.wert(id));
+const bossPlus = () => summe("bossjaeger") + zielDrohne.boss() + (perma ? perma.wert("bossSchaden") : 0) + (bunker ? bunker.bossPlus() : 0) + (forschung ? forschung.wert("bossSchaden") : 0);
+const kampfTempo = () => (1 + angriffsTempo()) * (1 + kisteWert("feuerrate")) - 1;
 const angriffsTempo = () => (reittiere && frei("reittiere") ? reittiere.tempo() : 0) + kampfWerte().tempo;
 function kernwerte() {
   const w = kampfWerte();
@@ -423,9 +438,7 @@ function tick() {
     const d = (ueberfall = bunker.ueberfall(menge, gezaehlt, einkommen()));
     if (d > 0) gutschreiben(d), statZaehlen("abgewehrt", 1);
     else if (d < 0) bezahlen(Math.min(-d, guthaben()));
-    const raketen = faehigkeiten.nachholen(gezaehlt);
     const beute = offlineBeute(gezaehlt, extra);
-    beute.raketen = raketen;
     statZaehlen("gegner", beute.siege);
     beute.energie = stand.gemeinsam.energie.wert - energieVorher;
     beute.ueberfall = ueberfall;
@@ -434,13 +447,14 @@ function tick() {
     if (sekunden >= off.meldungAbSekunden) offlineMeldung(sekunden - (pause - gezaehlt), gezaehlt, menge, beute);
     sichern();
   } else {
-    gutschreiben(proSekunde() * sekunden * eventMal() + bunker.proSekunde(einkommen(), guthaben(), tech.wert("bunkerErtrag")) * sekunden);
+    gutschreiben(proSekunde() * sekunden * eventMal() * (1 + kisteWert("geld")) + bunker.proSekunde(einkommen(), guthaben(), tech.wert("bunkerErtrag")) * sekunden);
     tagZaehlen("minuten", sekunden / 60);
     drohneSchritt(sekunden);
     tempoMerken(sekunden);
     const steht = heimfahrt || liestGerade() || kartenOffen() || auftrittOffen() || $("intro") || !$("zurueck").hidden || kammerOffen || waechterAuftritt() || bossAuftritt();
     if (!steht && !document.hidden) schubStarten();
-    let rest = (steht ? 0 : sekunden) * (kampf.todRest() > 0 ? 1 : spielTempo() * (tempoRest() > 0 ? daten.einstellungen.energie.tempo.faktor : 1));
+    if (!steht && !eventKampf && kisten.wirkSchritt(sekunden)) kurzMeldung("Die Wirkung der Kiste ist vorbei"), sichern();
+    let rest = (steht ? 0 : sekunden) * (eventKampf || kampf.todRest() > 0 ? 1 : spielTempo() * (tempoRest() > 0 ? daten.einstellungen.energie.tempo.faktor : 1));
     do {
       const d = Math.min(0.3, rest);
       seitSieg += d;
@@ -449,8 +463,13 @@ function tick() {
       rest -= d;
     } while (rest > 1e-9 && !waechterAuftritt() && !bossAuftritt());
     dungeonLeisteZeichnen();
+    eventZeichnen();
+    if (eventKampf?.aus) eventEnde();
   }
   bauTakt(pause ? gezaehlt : sekunden);
+  const kiste = kisten.schritt(pause ? gezaehlt : sekunden);
+  if (kiste) kurzMeldung("Kiste fertig: " + daten.waffen.seltenheiten[kiste.q].name), sichern();
+  kistenAnzeigen();
   statZaehlen("btc", Math.max(0, btcBesitz() - btcVorher));
   btcVorher = btcBesitz();
   einfuehrungSchritt();
@@ -707,6 +726,53 @@ function mechBildHolen() {
   leisteZeichnen();
 }
 
+const eventGegner = (nr) => daten.gegner[daten.zeitalter[nr - 1].id];
+const eventDps = () => {
+  const w = kampfWerte();
+  return (schaden() * (1 + angriffsTempo()) * (1 + w.krit * (1 + w.kritSchaden))) / daten.einstellungen.kampf.sekundenProSchlag;
+};
+function eventStarten(art, fertig) {
+  if (eventKampf || kammerOffen || kampf.imDungeon()) return kurzMeldung("Erst den Dungeon beenden."), false;
+  const lauf = { kampf: { stufe: 1, welle: 1 }, traenke: 0 }, vorlage = eventGegner(zeitalter().nummer);
+  const e = { haupt: kampf, figur: BOSS_FIGUR[art], name: BOSS_NAME[art], fertig, aus: false };
+  const k = kampfSystem({
+    ...kampf.api,
+    seite: () => lauf,
+    gegnerDaten: () => ({ ...vorlage, boss: { ...vorlage.boss, faehigkeiten: [] } }),
+    bossRegeln: () => ({ ...daten.einstellungen.kampf.boss, sekunden: 60, muede: null, phasen: [], wutSchaden: 2, trefferHoechstens: 0.06 }),
+    ereignis: (was) => (was === "bossNiederlage" || was === "bossSieg") && (e.aus = true),
+    gutschreiben: () => {},
+    xpGeben: () => {},
+  });
+  eventKampf = e;
+  k.bossStarten();
+  e.gegner = k.zustand(true).gegner[0];
+  e.gegner.leben = e.gegner.maxLeben = Math.max(1, eventDps()) * 400;
+  e.treffer = maxLeben() * 0.008;
+  e.gegner.schaden = e.treffer;
+  seiteSchliessen();
+  kampf = k;
+  $("event-name").textContent = BOSSE[art];
+  eventZeichnen();
+  $("event-kampf").hidden = false;
+  return true;
+}
+function eventZeichnen() {
+  if (!eventKampf) return;
+  const genau = kampf.zustand(true).bossRest, rest = Math.ceil(genau);
+  eventKampf.gegner.schaden = eventKampf.treffer * (1 + 0.05 * (60 - genau));
+  $("event-uhr").textContent = rest >= 60 ? "1:00" : "0:" + String(rest).padStart(2, "0");
+  $("event-schaden").textContent = zahl(eventKampf.gegner.maxLeben - Math.max(0, eventKampf.gegner.leben));
+}
+function eventEnde(aufgegeben) {
+  const e = eventKampf;
+  if (!e) return;
+  eventKampf = null;
+  kampf = e.haupt;
+  $("event-kampf").hidden = true;
+  e.fertig(aufgegeben ? null : e.gegner.maxLeben - Math.max(0, e.gegner.leben));
+}
+
 let karteSeit = 0;
 function karteDeckt() {
   if (!kartenOffen() && $("gross").hidden && ["info", "profil-fenster", "login", "intro"].every((id) => $(id)?.hidden !== false)) return !!(karteSeit = 0);
@@ -739,13 +805,14 @@ function kampfZeichnen() {
   $("tod-uhr").hidden = !z.tod;
   if (z.tod) {
     schreib("tod-zahl", String(Math.ceil(z.tod)));
+    schreib("tod-text", mechName() + " ist gefallen … wird zusammengeflickt:");
     $("tod-uhr").style.setProperty("--f", 100 * (1 - z.tod / TOD_SEKUNDEN) + "%");
   }
   $("spieler-balken").style.width = (100 * z.spielerLeben) / z.maxLeben + "%";
   schreib("spieler-leben", zahl(Math.ceil(z.spielerLeben)) + "/" + zahl(Math.ceil(z.maxLeben)));
 
   const beute = Math.max(0, ...z.gegner.filter((g) => !g.boss && !g.zwischen && !g.farb) .map((g) => g.beute || 0));
-  if (beute && !heimfahrt) goldZeigen($("arena"), (c) => !!buehnenFenster()?.GOLDBILD?.(c, zeitalter().nummer), () => goldLohn(beute));
+  if (beute && !heimfahrt) goldZeigen($("arena"), (c) => !!buehnenFenster()?.GOLDBILD?.(c, zeitalter().nummer), (ort) => goldLohn(beute, ort), stand.gemeinsam.kisten);
 
   lookAnwenden(look());
   buehneZeigen(kammerOffen ? { ...z, gegner: [] } : z, {
@@ -753,16 +820,20 @@ function kampfZeichnen() {
     zieldrohne: zielDrohne.ausbau(),
     zielkampf: { marke: Math.round(100 * zielDrohne.marke()), schwach: zielDrohne.wert(3), stoer: z.stoerung, schild: zielDrohne.schild() && z.schild && z.schild.laedt ? 1 : 0 },
     za: zeitalter().nummer,
+    eventBoss: eventKampf?.figur,
+    waehrung: zeitalter().nummer,
     dungeon: kampf.imDungeon() || kammerOffen,
     evo: aussehenEvo(),
     schildFarbe: schildTon(),
     muniBild: stand.gemeinsam.figur.muniBild,
+    schmuck: stand.gemeinsam.figur.schmuck,
     raketen: daten.faehigkeiten.aktiv.map((a) => a.id),
     raketenArt: faehigkeiten.kampfArt(),
     mitRaketen: frei("faehigkeiten") && faehigkeiten.aktive().length > 0,
     zeitreisen: zeitreisen(),
     befreit: !!s.endbossBesiegt,
-    tempo: (1 + ueberTempo(angriffsTempo())) / daten.einstellungen.kampf.sekundenProSchlag,
+    licht: !eventKampf && !kisteGehtAuf && kisten.wirkt() ? WIRKUNGEN[kisten.wirkt().w].farbe : "",
+    tempo: (1 + ueberTempo(kampfTempo())) / daten.einstellungen.kampf.sekundenProSchlag,
     schaden: spielerLebenVorher <= z.maxLeben ? spielerLebenVorher - z.spielerLeben : 0,
     spielTempo: spielTempo() * (tempoRest() > 0 ? daten.einstellungen.energie.tempo.faktor : 1),
     ohneZahlen: stand.gemeinsam.einstellungen.schadenszahlen === false,
@@ -771,7 +842,8 @@ function kampfZeichnen() {
   const gross = z.gegner.find((g) => (g.boss || g.zwischen) && g.leben > 0);
   $("boss-leben").hidden = !gross;
   if (gross) {
-    $("boss-name").textContent = gross.boss ? "Boss Zeitalter " + zeitalter().nummer : gross.dungeon ? gross.name : "Anführer";
+    $("boss-name").translate = eventKampf?.figur !== "titan";
+    $("boss-name").textContent = eventKampf ? eventKampf.name : gross.boss ? "Boss Zeitalter " + zeitalter().nummer : gross.dungeon ? gross.name : "Anführer";
     $("boss-fuellung").style.width = (100 * gross.leben) / gross.maxLeben + "%";
   }
   mechBildHolen();
@@ -918,7 +990,7 @@ function upgradeKarteZeichnen() {
     kacheln: liste.map((x) => ({ text: "Lv " + stufe(x), fertig: stufe(x) >= capOf(x), up: stufe(x) < capOf(x) && guthaben() >= kosten(x) })),
     name: upgradeName(u), zeile: "Stufe " + st + "/" + capOf(u), balken: voll ? 12 : st % 12, n: voll ? 0 : 1,
     preis: voll ? 0 : kosten(u), zeit: bauzeit(daten.einstellungen.bauzeit, st),
-    wert: vorher || "", nachher: voll ? "" : nachher, info: upgradeText(u) + " je Stufe.", grund: voll ? "Fertig" : "",
+    wert: vorher || "", nachher: voll ? "" : nachher, info: upgradeText(u) + " je Stufe.", sinn: ERKLAERUNG[u.wirkung], grund: voll ? "Fertig" : "",
   }, zahl);
 }
 
@@ -1047,7 +1119,7 @@ function kampfReiterZeichnen() {
 
 function zumAusbau(gruppeId, fensterId, nummer, reiter) {
   seiteOeffnen(gruppeId, fensterId);
-  if (fensterId === "bunker-fenster") return $(fensterId).querySelector(nummer === undefined ? ".bunker-modul.bereit[data-i]" : `.bunker-modul[data-i="${nummer}"]`)?.scrollIntoView({ block: "center" });
+  if (fensterId === "bunker-fenster") return $(fensterId).querySelector(nummer === undefined ? ".bunker-modul.bereit[data-i]" : `.bunker-modul[data-i="${nummer}"]`)?.scrollIntoView({ block: "nearest" });
   const seite = $(fensterId)?.querySelector(".karte")?.firstElementChild?.shadowRoot;
   if (!seite) return;
   const mech = fensterId === "mech-fenster";
@@ -1180,7 +1252,7 @@ function allesZeichnen() {
   faehigkeitLeisteZeichnen();
 }
 
-let ranglisteImProfil = null, ranglisteDabei = () => false, ranglisteAendern = null;
+let ranglisteImProfil = null, serverRufen = null, serverOffen = null, ranglisteDabei = () => false, ranglisteAendern = null;
 let profilWahl = 0;
 const mechAlbum = (n) => "bilder/album/mech-" + n + ".webp";
 const avatarErlaubt = (n) => (eigenerAvatar(n) ? n : Math.min(n, bauteile.evo()));
@@ -1192,6 +1264,67 @@ function profilSchild() {
   const mech = stand.gemeinsam.figur.mechName;
   if (mech) name.append(el("small", "rang-titel", "Mech: " + mech));
   $("profil-schild").replaceChildren(name);
+}
+let profilFahne = "";
+function fahnenBau() {
+  const bild = fahneBild(profilFahne), t = fahneTeile(profilFahne) || STANDARD, kopf = $("profil-fahne");
+  kopf.hidden = !bild;
+  for (const k of $("profil-laender").children) {
+    const an = profilFahne === "l-" + k.dataset.land;
+    k.classList.toggle("gewaehlt", an), k.setAttribute("aria-pressed", an);
+  }
+  if (bild) kopf.src = bild;
+  const wahl = (stelle, n) => {
+    const neu = [...t];
+    neu[stelle] = n;
+    profilFahne = fahneCode(neu);
+    fahnenBau();
+  };
+  const reihe = (titel, stelle, anzahl, knopfBild, name) => {
+    const r = el("div", "fahne-reihe");
+    r.setAttribute("role", "group");
+    r.setAttribute("aria-label", titel);
+    r.append(el("b", "", titel));
+    for (let n = 0; n < anzahl; n++) {
+      const k = Object.assign(el("button", profilFahne && t[stelle] === n ? "gewaehlt" : ""), { type: "button" });
+      k.setAttribute("aria-label", name(n));
+      k.setAttribute("aria-pressed", !!profilFahne && t[stelle] === n);
+      knopfBild(k, n);
+      k.addEventListener("click", () => wahl(stelle, n));
+      r.append(k);
+    }
+    return r;
+  };
+  const muster = (stelle) => (k, n) => {
+    const neu = [...t];
+    neu[stelle] = n;
+    k.append(Object.assign(el("img"), { src: fahneBild(fahneCode(neu)), alt: "" }));
+  };
+  const farbe = (k, n) => (k.style.background = FARBEN[n]);
+  const weg = Object.assign(el("button", "knopf still klein", "Keine Fahne"), { type: "button" });
+  weg.addEventListener("click", () => ((profilFahne = ""), fahnenBau()));
+  $("profil-fahnenbau").replaceChildren(
+    ...(bild ? [Object.assign(el("img", "fahne-gross"), { src: bild, alt: "Deine Fahne" })] : []),
+    reihe("Form", 0, FORMEN.length, muster(0), (n) => FORMEN[n]),
+    reihe("Muster", 1, MUSTER.length, muster(1), (n) => MUSTER[n]),
+    ...[2, 3, 4].map((s, i) => reihe("Farbe " + (i + 1), s, FARBEN.length, farbe, (n) => "Farbe " + (n + 1))),
+    reihe("Zeichen", 5, ZEICHEN.length, muster(5), (n) => ZEICHEN[n]),
+    weg,
+  );
+}
+function laenderListe() {
+  const namen = new Intl.DisplayNames([document.documentElement.lang || "de"], { type: "region" });
+  const alle = LAENDER.map((c) => [c, namen.of(c.toUpperCase())]).filter(([c, n]) => n && n.toLowerCase() !== c).sort((a, b) => a[1].localeCompare(b[1]));
+  $("profil-laender").replaceChildren(
+    ...alle.map(([c, name]) => {
+      const k = Object.assign(el("button", profilFahne === "l-" + c ? "gewaehlt" : ""), { type: "button" });
+      k.dataset.land = c;
+      k.setAttribute("aria-pressed", profilFahne === "l-" + c);
+      k.append(Object.assign(el("img"), { loading: "lazy", src: "bilder/flaggen/" + c + ".svg", alt: "" }), el("span", "", name));
+      k.addEventListener("click", () => ((profilFahne = "l-" + c), fahnenBau()));
+      return k;
+    }),
+  );
 }
 function heldInfo() {
   const s = seite(), fig = stand.gemeinsam.figur;
@@ -1213,6 +1346,9 @@ function heldInfo() {
   };
   $("profil-avatare").replaceChildren(...bilder);
   malen();
+  profilFahne = fig.fahne;
+  laenderListe();
+  fahnenBau();
   const da = erfolge.reihen().filter((r) => r.stufe > 0 && TITEL[r.id]);
   $("profil-titel").replaceChildren(...[["", da.length ? "kein Titel" : "kommt mit Erfolgen"], ...da.map((r) => [r.id, TITEL[r.id]])].map(([id, name]) => Object.assign(el("option", "", name), { value: id })));
   $("profil-titel").value = da.some((r) => r.id === fig.titel) ? fig.titel : "";
@@ -1223,8 +1359,8 @@ function heldInfo() {
   $("profil-meldung").textContent = fig.name && nameGesperrt(fig.name) ? "Dieser Name geht nicht." : "";
   $("profil-werte").replaceChildren(
     marken([["Evo " + bauteile.evo()], ["Level " + s.level + " · " + Math.floor((100 * s.xp) / xpBedarf(s.level)) + " %"], ["Stärke " + zahl(staerke())]]),
-    marken(kernwerte().map(([name, wert]) => [name + " " + wert])),
   );
+  $("profil-kern").replaceChildren(marken(kernwerte().map(([name, wert]) => [name + " " + wert])));
   $("profil-erfolge").textContent = "Erfolge " + erfolge.anzahl() + "/144";
   fensterZeigen("profil-fenster");
   ranglisteImProfil?.();
@@ -1239,6 +1375,7 @@ function profilSpeichern() {
   fig.geschlecht = $("profil-geschlecht").value;
   fig.titel = $("profil-titel").value;
   fig.avatar = profilWahl;
+  fig.fahne = profilFahne;
   profilSchild();
   $("profil-meldung").textContent = "";
   speichernZeigen($("profil-speichern"), () => sichern() || (woanders || !fenster.meins() ? "Nicht gespeichert. Das Spiel ist in einem anderen Fenster offen." : "Nicht gespeichert. Der Speicher im Browser ist voll oder gesperrt."));
@@ -1336,7 +1473,7 @@ function zeitalterInfo() {
         zeitalter().story,
         fehlt === null ? "" : fehlt.length ? "Für den Boss fehlt noch:" : "Der Boss wartet. Tippe im Kampf auf „Boss herausfordern“.",
         fehlt && fehlt.length ? marken(fehlt.map((x) => [x])) : "",
-        naechstes ? "Als Nächstes: " + f[naechstes].name + (naechstes === "dungeons" ? " ab Zeitalter 3" : f[naechstes].zeitalter ? " ab Zeitalter " + f[naechstes].zeitalter : " ab Level " + f[naechstes].level) + "." : "",
+        !naechstes ? "" : naechstes === "dungeons" || f[naechstes].zeitalter ? "Als Nächstes: " + f[naechstes].name + " ab Zeitalter " + (f[naechstes].zeitalter || 3) + "." : "Als Nächstes: " + f[naechstes].name + " ab Level " + f[naechstes].level + ".",
         levelWahl(),
         zeitalterKarten(),
         medaillenZeile(),
@@ -1512,7 +1649,7 @@ function bossAuftritt() {
   const z = kampf.zustand(true), g = z.boss && z.gegner[0], b = buehnenFenster()?.BUEHNE;
   if (!g || g === bossGesehen || !imKampf() || !b?.bossKommt) return (bossWarteSeit = 0), false;
   bossWarteSeit ||= performance.now();
-  if (b.bossKommt(g) && performance.now() - bossWarteSeit < 5000) return true;
+  if (b.bossKommt(g) && performance.now() - bossWarteSeit < (eventKampf ? 14000 : 5000)) return true;
   return (bossGesehen = g), (bossWarteSeit = 0), false;
 }
 let kammerOffen = null;
@@ -1679,25 +1816,13 @@ function faehigkeitGeaendert() {
   sichern();
 }
 
-const raketenPlatz = () => {
+const raketenPlatz = (n = 0) => {
   const alle = daten.faehigkeiten.plaetzeAngriff, offen = alle.filter((z) => !forschung.voll(z - 1, 0));
-  return faehigkeiten.plaetze() > alle.length ? 0 : offen[faehigkeiten.plaetze() - 1 - (alle.length - offen.length)] || 0;
+  return faehigkeiten.plaetze() > alle.length ? 0 : offen[faehigkeiten.plaetze() + n - 1 - (alle.length - offen.length)] || 0;
 };
 function faehigkeitenZeichnen() {
-  const sammelt = faehigkeiten.sammeln(), sk = $("raketen-sammeln");
-  sk.textContent = sammelt ? "Sammeln: an · feuert nur auf Elite und Boss" : "Sammeln: aus";
-  sk.setAttribute("aria-pressed", sammelt);
-  sk.onclick = () => (faehigkeiten.sammelnSchalten(), faehigkeitenZeichnen(), sichern());
   const alle = Array.from({ length: SKILL_ANZAHL }, (_, i) => faehigkeiten.werte(i));
   const combos = faehigkeiten.combos(), top = faehigkeiten.staerkste();
-  $("combo-zeile").replaceChildren(el("h3", "", "Combos: beide Raketen anlegen"), ...faehigkeiten.fusionen().map((f) => {
-    const z = el("p", "combo-karte" + (f.aktiv ? " an" : ""));
-    const paar = el("span", "combo-paar");
-    paar.append(el("span", "", f.paar[0]), " + ", el("span", "", f.paar[1]));
-    const stand = el("small", "combo-stand", f.aktiv ? "✓ Aktiv" : f.ohnePlan.length ? "Fehlt: Bauplan " + f.ohnePlan[0] : "Fehlt: " + f.ab[0] + " anlegen");
-    z.append(el("b", "", f.name), paar, el("span", "", f.text), stand);
-    return z;
-  }));
   const naechster = raketenPlatz();
   $("platz-zeile").textContent = naechster ? "Nächster Platz: Baue im Tech-Baum " + naechster + " „Angriff“ voll aus." : "";
   const kachel = (w, marke, gewaehlt) => {
@@ -1721,50 +1846,66 @@ function faehigkeitenZeichnen() {
     k.dataset.rakete = w.nr;
     return k;
   };
-  const raketenKarte = (w) => {
-    const k = el("button", "mkart" + (w.angelegt ? " gewaehlt" : "")), preis = w.gefunden ? faehigkeiten.levelKosten(w.nr) : 0;
+  const raketenTyp = (w) => {
+    const k = el("button", "rtyp" + (w.gefunden ? "" : " zu"));
     k.type = "button";
     k.dataset.rakete = w.nr;
-    k.onclick = () => faehigkeitInfo(w.nr);
-    karteSetzen(k, {
-      art: !w.gefunden ? "zu" : w.fertig || w.wartet ? "max" : guthaben() >= preis ? "frei" : "teuer",
-      bild: grafik.faehigkeitBild(w),
-      name: w.name,
-      satz: w.text,
-      n: w.gefunden ? w.level : 0,
-      knopf: !w.gefunden || w.wartet ? "🔒 Plan" : w.fertig ? "Fertig" : "Ausbauen\n" + zahl(preis),
-    });
-    if (w.nr === top) k.querySelector(".txt").append(el("small", "mbeste", "★ Deine stärkste Rakete"));
+    k.style.backgroundImage = grafik.faehigkeitBild(w);
+    k.setAttribute("aria-label", w.name);
+    k.append(el("b", "", w.name === "Panzerbrecher" ? "Panzer" : w.name.replace(/-Rakete$/, "")), el("small", "", !w.gefunden ? "Gesperrt" : w.angelegt ? "✓ Dabei" : "Level " + w.level));
+    k.onclick = () => ((rWahl = w.nr), raketenAusbau());
     return k;
   };
   $("verst-kopf").hidden = $("passive-plaetze").hidden = true;
   for (const [id, passiv] of [["raketen", false]]) {
     const an = alle.filter((w) => !w.passiv && w.angelegt).map((w) => (passiv ? (alle[w.nr + 12].angelegt ? alle[w.nr + 12] : null) : w));
-    $(id + "-plaetze").replaceChildren(...Array.from({ length: faehigkeiten.plaetze() + (naechster ? 1 : 0) }, (_, i) => (an[i] ? kachel(an[i], "") : bildKachel({ rund: !passiv, leer: true, marke: i < faehigkeiten.plaetze() ? "wählen" : "🔒 Tech " + naechster, klick: i < faehigkeiten.plaetze() ? () => raketenWahl(id) : null }))));
-    $(id + "-liste").replaceChildren(...alle.filter((w) => w.passiv === passiv).map((w) => (passiv ? kachel(w, w.name, w.angelegt) : raketenKarte(w))));
+    const slots = Array.from({ length: daten.faehigkeiten.plaetzeAngriff.length + 1 }, (_, i) => {
+      const w = an[i], zu = i >= faehigkeiten.plaetze(), tech = zu && raketenPlatz(i - faehigkeiten.plaetze()), k = el("button", "rslot" + (zu ? " zu" : ""));
+      k.type = "button";
+      k.dataset.platz = i;
+      if (w) (k.style.backgroundImage = grafik.faehigkeitBild(w)), (k.dataset.rakete = w.nr);
+      k.setAttribute("aria-label", w ? w.name : zu ? "Gesperrter Platz" : "Leerer Platz");
+      k.append(el("span", "", w ? "Platz " + (i + 1) : zu ? "🔒 Gesperrt" : "＋ leer"));
+      k.onclick = () => {
+        if (zu) return kurzMeldung("Gesperrt: Baue im Tech-Baum " + tech + " „Angriff“ voll aus.");
+        rPlatz = i;
+        if (w) rWahl = w.nr;
+        raketenAusbau();
+      };
+      return k;
+    });
+    $(id + "-plaetze").replaceChildren(...slots);
+    $(id + "-liste").replaceChildren(...alle.filter((w) => w.passiv === passiv).map((w) => (passiv ? kachel(w, w.name, w.angelegt) : raketenTyp(w))));
   }
   if (alle.filter((w) => w.gefunden).length > 1 || faehigkeiten.werkstatt().stufe) {
     satzLeiste($("raketen-plaetze"), faehigkeiten, faehigkeitenZeichnen);
     werkstattZeichnen();
   }
-  kistenUhr();
   raketenAusbau();
   faehigkeitLeisteZeichnen();
 }
 
-let rWahl = -1, rUp = 0, rKarte = null, rListe = "";
+let rWahl = -1, rUp = 0, rKarte = null, rPlatz = 0;
 function raketenAusbau() {
   let box = $("rausbau");
   if (!box) {
     box = el("div", "");
     box.id = "rausbau";
-    const info = el("button", "knopf klein", "Infos & Anlegen"), wahl = el("div", ""), karte = el("div", "");
-    info.type = "button";
-    info.onclick = () => faehigkeitInfo(rWahl);
-    wahl.id = "rwahl";
+    const info = el("div", ""), karte = el("div", "");
+    info.id = "rslot-info";
+    const name = el("b", ""), text = el("span", ""), rein = el("button", "knopf klein", "Einsetzen");
+    rein.type = "button";
+    rein.id = "rein";
+    rein.onclick = () => {
+      faehigkeiten.setzen(rPlatz, rWahl);
+      faehigkeitGeaendert();
+      mechZeichnen.ausruesten(8);
+    };
+    info.append(name, rein, text, el("small", ""));
     karte.innerHTML = ausbauHtml("r", RAKETEN_UPDATES.map(([name, bild]) => ({ name, bild: `url(bilder/gemini/upgrade-symbole/${bild}.webp) center/contain no-repeat` })));
-    box.append(wahl, karte, info);
+    box.append(karte);
     $("faehigkeiten-box").prepend(box);
+    $("combo-zeile").before(info);
     rKarte = ausbauKarte(karte.firstChild, {
       neu: raketenAusbau,
       waehlen: (k) => (rUp = k),
@@ -1781,79 +1922,60 @@ function raketenAusbau() {
     });
     setInterval(() => box.offsetParent && raketenAusbau(), 500);
   }
-  const da = Array.from({ length: SKILL_ANZAHL }, (_, i) => faehigkeiten.werte(i)).filter((w) => w.gefunden), geld = guthaben();
-  box.hidden = !da.length;
-  if (!da.length) return;
-  if (!da.some((w) => w.nr === rWahl)) rWahl = raketeBillig() ?? da[0].nr;
-  const wahl = box.firstChild, namen = da.map((w) => w.nr + w.name).join();
-  if (rListe !== namen) {
-    rListe = namen;
-    wahl.replaceChildren(...da.map((w) => {
-      const k = el("button", "");
-      k.type = "button";
-      k.setAttribute("aria-label", w.name);
-      k.style.backgroundImage = grafik.faehigkeitBild(w);
-      k.onclick = () => ((rWahl = w.nr), raketenAusbau());
-      return k;
-    }));
-  }
-  [...wahl.children].forEach((k, i) => k.setAttribute("aria-pressed", da[i].nr === rWahl));
-  const w = da.find((x) => x.nr === rWahl), kurz = (t) => t.replace(/^Schaden /, ""), st = w.lv[rUp], voll = w.fertig || st >= 12, preis = w.preise[rUp];
+  const alle = Array.from({ length: 12 }, (_, i) => faehigkeiten.werte(i)), geld = guthaben();
+  const w = alle[rWahl] || alle[0];
+  rWahl = w.nr;
+  const slots = [...$("raketen-plaetze").children], drin = slots.find((k) => +(k.dataset.rakete ?? -1) === rWahl);
+  if (drin) rPlatz = +drin.dataset.platz;
+  rPlatz = Math.min(rPlatz, faehigkeiten.plaetze() - 1);
+  for (const k of slots) k.setAttribute("aria-pressed", +k.dataset.platz === rPlatz);
+  for (const k of $("raketen-liste").children) k.setAttribute("aria-pressed", +k.dataset.rakete === rWahl);
+  const [name, rein, text, fehlt] = $("rslot-info").children;
+  name.textContent = w.name;
+  text.textContent = w.text;
+  fehlt.hidden = w.gefunden;
+  fehlt.textContent = hoechstes() < w.abZeitalter ? "🔒 Gibt es ab Zeitalter " + w.abZeitalter : "🔒 Bauplan fehlt. Fundort: " + bauplaene.quellenText("skill");
+  rein.hidden = !w.gefunden || w.angelegt;
+  const platzNr = rPlatz + 1;
+  rein.textContent = "In Platz " + platzNr;
+  kombiZeichnen(w);
+  box.hidden = !w.gefunden;
+  if (!w.gefunden) return;
+  const kurz = (t) => t.replace(/^Schaden /, ""), st = w.lv[rUp], voll = w.fertig || st >= 12, preis = w.preise[rUp];
   rKarte.zeigen({
     art: "rakete", i: [w.nr, rUp], lauf: ausbauLauf("rakete"), geld, wahl: rUp,
     kacheln: w.lv.map((x, k) => ({ text: "Lv " + x, fertig: x >= 12, up: x < 12 && geld >= w.preise[k] })),
-    name: RAKETEN_UPDATES[rUp][0], zeile: evo(w) + "Level " + st + "/12", balken: st, preis: voll ? 0 : preis, zeit: bauzeit(daten.einstellungen.bauzeit, st),
-    wert: kurz(w.wirkung), nachher: voll || w.nachher(rUp) === w.wirkung ? "" : kurz(w.nachher(rUp)), info: w.name,
-    zusatz: w.rang < 11 ? "Alle 12 auf Level 12, dann kommt Evo " + (w.rang + 2) + "." : "",
+    evo: { nr: w.rang + 1, lv: w.lv, ohnePlan: w.wartet }, name: RAKETEN_UPDATES[rUp][0], zeile: evo(w) + "Level " + st + "/12", balken: st, preis: voll ? 0 : preis, zeit: bauzeit(daten.einstellungen.bauzeit, st),
+    wert: kurz(w.wirkung), nachher: voll || w.nachher(rUp) === w.wirkung ? "" : kurz(w.nachher(rUp)), info: w.name, sinn: RAKETE,
+    zusatz: w.wartet ? "Fundort: " + bauplaene.quellenText("skill") + "." : "",
     grund: w.wartet ? "🔒 Bauplan fehlt" : voll ? "Fertig" : "",
   }, zahl);
 }
 
-function kistenUhr() {
-  if ($("kisten-uhr")) return;
-  const uhr = el("p", "");
-  uhr.id = "kisten-uhr";
-  const wann = el("span", ""), anzahl = el("small", "");
-  anzahl.style.display = "block";
-  uhr.append(wann, anzahl);
-  $("faehigkeiten-box").prepend(uhr);
-  let zahlAlt = faehigkeiten.gebaut(), bis = 0, letzte = "", standAlt = "";
-  const zeigen = () => {
-    const neu = faehigkeiten.gebaut() > zahlAlt;
-    zahlAlt = faehigkeiten.gebaut();
-    if (!uhr.offsetParent) return;
-    const n = faehigkeiten.naechste();
-    if (neu) bis = performance.now() + 3000;
-    const fertig = performance.now() < bis;
-    const s = n ? Math.ceil(n.sekunden) : 0;
-    const k = faehigkeiten.kisten();
-    const stand = "Im Bau " + k.bau + " von " + k.max + " · fertig " + k.fertig;
-    const text = fertig ? (k.fertig ? "Rakete fertig!" : "Rakete abgeschossen!") : n ? "Nächste Rakete in " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " · " + faehigkeiten.werte(n.i).name : "Raketen-Lager voll";
-    if (text !== letzte) wann.textContent = letzte = text;
-    wann.className = n && !fertig ? "bau-uhr" : "";
-    wann.style.setProperty("--f", (n ? Math.min(100, 100 * n.anteil) : 0) + "%");
-    if (stand !== standAlt) anzahl.textContent = standAlt = stand;
-    uhr.classList.toggle("fertig", fertig || !n);
+let kombiStand = "";
+function kombiZeichnen(w) {
+  const f = faehigkeiten.fusionen().find((x) => x.paar.includes(w.name)), stand = f ? f.nr + "|" + f.aktiv + "|" + f.ohnePlan + "|" + f.ab : "", box = $("combo-zeile");
+  if (stand === kombiStand && box.childElementCount) return;
+  kombiStand = stand;
+  box.replaceChildren();
+  if (!f) return;
+  box.classList.toggle("an", f.aktiv);
+  const kopf = el("div", "kombi-kopf"), bild = el("div", "kombi-bild");
+  const rund = (b, n) => {
+    const x = el("i", "");
+    x.style.backgroundImage = `url(bilder/faehigkeiten/${b}.webp)`;
+    x.setAttribute("aria-label", n);
+    return x;
   };
-  const plaetze = el("div", "");
-  plaetze.id = "bauplaetze";
-  plaetze.append(...Array.from({ length: 12 }, () => el("i", "")));
-  uhr.after(plaetze);
-  setInterval(() => {
-    if (!plaetze.offsetParent) return;
-    const k = faehigkeiten.kisten();
-    [...plaetze.children].forEach((p, i) => {
-      const da = i === Math.min(k.bau, k.max - 1) && performance.now() < bis;
-      p.className = da ? "fertig" : i < k.bau ? "bau" : i < k.max ? "frei" : "zu";
-      p.textContent = da ? "✓ fertig" : i < k.bau ? "im Bau" : i < k.max ? "frei" : "Zeitalter " + (i + 1);
-    });
-  }, 500);
-  setInterval(zeigen, 500);
-  requestAnimationFrame(zeigen);
+  const nr = f.paar.map((n) => daten.faehigkeiten.aktiv.findIndex((a) => a.name === n));
+  kopf.append(rund(nr[0], f.paar[0]), el("span", "", "＋"), rund(nr[1], f.paar[1]), el("span", "", "＝"), rund("fusion-" + f.nr, f.name), el("b", "", f.name));
+  bild.style.backgroundImage = `url(bilder/faehigkeiten/kombi-${f.nr}.webp)`;
+  bild.append(schleifenFilm(`bilder/video/kombi-${f.nr}.mp4`, () => {}));
+  bild.append(el("small", "", f.aktiv ? "✓ Kombi aktiv" : f.ohnePlan.length ? "🔒 Fehlt: Bauplan " + f.ohnePlan[0] : "Fehlt: " + f.ab[0] + " anlegen"));
+  box.append(kopf, bild, el("p", "", f.text));
 }
-
 function raketenWahl(id) {
-  for (const x of ["raketen", "passive"]) $(x + "-wahl").hidden = x !== id;
+  $("passive-wahl").hidden = id !== "passive";
   if (id) $(id + "-wahl").scrollIntoView({ block: "nearest" });
 }
 function faehigkeitInfo(i) {
@@ -1914,7 +2036,7 @@ function werkstattZeichnen() {
   wKarte.zeigen({
     art: "werkstatt", i: 0, lauf: ausbauLauf("werkstatt"), geld: guthaben(), kacheln: [],
     name: "Raketen-Werkstatt", zeile: "Stufe " + w.stufe + "/12", balken: w.stufe, preis: zu ? 0 : w.kosten, zeit: bauzeit(daten.einstellungen.bauzeit, w.stufe),
-    wert: 9 * w.stufe + " s", nachher: zu ? "" : 9 * (w.stufe + 1) + " s", info: "So viel schneller sind deine Raketen fertig", zusatz: "Vorrat je Sorte: " + w.plaetze,
+    wert: "+" + w.plus + " %", nachher: "", info: "So viel mehr Schaden machen deine Raketen", zusatz: "",
     grund: w.stufe >= 12 ? "Fertig" : zu ? "ab Zeitalter " + (w.stufe + 1) : "",
   }, zahl);
 }
@@ -2032,8 +2154,8 @@ function aufgaben() {
   const lv = bauteile.summe();
   liste.push(
     bauteile.fertig()
-      ? { kopf: stand.gemeinsam.figur.mechName || "Mech", text: "Evo 12, alle Bauteile auf Level 12.", fertig: true }
-      : { kopf: stand.gemeinsam.figur.mechName || "Mech", text: "Evo " + bauteile.evo() + ", " + lv + " von 144 Bauteil-Leveln." + (bauteile.evo() < 12 ? " Sind alle 12 Bauteile auf Level 12, kommt Evo " + (bauteile.evo() + 1) + "." : "") + (bauplaene.mech() < 144 ? " Nächster Bauplan: " + bauplaene.fundort(bauplaene.mech()) + "." : "") }
+      ? { kopf: mechName(), text: "Evo 12, alle Bauteile auf Level 12.", fertig: true }
+      : { kopf: mechName(), text: "Evo " + bauteile.evo() + ", " + lv + " von 144 Bauteil-Leveln." + (bauteile.evo() < 12 ? " Sind alle 12 Bauteile auf Level 12, kommt Evo " + (bauteile.evo() + 1) + "." : "") + (bauplaene.mech() < 144 ? " Nächster Bauplan: " + bauplaene.fundort(bauplaene.mech()) + "." : "") }
   );
   const naechstes = daten.zeitalter.find((z) => z.nummer === nr + 1);
   liste.push({ kopf: "Weg durch die Zeitalter", text: "Zeitalter " + nr + " von 12: " + zeitalter().name + "." + (naechstes ? " Als Nächstes: " + naechstes.name + " (Währung " + naechstes.waehrung.name + ", Höchststufe " + 10 * naechstes.nummer + ")." : " Das ist das letzte Zeitalter.") });
@@ -2126,7 +2248,7 @@ function kampfEreignis(name, gegner) {
     return;
   }
   if (name === "niederlage") {
-    const text = "Mech zerstört, zurück auf Level " + gegner.zurueck + ".";
+    const text = mechName() + " zerstört, zurück auf Level " + gegner.zurueck + ".";
     const melden = () => (document.querySelector(".fenster:not([hidden])") ? setTimeout(melden, 500) : kurzMeldung(text));
     melden();
     return;
@@ -2148,7 +2270,7 @@ function kampfEreignis(name, gegner) {
     const zeigen = () => {
       if (document.querySelector(".fenster:not([hidden])")) return kurzMeldung(kurz);
       const hilfe = bossHilfe(hilfeZa, tagHeute(), hilfeDa());
-      bossNiederlageZeigen(gemerkt, { evo: aussehenEvo(), wege: knoepfe(hilfe?.wege.length ? hilfe.wege : wege), rat: bossRat(gegner, sek), hinweis: (hilfe || hinweis)?.text });
+      bossNiederlageZeigen(gemerkt, { mech: mechName(), evo: aussehenEvo(), wege: knoepfe(hilfe?.wege.length ? hilfe.wege : wege), rat: bossRat(gegner, sek), hinweis: (hilfe || hinweis)?.text });
     };
     if (neuAn("boss")) setTimeout(() => passt() && zeigen(), gegner.zeitUm ? 0 : 1500);
     else kurzMeldung(kurz);
@@ -2179,24 +2301,40 @@ function kampfEreignis(name, gegner) {
 }
 
 
-let goldDoppeltBis = 0;
-function goldLohn(beute) {
-  let art = goldBeute(Math.random());
-  if (art === "plan" && !bauplaene.quelle("gegner")) art = "geld";
-  let text = "2× Geld für 60 Sekunden";
-  if (art === "doppelt") goldDoppeltBis = Date.now() + 60000;
-  else if (art === "lager") (faehigkeiten.lagerFuellen(), (text = "Raketen-Lager voll"));
-  else if (art === "plan") text = planText(planFund(bauplaene.belohnung(1)));
-  if (art === "geld" || !text) {
-    const menge = GOLD.lohn * beute * eventMal() * beuteBonus() * tempoFaktor();
-    gutschreiben(menge);
-    text = "+" + zahl(menge);
-  }
+function goldLohn(beute, ort) {
+  const k = kisten.finden(), arena = $("arena"), b = $("buehne").getBoundingClientRect(), a = arena.getBoundingClientRect();
+  if (k) kisteFallen(arena, { ...ort, boden: b.top - a.top + (buehnenFenster()?.MECHBODEN?.() ?? 0.8 * b.height), farbe: daten.waffen.seltenheiten[k.q].farbe, bild: kisteBild(k.q), ziel: $("kampf-kiste") });
+  if (!k) gutschreiben(GOLD.lohn * beute * eventMal() * beuteBonus() * tempoFaktor());
+  kurzMeldung(k ? "Kiste gefunden: " + daten.waffen.seltenheiten[k.q].name : "Alle Kisten-Plätze sind voll, dafür gibt es Geld");
   ton.spielen("jackpot");
+  sichern();
   anzeigeAktualisieren();
 }
+let kistenZeichnen = null;
+let kisteGehtAuf = false;
+function kisteAuf({ q, w }) {
+  const m = buehnenFenster()?.MECHORT?.(), arena = $("arena"), b = $("buehne").getBoundingClientRect(), a = arena.getBoundingClientRect();
+  if (!m || !b.height) return Promise.resolve();
+  $("kisten-fenster").hidden = true;
+  kisteGehtAuf = true;
+  const dx = b.left - a.left, dy = b.top - a.top;
+  return kisteOeffnen(arena, { x: Math.max(36, dx + m.l - 26), boden: dy + buehnenFenster().MECHBODEN(), ziel: { x: dx + m.x, y: dy + m.y }, farbe: WIRKUNGEN[w].farbe, zu: kisteBild(q), offen: kisteOffenBild(q) }).finally(() => (kisteGehtAuf = false));
+}
+function kistenAnzeigen() {
+  const x = kisten.wirkt(), zeichen = $("kisten-wirkung");
+  schreib("kampf-kiste-zahl", String(kisten.liste().length));
+  $("kampf-kiste").classList.toggle("fertig", !x && kisten.fertige() > 0);
+  zeichen.hidden = !x || !!eventKampf;
+  if (x) {
+    schreib("kisten-wirkung-name", WIRKUNGEN[x.w].name + " " + wirkungText(x));
+    schreib("kisten-wirkung-zeit", restKurz(x.rest));
+    zeichen.style.setProperty("--w", WIRKUNGEN[x.w].farbe);
+    zeichen.style.setProperty("--f", (100 * x.rest) / WIRKT_SEK + "%");
+  }
+  if (!$("kisten-fenster").hidden) kistenZeichnen();
+}
 
-const bauplanMal = () => (1 + tech.wert("beuteGlueck")) * (1 + teile.bonus("bauplaene")) * (1 + sammelDrohne.bauplaene());
+const bauplanMal = (offline) => (1 + tech.wert("beuteGlueck")) * (1 + teile.bonus("bauplaene")) * (1 + sammelDrohne.bauplaene()) * (1 + (offline ? 0 : kisteWert("bauplaene")));
 const teilZeigen = (gegner, fund) => fund.teile.forEach((id) => beuteZeigen(gegner, G(teilBildDatei(id)) + ", " + grafik.bauplanBild("tech"), { backgroundSize: "56%, contain" }, "plan"));
 function planFund(r) {
   if (r.neu.length && !$("tech-fenster").hidden) techZeichnen();
@@ -2327,11 +2465,11 @@ function stufeBuchen(u) {
   tagZaehlen("upgrades", 1);
   return true;
 }
-const AUSBAU_NAME = { tech: "Tech-Baum", drohne: "Sammel-Drohne", ziel: "Ziel-Drohne", schild: "Schutzschild", teil: "Bauteil", muni: "Munition", rakete: "Rakete", werkstatt: "Raketen-Werkstatt", bunker: "Bunker", wehr: "Verteidigung", firma: "Firma", farm: "Mining", teile: "Zubehör", rig: "Rig-Shop", perma: "Perma-Baum" };
+const AUSBAU_NAME = { tech: "Tech-Baum", drohne: "Sammel-Drohne", ziel: "Ziel-Drohne", schild: "Schutzschild", teil: "Bauteil", muni: "Munition", rakete: "Rakete", werkstatt: "Raketen-Werkstatt", bunker: "Bunker", wehr: "Verteidigung", firma: "Firma", farm: "Mining", teile: "Zubehör", rig: "Rig-Shop", perma: "Perma-Baum", kiste: "Kisten-Glück" };
 const evoStand = () => [
   ["Bauteile", bauteile.evo()],
   ...Array.from({ length: bauteile.muniOffen() }, (_, i) => [bauteile.munition(i).name, bauteile.muniStand(i).evo]),
-  ["Sammel-Drohne", sammelDrohne.evo()], ["Ziel-Drohne", zielDrohne.evo()],
+  ["Sammel-Drohne", sammelDrohne.evo()], ["Ziel-Drohne", zielDrohne.evo()], ["Kisten-Glück", evoLevel(kisten.glueck()).evo],
   ...faehigkeiten.aktive().map((i) => faehigkeiten.werte(i)).map((w) => [w.name, w.rang + 1]),
 ];
 const evoMelden = (zeilen) => (document.querySelector(".fenster:not([hidden])") ? setTimeout(() => evoMelden(zeilen), 500) : infoZeigen(() => ({ titel: "Neue Evo erreicht", zeilen, knoepfe: [{ text: "Weiter", zu: true, aktion: () => {} }] })));
@@ -2362,6 +2500,7 @@ function bauTakt(sekunden) {
     if (!u || stufe(u) >= capOf(u)) continue;
     seite().upgrades[id] = stufe(u) + 1;
     sprungZeigen(u);
+    if ($("mech-fenster").hidden && !istSprung(stufe(u))) kurzMeldung("Ausbau fertig: " + upgradeName(u));
   }
   const offen = !$("mech-fenster").hidden;
   if (fertig.length) {
@@ -2503,12 +2642,14 @@ const mechSkin = () => {
   const s = stand.gemeinsam.figur.skin;
   return s && s <= bauteile.evo() ? s : 0;
 };
-const look = () => ({ rahmen: lookNr(stand.gemeinsam.figur.rahmen, bauteile.evo(), mechSkin() || bauteile.evo()), schrift: lookNr(stand.gemeinsam.figur.schrift, bauteile.evo(), 0), ton: designTon(schildWahl(stand.gemeinsam.einstellungen.schild), stand.gemeinsam.einstellungen.schildUm === 1) });
+const mechName = () => stand.gemeinsam.figur.mechName || "Mech";
+const look = () => ({ rahmen: lookNr(stand.gemeinsam.figur.rahmen, bauteile.evo(), mechSkin() || bauteile.evo()), schrift: lookNr(stand.gemeinsam.figur.schrift, bauteile.evo(), 0), ton: stand.gemeinsam.einstellungen.leuchten === false ? "" : designTon(schildWahl(stand.gemeinsam.einstellungen.schild)) });
 const aussehenEvo = () => mechSkin() || bauteile.evo();
 const schildTon = () => neonFarbe(stand.gemeinsam.figur.schildFarbe, bauteile.evo(), aussehenEvo()).farbe;
 
 let meldungen = [], kampfMeldung = "";
 function kampfHinweis(text) {
+  if (document.querySelector(".fenster:not([hidden])")) return;
   meldungen = meldungen.filter((x) => x !== kampfMeldung);
   kurzMeldung((kampfMeldung = text));
 }
@@ -2550,7 +2691,7 @@ function offlineBeute(sekunden, extra) {
     dungeons.schluesselGeben(ganz(erwartet(b.schluessel.chance, tech.wert("tickets") + reittierBonus("schluessel"))));
     ergebnis.schluessel = dungeons.schluessel() - vorher;
   }
-  const fund = planFund(bauplaene.offline((sekunden + extra) * anteil, bauplanMal()));
+  const fund = planFund(bauplaene.offline((sekunden + extra) * anteil, bauplanMal(true)));
   ergebnis.plaene = fund.neu.length + fund.skills.length + fund.teile.length;
   if (frei("reittiere") && b.reittier) {
     ergebnis.reittiere = Math.min(20, ganz(erwartet(b.reittier.chance, perma.wert("reittierChance"))));
@@ -2561,7 +2702,7 @@ function offlineBeute(sekunden, extra) {
 
 function willkommenFilm() {
   const f = $("zurueck-film");
-  if ($("zurueck").hidden || window.EFFEKTE === "aus" || matchMedia("(prefers-reduced-motion: reduce)").matches) return f.classList.remove("an"), void f.pause();
+  if ($("zurueck").hidden || steht("hintergrund")) return f.classList.remove("an"), void f.pause();
   if ($("intro")) return void setTimeout(willkommenFilm, 300);
   if (!f.getAttribute("src")) f.src = "bilder/video/willkommen.mp4";
   f.play().catch(() => {});
@@ -2588,7 +2729,6 @@ function offlineMeldung(wegSekunden, gezaehlt, menge, beute) {
   eintrag(grafik.symbolBild("schluessel"), beute.schluessel, "Schlüssel");
   eintrag(grafik.symbolBild("tiere"), beute.reittiere, beute.reittiere === 1 ? "Reittier" : "Reittiere");
   eintrag(grafik.symbolBild("blitz"), beute.energie, "Energie");
-  eintrag(grafik.faehigkeitBild(faehigkeiten.werte(0)), beute.raketen, beute.raketen === 1 ? "Rakete ins Lager" : "Raketen ins Lager");
   if (!zaehler.length && !beute.ueberfall) return;
   if (!$("login").hidden) ($("login").hidden = true), (loginGezeigt = 0);
   $("zurueck-zeit").textContent = dauer(gezaehlt).replace(/ \d+ Sek\.$/, "").replace(" 00 Min.", "") + (wegSekunden > gezaehlt + 60 ? " (Höchstzeit)" : "") +
@@ -2705,7 +2845,7 @@ function kampfToene(z) {
   if (z.boss && !bossVorher) {
     ton.spielen("boss");
     const boss = gegnerDaten().boss;
-    if (imKampf()) auftrittZeigen((boss && (boss.name[stand.aktiveSeite] || boss.name.gut)) || "Boss", zeitalter().nummer);
+    if (!eventKampf && imKampf()) auftrittZeigen((boss && (boss.name[stand.aktiveSeite] || boss.name.gut)) || "Boss", zeitalter().nummer);
   }
   bossVorher = z.boss;
   if (offeneGruppe && offeneGruppe !== "kampf") return;
@@ -2779,7 +2919,7 @@ const EINSTIEG = [
     id: "rakete", text: "Lege deine Rakete in der Kommandozentrale an. Dein Mech feuert sie von selbst ab.",
     stand: () => Math.max(0, faehigkeiten.aktive().length - 1),
     bereit: () => !!freieRakete(),
-    ziel: () => knopfIn(freieRakete().name) ?? anPlatz(8, () => document.querySelector($("raketen-wahl").hidden ? "#raketen-plaetze .leer:not(:disabled)" : '#raketen-liste [data-rakete="' + freieRakete().nr + '"]')),
+    ziel: () => knopfIn(freieRakete().name) ?? anPlatz(8, () => document.querySelector(rWahl === freieRakete().nr ? "#rein" : '#raketen-liste [data-rakete="' + freieRakete().nr + '"]')),
   },
   {
     id: "zurueck", text: "Jetzt zurück in den Kampf. Dein Mech kämpft von selbst und verdient Geld für das nächste Upgrade.",
@@ -2836,7 +2976,7 @@ let vaterStill = false;
 let einstiegId = "", einstiegRest = "";
 const einstiegOffen = () => stand.gemeinsam.einfuehrung === 1;
 const KAUF_HINWEIS = ["waffe", "ausdauer", "bauteil", "rakete"];
-const liestGerade = () => !$("geschichte").hidden || !!document.getElementById("pilot-frage") || !$("gross").hidden || !$("login").hidden || (!$("einfuehrung").hidden && (!$("einfuehrung-weiter").hidden || KAUF_HINWEIS.includes(einstiegId)));
+const liestGerade = () => !$("geschichte").hidden || !!$("anmelde-tor") || !!document.getElementById("pilot-frage") || !$("gross").hidden || !$("login").hidden || (!$("einfuehrung").hidden && (!$("einfuehrung-weiter").hidden || KAUF_HINWEIS.includes(einstiegId)));
 function einstiegErledigt(id) {
   const e = stand.gemeinsam.einstieg;
   if (!einstiegOffen() || e.fertig.includes(id)) return;
@@ -2934,12 +3074,44 @@ function statistikZeigen() {
 
 const NEUSTE = () => daten.neuigkeiten[0].version;
 const menuePunkte = () => {
-  const neu = !(stand.gemeinsam.einstellungen.gesehen >= NEUSTE());
+  const neu = !(stand.gemeinsam.einstellungen.gesehen >= NEUSTE()) || nachrichtNeu();
   const lohn = stand.gemeinsam.einfuehrung !== 0 && !!loginTag(stand.gemeinsam.login, tagHeute());
   for (const [k, an] of [[$("neuigkeiten-knopf"), neu], [$("login-knopf"), lohn], [$("menue-knopf"), neu || lohn], [$("menue-reiter").querySelector('[data-teil="spiel"]'), neu || lohn]]) k.classList.toggle("neu-punkt", an);
 };
+let nachrichten = null;
+const nachrichtNeu = () => !!nachrichten?.length && !(stand.gemeinsam.einstellungen.nachricht >= nachrichten[0].id);
+async function nachrichtenLaden() {
+  const l = await nachrichtenHolen(serverOffen);
+  if (!l) return false;
+  nachrichten = l;
+  menuePunkte();
+  if (nachrichtNeu() && $("info").hidden) kurzMeldung("Neue Nachricht vom Team: Menü, 12:21, Neuigkeiten", 5000);
+  return true;
+}
+function nachrichtenBox() {
+  const box = el("div", "neuigkeiten nachrichten");
+  box.append(el("h3", "", "Nachrichten vom Team"));
+  if (nachrichten)
+    for (const n of nachrichten.length ? nachrichten : [null]) {
+      const p = el("p", "", n ? nachrichtText(n, sprache) : "Gerade gibt es keine Nachricht.");
+      if (n) (p.translate = false), p.prepend(el("small", "", new Date(n.von).toLocaleDateString(sprache, { dateStyle: "medium" })));
+      box.append(p);
+    }
+  else {
+    const k = Object.assign(el("button", "knopf still", "Nachrichten laden"), { type: "button" });
+    k.addEventListener("click", async () => {
+      k.textContent = "Lade …";
+      if (await nachrichtenLaden()) return $("info").hidden || neuigkeitenZeigen();
+      k.textContent = "Keine Verbindung. Nochmal";
+    });
+    box.append(k);
+  }
+  box.append(el("small", "", NACHRICHTEN_DATENSCHUTZ));
+  return box;
+}
 function neuigkeitenZeigen() {
   stand.gemeinsam.einstellungen.gesehen = NEUSTE();
+  if (nachrichten?.length) stand.gemeinsam.einstellungen.nachricht = Math.max(nachrichten[0].id, stand.gemeinsam.einstellungen.nachricht || 0);
   menuePunkte();
   sichern();
   infoZeigen(() => {
@@ -2949,7 +3121,7 @@ function neuigkeitenZeigen() {
       l.append(...n.punkte.map((p) => el("li", "", p)));
       box.append(el("h3", "", n.name), l);
     }
-    return { titel: "Neuigkeiten", zeilen: [box] };
+    return { titel: "Neuigkeiten", zeilen: [EVENTS_FREI.nachrichten && serverOffen && !istProbe() && nachrichtenBox(), box] };
   });
 }
 function syndikatZeigen() {
@@ -2961,7 +3133,32 @@ function syndikatZeigen() {
 const statusText = () =>
   "[12:21] Version " + $("version").textContent + " (" + NEUSTE() + ") | Zeitalter " + zeitalter().nummer + " | Level " + seite().kampf.stufe + " | Spieler-Level " + seite().level + " | Mech Evo " + bauteile.evo() + " | Zeitreisen " + zeitreisen() + " | Sprache " + sprache;
 const FEEDBACK_MAIL = "1221game.hblabs@gmail.com";
-function feedbackZeigen() {
+let feedbackText = "";
+function feedbackDirekt() {
+  const feld = Object.assign(el("textarea", "feld"), { maxLength: FEEDBACK_MAX, rows: 5, placeholder: "Was ist passiert? Was wünschst du dir?", value: feedbackText });
+  feld.setAttribute("aria-label", "Dein Feedback");
+  feld.addEventListener("input", () => (feedbackText = feld.value));
+  const meldung = el("p", "hinweis", "");
+  meldung.setAttribute("role", "status");
+  infoZeigen(() => ({
+    titel: "Feedback / Bug melden",
+    zeilen: [feld, meldung, statusText(), FEEDBACK_DATENSCHUTZ],
+    knoepfe: [
+      { text: "Abschicken", bleibt: true, aktion: async (b) => {
+        if (b.disabled) return;
+        b.disabled = true;
+        meldung.textContent = "Sende …";
+        const r = await feedbackSenden(serverOffen, feld.value, statusText());
+        meldung.textContent = r.satz;
+        if (r.ok) feld.value = feedbackText = "";
+        b.disabled = false;
+      } },
+      { text: "Lieber per E-Mail (mit Antwort)", still: true, bleibt: true, aktion: () => feedbackZeigen(true) },
+    ],
+  }));
+}
+function feedbackZeigen(mail) {
+  if (mail !== true && EVENTS_FREI.feedback && serverOffen) return feedbackDirekt();
   const text = statusText();
   infoZeigen(() => ({
     titel: "Feedback / Bug melden",
@@ -3612,7 +3809,7 @@ function permaSeiteZeichnen() {
   box.firstChild.textContent = perma.neustarts() + (perma.neustarts() === 1 ? " Zeitreise bisher" : " Zeitreisen bisher");
   [...box.children[1].children].forEach((b, r) => b.classList.toggle("an", r === permaReiter));
   const r = permaReiter, offen = perma.offen(r), k = knoten[pWahl], st = perma.stufe(r, pWahl), voll = st >= perma.max(), preis = perma.preis(r), da = perma.punkte();
-  const je = k.voll / (perma.reiter() * perma.max()), wert = (n) => (k.wirkung === "energieZeit" ? "+" + je * n : (k.wirkung === "rabatt" ? "" : "+") + (je * n * 100).toFixed(2).replace(".", ",") + " %");
+  const je = k.voll / (perma.reiter() * perma.max()), wert = (n) => (k.wirkung === "energieZeit" ? "+" + je * n : (k.wirkung === "rabatt" ? "" : "+") + String(+(je * n * 100).toFixed(2)).replace(".", ",") + " %");
   pKarte.zeigen({
     art: "perma", i: [r, pWahl], lauf: ausbauLauf("perma"), geld: da, wahl: pWahl,
     kacheln: knoten.map((_, i) => { const n = perma.stufe(r, i); return { text: "Lv " + n, fertig: n >= perma.max(), zu: !offen, up: offen && n < perma.max() && da >= preis }; }),
@@ -3673,7 +3870,23 @@ function effekteSetzen(wert) {
   try {
     localStorage.setItem("the-game-effekte", window.EFFEKTE);
   } catch {}
+  dispatchEvent(new Event("grafik"));
 }
+function grafikSetzen(teile) {
+  window.GRAFIK = teile;
+  for (const w of [document.documentElement, ...document.querySelectorAll(".effekt-wirt")]) teile.leuchten === false ? (w.dataset.leuchten = "aus") : delete w.dataset.leuchten;
+  try {
+    localStorage.setItem("the-game-grafik", JSON.stringify(teile));
+  } catch {}
+  dispatchEvent(new Event("grafik"));
+}
+grafikSetzen((() => {
+  try {
+    return JSON.parse(localStorage.getItem("the-game-grafik")) || {};
+  } catch {
+    return {};
+  }
+})());
 effekteSetzen((() => {
   try {
     return localStorage.getItem("the-game-effekte");
@@ -3746,7 +3959,14 @@ function knoepfeVerbinden() {
   });
   const effekteWahl = $("effekte-wahl");
   effekteWahl.value = window.EFFEKTE;
-  effekteWahl.addEventListener("change", () => effekteSetzen(effekteWahl.value));
+  const grafikTeile = [...document.querySelectorAll("[data-grafik]")];
+  const grafikZeigen = () => {
+    for (const k of grafikTeile) (k.checked = window.EFFEKTE !== "aus" && window.GRAFIK[k.dataset.grafik] !== false), (k.disabled = window.EFFEKTE === "aus");
+  };
+  effekteWahl.addEventListener("change", () => (effekteSetzen(effekteWahl.value), grafikZeigen()));
+  for (const k of grafikTeile) k.addEventListener("change", () => grafikSetzen({ ...window.GRAFIK, [k.dataset.grafik]: k.checked }));
+  grafikZeigen();
+  $("bewegung-hinweis").hidden = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   $("pilot-wahl").addEventListener("change", (e) => (pilotWaehlen(e.target.value), allesZeichnen()));
   const spracheWahl = $("sprache-wahl");
   spracheWahl.value = sprache;
@@ -3758,6 +3978,79 @@ function knoepfeVerbinden() {
   const wetterWahl = $("wetter-wahl");
   wetterWahl.value = window.WETTER_STUFE;
   wetterWahl.addEventListener("change", () => wetterSetzen(wetterWahl.value));
+  const leuchtWahl = $("leuchten-wahl");
+  const leuchtenZeigen = () => {
+    const alles = stand.gemeinsam.einstellungen.leuchten !== false;
+    leuchtWahl.value = alles ? "alles" : "knopf";
+    document.documentElement.style.setProperty("--leuchten", alles ? "block" : "none");
+  };
+  leuchtWahl.addEventListener("change", () => {
+    stand.gemeinsam.einstellungen.leuchten = leuchtWahl.value === "alles";
+    sichern();
+    leuchtenZeigen();
+    lookAnwenden(look());
+  });
+  leuchtenZeigen();
+  const MARKEN = { weiss: "#fff", gruen: "#39d353", gelb: "#ffe14d", cyan: "#2ee6ff", pink: "#ff4fd8", orange: "#ff9a1f", rot: "#ff3b30" };
+  for (const [id, feld, css, standard] of [["marke-geht", "markeGeht", "--marke-geht", "weiss"], ["marke-fertig", "markeFertig", "--marke-fertig", "gruen"]]) {
+    const w = $(id);
+    const setzen = (n) => {
+      w.value = Object.hasOwn(MARKEN, n) ? n : standard;
+      document.documentElement.style.setProperty(css, MARKEN[w.value]);
+    };
+    w.addEventListener("change", () => {
+      stand.gemeinsam.einstellungen[feld] = w.value;
+      sichern();
+      setzen(w.value);
+    });
+    setzen(stand.gemeinsam.einstellungen[feld]);
+  }
+  const arena = arenaSeite({
+    fach: () => (stand.gemeinsam.boss ??= {}),
+    sichern,
+    jetzt: () => wahreZeit(Date.now()),
+    zahl,
+    kampf: eventStarten,
+    el,
+    titel: titelName,
+    online: bossDienst({ rufen: (...a) => (serverRufen ? serverRufen(...a) : Promise.resolve(null)) }),
+    dabei: () => !!ranglisteDabei() && !istProbe(),
+    rufen: (...a) => (serverRufen ? serverRufen(...a) : Promise.resolve(null)),
+    name: () => stand.gemeinsam.figur.name || "Du",
+    bereit: () => !(eventKampf || kammerOffen || kampf.imDungeon()),
+    rangliste: () => (($("arena-fenster").hidden = true), $("kampf-rang").click()),
+    preis: {
+      geholt: () => (stand.gemeinsam.preise ??= {}),
+      preise: () => daten.einstellungen.preise,
+      bilder: (o) => [
+        o.geld && [grafik.waehrungBild(zeitalter()), o.geld / 60 + " Std.", waehrung().name],
+        o.plaene && [grafik.bauplanBild("mech"), String(o.plaene), "Baupläne"],
+        o.schluessel && [grafik.symbolBild("schluessel"), String(o.schluessel), "Schlüssel"],
+      ].filter(Boolean),
+      geben: (offen) => lohnGeben(lohnRechnen(preisSumme(offen, dungeons.schluesselPlatz(), daten.einstellungen.login.ersatzGeld), true), "Wochen-Preise: "),
+    },
+  });
+  $("event-aufgeben").addEventListener("click", () => eventEnde(true));
+  kistenZeichnen = kistenSeite($("kisten-inhalt"), {
+    kisten,
+    seltenheiten: () => daten.waffen.seltenheiten,
+    guthaben,
+    zahl,
+    lauf: () => ausbauLauf("kiste"),
+    bauzeit: (lv) => bauzeit(daten.einstellungen.bauzeit, lv),
+    meldung: kurzMeldung,
+    sichern,
+    geoeffnet: (x) => {
+      const w = WIRKUNGEN[x.w];
+      if (w.id === "leben") kampf.lebenMal(1 + kisten.wert("leben"));
+      kisteAuf(x).then(() => {
+        ton.spielen("jackpot");
+        kurzMeldung(w.name + " " + wirkungText(x) + " für 10 Minuten");
+      });
+    },
+  });
+  $("kampf-kiste").addEventListener("click", () => (fensterZeigen("kisten-fenster"), kistenZeichnen()));
+  $("kampf-event").addEventListener("click", () => arena.oeffnen());
   const zahlenSchalter = $("zahlen-schalter");
   zahlenSchalter.checked = stand.gemeinsam.einstellungen.schadenszahlen !== false;
   zahlenSchalter.addEventListener("change", () => {
@@ -3807,6 +4100,8 @@ function knoepfeVerbinden() {
   for (const art of ["pointerup", "pointercancel"]) document.addEventListener(art, loslassen, true);
   const schildZeigen = () => {
     const e = stand.gemeinsam.einstellungen, n = schildWahl(e.schild), um = e.schildUm === 1, s = schriftWahl(e.schildSchrift, n, um), teile = schildTeile(n, um), stil = document.documentElement.style;
+    stil.setProperty("--schild-wart", "0s");
+    setTimeout(() => stil.removeProperty("--schild-wart"), 100);
     for (const [k, w] of [["--schild", (n || um) && `url("${new URL(`bilder/look/schild-${String(n).padStart(2, "0")}${um ? "-um" : ""}.webp`, document.baseURI)}")`], ["--schild-ton", SCHILD_SCHRIFT[s].farbe || teile.schrift], ["--schild-flaeche", teile.flaeche]]) w ? stil.setProperty(k, w) : stil.removeProperty(k);
     seiten.forEach((k, i) => (k.setAttribute("aria-pressed", i === +um), k.style.setProperty("--c", schildTeile(n, !!i).fleck)));
     schilder.forEach((k, i) => k.style.setProperty("--c", schildTeile(i, um).fleck));
@@ -3841,6 +4136,7 @@ function knoepfeVerbinden() {
   $("statistik-knopf").addEventListener("click", statistikZeigen);
   ranglisteStarten();
   onlineStarten();
+  meldungenStarten();
   $("erfolge-knopf").addEventListener("click", erfolgeZeigen);
   neuListe(document.querySelector("#menue .karte"), () => ({ evo: bauteile.evo(), za: zeitalter().nummer }));
   $("menue-reiter").firstElementChild.click();
@@ -3907,36 +4203,66 @@ function onlineStarten() {
   const zu = () => istProbe() || woanders;
   const dienst = onlineDienst({ stand: () => stand, zu, uebernehmen: (neu) => importUebernehmen({ stand: neu }) === true });
   if (!dienst.aktiv) return;
+  const konto = kontoDienst({ zu });
   onlineErsetzt = dienst.ersetzt;
   onlineSicherung = dienst;
-  fern.push({ name: "Online-Stand", da: () => !!dienst.daten().code, loeschen: dienst.loeschen });
-  const box = el("div");
+  fern.push({ name: "Online-Stand", da: () => !!dienst.daten().code, loeschen: () => allesOnlineLoeschen(dienst, konto) });
+  const box = el("div", "online-teil");
   $("import-klappe").after(box);
-  const { zeigen, vonSelbst } = onlineSeite({ box, dienst, el, stand: () => stand, zu, nummer: (id) => (daten.zeitalter.find((z) => z.id === id) || {}).nummer, melden: kurzMeldung, zahl });
+  const { zeigen, vonSelbst } = onlineSeite({ box, dienst, konto, el, stand: () => stand, zu, nummer: (id) => (daten.zeitalter.find((z) => z.id === id) || {}).nummer, melden: kurzMeldung, zahl, warten: () => !!$("intro") });
   $("menue-knopf").addEventListener("click", () => zeigen());
   setTimeout(vonSelbst, 8000);
   setInterval(() => document.hidden || vonSelbst(), 10 * 60 * 1000);
   document.addEventListener("visibilitychange", () => document.hidden && vonSelbst());
 }
 
+function meldungenStarten() {
+  if (!ablage) return;
+  const zu = () => istProbe() || woanders;
+  const liste = () => [
+    ...Object.values(laeufe()).map((a) => [a.rest, AUSBAU_NAME[a.art]]),
+    ...Object.entries(bauLauf()).map(([id, rest]) => [rest, upgradeName(daten.upgrades.find((u) => u.id === id) || { name: "Waffe und Werte" })]),
+    ...(kisten.laeuft() ? [[kisten.laeuft().rest, "Kiste"]] : []),
+    ...Object.values(stand.gemeinsam.tech?.laeuft || {}).filter(Boolean).map((l) => [(l.bis - Date.now()) / 1000, "Forschung"]),
+  ];
+  const dienst = meldungenDienst({ liste, zu, t: uebersetzt });
+  if (!dienst.aktiv) return;
+  fern.push({ name: "Meldungen", da: dienst.an, loeschen: dienst.ausschalten });
+  const box = el("section", "tafel");
+  box.dataset.teil = "ton";
+  document.querySelector('#menue section[data-teil="ton"]').after(box);
+  const zeigen = meldungenSeite({ box, dienst, el, zu });
+  $("menue-knopf").addEventListener("click", () => zeigen());
+  document.addEventListener("visibilitychange", () => (document.hidden ? dienst.verlassen() : dienst.zurueck()));
+  dienst.zurueck();
+}
+
 function ranglisteStarten() {
   if (!ablage) return;
   const spiel = () => (/^[0-9a-f]{32}$/.test(stand.gemeinsam.spiel) ? stand.gemeinsam.spiel : (stand.gemeinsam.spiel = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("")));
-  const spieler = () => ({ power: staerke(), avatar: stand.gemeinsam.figur.avatar || bauteile.evo(), titel: stand.gemeinsam.figur.titel, spiel: spiel(), probe: istProbe() });
+  const spieler = () => ({ power: staerke(), avatar: stand.gemeinsam.figur.avatar || bauteile.evo(), titel: stand.gemeinsam.figur.titel, fahne: stand.gemeinsam.figur.fahne, spiel: spiel(), probe: istProbe() });
   const dienst = ranglisteDienst({ spieler });
   if (!dienst.aktiv) return;
   const fig = () => stand.gemeinsam.figur, alt = dienst.daten();
   if (alt.ja && !fig().name) (fig().name = alt.name), (fig().avatar = avatarErlaubt(alt.avatar || 0));
   const teile = { dienst, el, zahl, spieler, evo: () => bauteile.evo(), name: () => fig().name, avatar: () => fig().avatar, titel: titelName, online: () => onlineSicherung };
   spiel();
-  const zeigen = ranglisteSeite({ ...teile, box: $("rangliste-inhalt"), profil: () => (fensterSchliessen("rangliste-fenster"), heldInfo()) });
-  ranglisteImProfil = ranglisteSeite({ ...teile, box: $("profil-rangliste") });
+  const zeigen = ranglisteSeite({ fahne: () => stand.gemeinsam.figur.fahne, ...teile, box: $("rangliste-inhalt"), profil: () => (fensterSchliessen("rangliste-fenster"), heldInfo(), ($("profil-rangliste-titel").open = true), $("profil-rangliste-titel").scrollIntoView()) });
+  ranglisteImProfil = ranglisteSeite({ fahne: () => stand.gemeinsam.figur.fahne, ...teile, box: $("profil-rangliste") });
   ranglisteDabei = () => dienst.daten().ja;
+  serverRufen = dienst.rufen;
+  serverOffen = dienst.offen;
+  if (EVENTS_FREI.nachrichten) {
+    const holen = () => document.hidden || istProbe() || !(ranglisteDabei() || onlineSicherung?.daten().code) || nachrichtenLaden();
+    setTimeout(holen, 12000);
+    setInterval(holen, 60 * 60 * 1000);
+  }
   fern.push({ name: "Ranglisten-Eintrag", da: () => !!dienst.daten().ja, loeschen: dienst.loeschen });
-  ranglisteAendern = () => dienst.beitreten(fig().name, fig().avatar || bauteile.evo()).catch(() => {});
+  ranglisteAendern = () => dienst.beitreten(fig().name, fig().avatar || bauteile.evo()).catch(() => {}).then(() => ranglisteImProfil());
   $("profil-rangliste-titel").hidden = false;
   $("rangliste-knopf").hidden = false;
-  $("rangliste-knopf").addEventListener("click", () => (fensterZeigen("rangliste-fenster"), zeigen()));
+  for (const id of ["rangliste-knopf", "kampf-rang"]) $(id).addEventListener("click", () => (fensterZeigen("rangliste-fenster"), zeigen()));
+  $("kampf-rang").hidden = false;
   const senden = () => document.hidden || dienst.senden().catch(() => {});
   setTimeout(senden, 5000);
   setInterval(senden, 10 * 60 * 1000);
@@ -3990,6 +4316,7 @@ async function start() {
   zielDrohne = zielSystem({ stand: () => stand.gemeinsam.ziel2, schildDa: () => schild.hatPlan(), schildStufe: () => schild.stufe(), kosten: (n) => 2 * daten.einstellungen.tech.kosten[n - 1], bezahlen, ...warten("ziel") });
   schild = schildSystem({ stufe: () => stand.gemeinsam.schild, setzen: (n) => (stand.gemeinsam.schild = n), daten: () => daten.einstellungen.schild, schneller: () => zielDrohne.schild(), hoechstes: () => hoechstes(), guthaben, bezahlen, ...warten("schild") });
   lookAnwenden(look());
+  kisten = kistenSystem({ stand: () => stand.gemeinsam.kisten, kosten: () => daten.einstellungen.tech.kosten, bezahlen, ...wartenAlle });
   kampf = kampfSystem({
     zeitreisen,
     schild: () => schild.werte(),
@@ -3999,27 +4326,27 @@ async function start() {
     seite,
     seitenName: () => stand.aktiveSeite,
     gegnerDaten,
-    schaden,
-    maxLeben,
+    schaden: () => schaden() * (1 + kisteWert("schaden")),
+    maxLeben: () => maxLeben() * (1 + kisteWert("leben")),
     bossKraft: () => schaden() * (1 + angriffsTempo()) * (1 + kampfWerte().krit * (1 + kampfWerte().kritSchaden)),
     schlagZeit: () => daten.einstellungen.kampf.sekundenProSchlag,
     gegnerFaktor,
     ertrag: () => perma.ertrag(),
     einstellungen: () => daten.einstellungen,
     lauf: () => daten.einstellungen.kampf.lauf,
-    tempo: angriffsTempo,
+    tempo: kampfTempo,
     ueberLaden,
     heiss: (lohnt) => {
       if (!neuAn("ueberladung")) return 1;
       if (lohnt && ueberZuenden() && ueberErstesMal()) kurzMeldung("Überladung! 6 Sekunden lang schießen deine Waffen doppelt so schnell. Sie zündet von selbst.");
       return ueberStand().heiss ? 2 : 1;
     },
-    kampfWerte,
+    kampfWerte: () => kampfMit(kampfWerte(), kisteWert),
     wellen: () => daten.einstellungen.kampf.wellen,
-    gutschreiben: (m) => gutschreiben(m * eventMal() * beuteBonus() * tempoFaktor() * (Date.now() < goldDoppeltBis ? 2 : 1)),
-    schutz: () => (1 - bauteile.anteil(3)) * (1 - summe("panzer")),
+    gutschreiben: (m) => gutschreiben(m * eventMal() * beuteBonus() * tempoFaktor() * (1 + kisteWert("geld"))),
+    schutz: () => (1 - bauteile.anteil(3)) * (1 - summe("panzer")) * (1 - kisteWert("ruestung")),
     bossRegeln: () => daten.einstellungen.kampf.boss,
-    bossSchaden: () => summe("bossjaeger") + zielDrohne.boss() + (perma ? perma.wert("bossSchaden") : 0) + (bunker ? bunker.bossPlus() : 0) + (forschung ? forschung.wert("bossSchaden") : 0),
+    bossSchaden: () => (1 + kisteWert("boss")) * (1 + bossPlus()) - 1,
     zeitalterNummer: () => zeitalter().nummer,
     xpGeben,
     ereignis: kampfEreignis,
@@ -4048,7 +4375,7 @@ async function start() {
     stand: () => stand.gemeinsam.bauplaene,
     zeitalter: hoechstes,
     dungeonsOffen: () => frei("dungeons"),
-    bauplanMal,
+    bauplanMal: () => bauplanMal(),
     baum: () => forschung.baum(),
     geldJeMinute: () => 60 * einkommen(),
     geldGeben: (n) => gutschreiben(n),
@@ -4129,6 +4456,7 @@ async function start() {
     },
   };
   kampfAnzeigen = kampfAnzeige($("szene"), {
+    eventName: () => eventKampf?.name,
     boss: bossTippen,
     tempo: spielTempo,
     tempoWechseln,
@@ -4165,7 +4493,7 @@ async function start() {
     raketen: () => {
       if (!frei("faehigkeiten")) return { offen: false, anzahl: 0 };
       const an = faehigkeiten.aktive(), i = raketeBillig(), w = i === undefined ? null : faehigkeiten.werte(i);
-      return { offen: true, voll: !faehigkeiten.naechste(), frei: !!freieRakete(), anzahl: an.length, bild: an.length ? grafik.faehigkeitBild(faehigkeiten.werte(an[0])) : "", ziel: w && { name: w.name, level: w.level, vorher: w.wirkung, nachher: w.naechste, preis: faehigkeiten.levelKosten(i) } };
+      return { offen: true, voll: false , frei: !!freieRakete(), anzahl: an.length, bild: an.length ? grafik.faehigkeitBild(faehigkeiten.werte(an[0])) : "", ziel: w && { name: w.name, level: w.level, vorher: w.wirkung, nachher: w.naechste, preis: faehigkeiten.levelKosten(i) } };
     },
     waehrung: () => waehrung().name,
     oeffnet: () => raketenWahl(null),
@@ -4189,7 +4517,14 @@ async function start() {
       lookAnwenden(look());
       sichern();
     },
+    schmuck: () => stand.gemeinsam.figur.schmuck || [],
+    schmuckSetzen: (liste) => {
+      stand.gemeinsam.figur.schmuck = liste;
+      sichern();
+    },
+    schmuckMalen: (c, id) => !!buehnenFenster()?.SCHMUCK && (buehnenFenster().SCHMUCK.bild(c, id), true),
     muniBild: () => stand.gemeinsam.figur.muniBild,
+    mechName,
     muniBildSetzen: (n) => {
       stand.gemeinsam.figur.muniBild = n;
       sichern();
@@ -4250,7 +4585,7 @@ async function start() {
     angriffPlaetze: () => daten.faehigkeiten.plaetzeAngriff.filter((z) => forschung.voll(z - 1, 0)).length,
     bezahlen,
     ...wartenAlle,
-    grundSchaden: () => schaden() * (1 + summe("rakete")),
+    grundSchaden: () => schaden() * (1 + summe("rakete")) * (1 + kisteWert("schaden")) * (1 + kisteWert("raketen")),
     takt: (art) => (1 + (art === "schaden" ? bauteile.anteil(7) : 0)) / (1 + bauteile.anteil(9)),
     dauer: () => 1 + bauteile.anteil(8),
   });

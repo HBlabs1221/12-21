@@ -1,5 +1,5 @@
-import { storyLeben } from "./story-leben.js?v=240";
-import { alsPilot, pilotBild } from "./pilot.js?v=240";
+import { storyLeben } from "./story-leben.js?v=250";
+import { alsPilot, pilotBild } from "./pilot.js?v=250";
 const SCHLUESSEL = "the-game-neu";
 export const NEU = [
   ["boss", "Boss-Auswertung", "Nach einem verlorenen Boss steht da, wie knapp es war und was jetzt hilft."],
@@ -51,15 +51,17 @@ export function ueberErstesMal() {
 export const ueberTempo = (t) => (neuAn("ueberladung") && ueberStand().heiss ? 1 + 2 * t : t);
 
 export const GOLD = { erster: 60000, pause: [180000, 360000], dauer: 12000, treffer: 3, lohn: 20 };
-export const goldBeute = (z) => (z < 0.6 ? "geld" : z < 0.8 ? "doppelt" : z < 0.95 ? "plan" : "lager");
-let goldAb = Date.now() + GOLD.erster;
-export const goldFaellig = (jetzt = Date.now()) => jetzt >= goldAb;
-export function goldZeigen(ort, malen, gefangen) {
+export function goldFaellig(fach, jetzt = Date.now()) {
+  if (!fach.goldAb) fach.goldAb = jetzt + GOLD.erster;
+  if (fach.goldAb > jetzt + GOLD.pause[1]) fach.goldAb = jetzt + GOLD.pause[1];
+  return jetzt >= fach.goldAb;
+}
+export function goldZeigen(ort, malen, gefangen, fach) {
   if (!neuAn("gold")) return void document.getElementById("neu-gold")?.remove();
-  if (document.getElementById("neu-gold") || document.hidden || !goldFaellig() || !ort.offsetParent) return;
+  if (document.getElementById("neu-gold") || document.hidden || !goldFaellig(fach) || !ort.offsetParent) return;
   const bild = document.createElement("canvas");
   if (!malen(bild)) return;
-  goldAb = Date.now() + GOLD.pause[0] + Math.random() * (GOLD.pause[1] - GOLD.pause[0]);
+  fach.goldAb = Date.now() + GOLD.pause[0] + Math.random() * (GOLD.pause[1] - GOLD.pause[0]);
   const k = document.createElement("div");
   k.id = "neu-gold";
   k.style.pointerEvents = "none";
@@ -83,7 +85,11 @@ export function goldZeigen(ort, malen, gefangen) {
         k.classList.remove("getroffen");
         void k.offsetWidth;
         k.classList.add("getroffen");
-        if (n === GOLD.treffer) (k.remove(), gefangen());
+        if (n === GOLD.treffer) {
+          const r = k.getBoundingClientRect(), a = ort.getBoundingClientRect();
+          k.remove();
+          gefangen({ x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height / 2 });
+        }
       };
     }, 2600 + n * 900);
 }

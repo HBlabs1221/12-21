@@ -1,5 +1,5 @@
-import { mechPruefen, muniBuchen } from "./bauteile.js?v=240";
-import { raketeBuchen } from "./faehigkeiten.js?v=240";
+import { mechPruefen, muniBuchen } from "./bauteile.js?v=250";
+import { raketeBuchen } from "./faehigkeiten.js?v=250";
 
 
 export const bauzeit = (liste, stufe) => liste[stufe % liste.length];
@@ -13,7 +13,7 @@ export function bauSchritt(lauf, sekunden) {
 export const bauPruefen = (roh, ids, hoechstens = 7200) =>
   Object.fromEntries(Object.entries(roh && typeof roh === "object" ? roh : {}).filter(([id, s]) => ids.includes(id) && Number(s) > 0).map(([id, s]) => [id, Math.min(hoechstens, Number(s))]));
 
-const AUSBAU_ARTEN = ["tech", "drohne", "ziel", "schild", "teil", "muni", "rakete", "werkstatt", "bunker", "wehr", "firma", "farm", "teile", "rig", "perma"], MIT_NAME = ["farm", "teile"];
+const AUSBAU_ARTEN = ["tech", "drohne", "ziel", "schild", "teil", "muni", "rakete", "werkstatt", "bunker", "wehr", "firma", "farm", "teile", "rig", "perma", "kiste"], MIT_NAME = ["farm", "teile"];
 const KATEGORIE = { werkstatt: "rakete", wehr: "bunker", farm: "mining" };
 export const kategorie = (art, i) => (art === "teile" ? (String(i).startsWith("zm-") ? "zeitmaschine" : "mining") : KATEGORIE[art] || art);
 export const RIG_EXTRA = ["strom", "familie", "signal"];
@@ -52,6 +52,7 @@ export function ausbauBuchen(g, { art, i, n }, s) {
     else if (RIG_EXTRA[i - 12]) g.rigs[RIG_EXTRA[i - 12]] = Math.min(12, g.rigs[RIG_EXTRA[i - 12]] + 1);
   }
   if (art === "perma" && g.perma?.baum?.[i[0]]?.[i[1]] >= 0) g.perma.baum[i[0]][i[1]] = Math.min(12, g.perma.baum[i[0]][i[1]] + 1);
+  if (art === "kiste" && g.kisten) g.kisten.glueck = Math.min(144, g.kisten.glueck + 1);
   if (art === "schild") g.schild = Math.min(12, g.schild + n);
   if (art === "drohne" && i in g.drohne.lv) g.drohne.lv[i] = Math.min(12, g.drohne.lv[i] + n);
   if (art === "ziel" && i in g.ziel2.lv) g.ziel2.lv[i] = Math.min(12, g.ziel2.lv[i] + n);

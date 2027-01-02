@@ -91,7 +91,15 @@ html body .zurueck-teil { flex-direction: column; gap: 2px; padding: 10px 6px; b
 html body .zurueck-teil > b { font: 700 19px Rajdhani, Inter, sans-serif; color: #fff; }
 html body .zurueck-teil :is(.wert-bild, .bild-teil) { flex: none; width: 40px; height: 40px; }
 @keyframes zr-rein { from { opacity: 0; scale: .94; } }
-#profil-bild { width: 96px; height: 84px; margin: 0 auto 8px; background: center / contain no-repeat; }
+#profil-oben { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 10px; }
+#profil-oben > p { margin: 0; }
+#profil-bild { flex: none; width: 96px; height: 84px; background: center / contain no-repeat; }
+.profil-klapp { margin: 8px 0; border: 2px solid #3a4660; border-radius: 10px; background: #0d1422; }
+.profil-klapp > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-weight: 600; cursor: pointer; list-style: none; }
+.profil-klapp > summary::-webkit-details-marker { display: none; }
+.profil-klapp > summary::after { content: "▾"; font-size: 18px; }
+.profil-klapp[open] > summary::after { content: "▴"; }
+.profil-klapp > div { padding: 0 8px 8px; }
 .profil-feld { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
 .profil-feld .feld { flex: 0 1 200px; color: #eaf6ff; min-width: 0; min-height: 44px; margin: 0; }
 #profil-werte { margin: 8px 0; }
@@ -126,15 +134,42 @@ html body #leiste .rund[data-n]:not([data-n=""]):not(#_)::after,
 html body #leiste.mergbar [data-id="held"]:not(#_)::after,
 html body #reiter .reiter-knopf.geht:not(#_)::after {
   content: ""; position: absolute; inset: -5px; z-index: 2; width: auto; height: auto; min-width: 0; padding: 0; pointer-events: none;
-  background: none; border: 2px solid #ffd24a; border-radius: 9px; box-shadow: 0 0 10px #ffc21a, inset 0 0 14px #ffc21a !important;
-  animation: leuchtet 1.6s ease-in-out infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5l6 7h-4v6h-4v-6H6z' fill='%23000'/%3E%3C/svg%3E") right 1px top 1px / 20px 20px no-repeat, radial-gradient(circle at 50% 50%, var(--marke-geht, #fff) 0 7.5px, #fff 8px 9px, #000 9.5px 10px, #0000 10.5px) right 1px top 1px / 20px 20px no-repeat; border: 3px solid var(--marke-geht, #fff); border-radius: 9px; box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000 !important;
+  animation: leuchtet 1.2s ease-in-out infinite;
 }
 html body .kachel.rund .kachel-punkt:not(#_) { border-radius: 50%; }
-@keyframes leuchtet { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+#zielrechts.neu:not(#_) { padding-right: 19px; white-space: nowrap; }
+@keyframes leuchtet { 50% { border-color: color-mix(in srgb, var(--marke-geht, #fff) 60%, #000); } }
 @media (prefers-reduced-motion: reduce) {
   .platz.neu::after, #zielrechts.neu:not(#_)::after, .uhtml :is(.tr, .tab).neu::before, html body .kachel .kachel-punkt:not(#_),
   html body #leiste .rund[data-n]:not([data-n=""]):not(#_)::after, html body #leiste.mergbar [data-id="held"]:not(#_)::after, html body #reiter .reiter-knopf.geht:not(#_)::after { animation: none; }
 }
-html body .bunker-modul.bereit:not(.wahl):not(#_) { outline: 2px solid #ffd24a; box-shadow: 0 0 10px #ffc21a, inset 0 0 14px #ffc21a !important; animation: leuchtrand 1.6s ease-in-out infinite !important; }
-@keyframes leuchtrand { 50% { outline-color: #ffd24a55; } }
+html body .bunker-modul.bereit:not(.wahl):not(#_) { outline: 3px solid var(--marke-geht, #fff); box-shadow: 0 0 0 5px #000, inset 0 0 0 2px #000 !important; animation: leuchtrand 1.6s ease-in-out infinite !important; }
+@keyframes leuchtrand { 50% { outline-color: color-mix(in srgb, var(--marke-geht, #fff) 60%, #000); } }
 @media (prefers-reduced-motion: reduce) { html body .bunker-modul.bereit:not(.wahl):not(#_) { animation: none !important; } }
+
+#profil-fahne { width: 56px; height: 38px; }
+#profil-fahne[hidden] { display: none; }
+.fahne-reihe { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.fahne-reihe > b { flex-basis: 100%; font-size: 13px; }
+.fahne-reihe > button { width: 44px; height: 36px; padding: 2px; display: grid; place-items: center; border: 2px solid #3a4660; border-radius: 8px; background: #141a26; }
+.fahne-reihe > button.gewaehlt { border-color: #ffc62b; box-shadow: 0 0 8px #ffc62b99; }
+.fahne-reihe img { width: 36px; height: 25px; }
+.rang-fahne { width: 27px; height: 18px; margin-right: 6px; vertical-align: -3px; }
+.fahne-gross { display: block; width: 124px; height: 84px; margin: 4px auto; }
+#profil-laender { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 300px; overflow-y: auto; }
+#profil-laender > button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 58px; padding: 4px 2px; border: 2px solid #3a4660; border-radius: 8px; background: #141a26; color: #eef3fb; font-size: 12px; line-height: 14px; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+#profil-laender > button.gewaehlt { border-color: #ffc62b; box-shadow: 0 0 8px #ffc62b99; }
+#profil-laender img { width: 36px; height: 27px; }
+.rang-fahne { object-fit: cover; }
+.rang-platz { display: flex; flex-direction: column-reverse; align-items: center; }
+.rang-platz .rang-fahne { width: 24px; height: 16px; margin: 0; }
+.uhtml .kt.up .pfeil:not(#_) { background: var(--marke-geht, #fff); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+.uhtml .kt.up:not(.wahl):not(#_)::after { border-color: var(--marke-geht, #fff); box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; }
+.uhtml #raster .pl.up:not(#_)::before { width: 11px; height: 11px; background: var(--marke-geht, #fff); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; left: 2px; top: 2px; }
+html body #ziele-knopf.neu:not(#_)::after, html body .neu-punkt:not(.reiter-knopf):not(#_)::after, html body .reiter-knopf.neu-punkt:not(#_)::before, html body #boss-knopf.bereit:not(#_)::after {
+  content: ""; position: absolute; top: -3px; right: -3px; bottom: auto; left: auto; width: 18px; height: 18px; border: 0; border-radius: 50%; z-index: 3; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") center / 14px no-repeat, var(--marke-fertig, #39d353); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000;
+}
+html body #kisten-uhr.fertig:not(#_) { border: 3px solid var(--marke-fertig, #39d353); box-shadow: 0 0 0 2px #000, 0 0 10px var(--marke-fertig, #39d353); }
+.online-teil { display: grid; gap: 10px; }

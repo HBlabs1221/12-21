@@ -1,4 +1,4 @@
-import { effekt } from "./anim.js?v=240";
+import { effekt } from "./anim.js?v=250";
 
 const bild = (name) => Object.assign(new Image(), { src: "bilder/faehigkeiten/" + name + ".webp" });
 const klemm = (x) => Math.min(1, Math.max(0, x));

@@ -11,6 +11,7 @@ const schau = (x, y, blick) => O(x, y, blick, 3.5);
 const wisch = (x, y, blick, vor, hoch, dauer = 5.5) => O(x, y, blick, dauer, { werk: "wischen", ziel: [vor, hoch] });
 const GRUEN = "110,255,120", ROT = "255,70,50", WARM = "255,190,90", BLAU = "90,215,255";
 
+import { steht } from "./tipp.js?v=250";
 export const RAEUME = [
   {
     lampe: [50, 33], licht: [[26.5, 39.5, 2.2, GRUEN, 1.6]],
@@ -715,16 +716,15 @@ export function roboterStarten(flaeche, nr, datei) {
     }
   }
 
-  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let vorher = 0, lief = false;
   const lauf = (jetzt) => {
     if (c.isConnected) lief = true;
     else if (lief) return;
     if (!c.offsetParent) return void setTimeout(requestAnimationFrame, 500, lauf);
-    requestAnimationFrame(lauf);
-    const leise = window.EFFEKTE === "aus";
-    if (jetzt - vorher < (leise ? 80 : 33)) return;
-    const dt = Math.min(0.1, (jetzt - vorher) / 1000 || 0), t = ruhig ? 0 : jetzt / 1000;
+    const ruhig = steht("bunker"), leise = ruhig;
+    ruhig ? setTimeout(requestAnimationFrame, 500, lauf) : requestAnimationFrame(lauf);
+    if (jetzt - vorher < 33) return;
+    const dt = ruhig ? 0 : Math.min(0.1, (jetzt - vorher) / 1000 || 0), t = ruhig ? 0 : jetzt / 1000;
     vorher = jetzt;
     if (!da(hinten)) return;
     const figuren = raum.glieder ? teileDa() : posenDa();

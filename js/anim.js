@@ -1,13 +1,16 @@
-import { buehnenFenster, nachGegnern } from "./buehne.js?v=240";
-import "./anim-dungeon.js?v=240";
-import "./anim-belohnung.js?v=240";
-import { blitzen, geradeGekauft } from "./tipp.js?v=240";
+import { buehnenFenster, nachGegnern } from "./buehne.js?v=250";
+import "./anim-dungeon.js?v=250";
+import "./anim-belohnung.js?v=250";
+import { blitzen, geradeGekauft, steht } from "./tipp.js?v=250";
 export const aus = () => window.EFFEKTE === "aus" || matchMedia("(prefers-reduced-motion: reduce)").matches;
-export function schleifenFilm(src, fehler) {
+export function schleifenFilm(src, fehler, teil = "werkstatt") {
   const v = Object.assign(document.createElement("video"), { muted: true, playsInline: true, loop: true, src });
   v.setAttribute("aria-hidden", "true");
   v.onerror = () => (v.remove(), fehler());
-  new IntersectionObserver(([e]) => (e.isIntersecting && !aus() ? v.play().catch(() => {}) : v.pause())).observe(v);
+  let sichtbar = false;
+  const schalten = () => (sichtbar && !steht(teil) ? v.play().catch(() => {}) : v.pause());
+  new IntersectionObserver(([e]) => ((sichtbar = e.isIntersecting), schalten())).observe(v);
+  addEventListener("grafik", function weg() { v.isConnected ? schalten() : removeEventListener("grafik", weg); });
   return v;
 }
 export const OHNE_BILD = false;

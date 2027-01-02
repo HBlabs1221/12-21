@@ -1,6 +1,7 @@
-export const ruhig = () => window.EFFEKTE === "aus" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const steht = (teil) => ruhig() || window.GRAFIK?.[teil] === false;
+export const ruhig = () => window.EFFEKTE === "aus" || !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-if (typeof document !== "undefined") document.addEventListener("pointerdown", (e) => {
+globalThis.document?.addEventListener?.("pointerdown", (e) => {
   const b = e.composedPath().find((n) => n.tagName === "BUTTON");
   if (!b || b.disabled || ruhig() || ["drohne", "arm", "grau"].some((k) => b.classList.contains(k))) return;
   b.animate([{ scale: 1 }, { scale: 0.95, offset: 0.3 }, { scale: 1 }], { duration: 190, easing: "ease-out" });

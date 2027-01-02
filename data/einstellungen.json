@@ -52,6 +52,42 @@
    }
   ]
  },
+ "preise": {
+  "stufen": [
+   {
+    "bis": 1,
+    "geld": 360,
+    "plaene": 6,
+    "schluessel": 6
+   },
+   {
+    "bis": 3,
+    "geld": 240,
+    "plaene": 4,
+    "schluessel": 4
+   },
+   {
+    "bis": 10,
+    "geld": 180,
+    "plaene": 3,
+    "schluessel": 3
+   },
+   {
+    "bis": 50,
+    "geld": 120,
+    "plaene": 2,
+    "schluessel": 2
+   },
+   {
+    "geld": 60,
+    "plaene": 1,
+    "schluessel": 1
+   }
+  ],
+  "welt": {
+   "plaene": 1
+  }
+ },
  "taeglich": {
   "schluessel": 3,
   "truhe": {

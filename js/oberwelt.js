@@ -1,9 +1,10 @@
 const G = [[[294,392,297],[690,262,241]],[[278,385,302],[667,313,220]],[[306,383,296],[693,320,191]],[[240,381,295],[625,256,217]],[[289,384,288],[677,304,239]],[[329,396,319],[729,318,201]],[[299,391,305],[694,307,177]],[[366,385,266],[755,318,201]],[[334,399,194],[737,291,233]],[[311,367,365],[682,329,348]],[[278,398,231],[680,306,220]],[[302,396,286],[702,306,225]]];
 const ROHR = [[[.21,.14],[.02,.79]],[[.02,.17],[.16,.9]],[[.16,.13],[.08,.81]],[[.01,.2],[.02,.89]],[[.02,.08],[.18,.91]],[[.08,.15],[.02,.89]],[[.23,.12],[.12,.75]],[[.09,.06],[.27,.92]],[[.13,.2],[.01,.86]],[[.45,.32],[.26,.79]],[[.04,.23],[.02,.8]],[[.04,.21],[.02,.93]]];
 const zwei = (n) => String(n).padStart(2, "0");
-import { mauern } from "./mauer.js?v=240";
-import { hintergrund } from "./hintergrund.js?v=240";
-import { goldBeute } from "./bunker-beute.js?v=240";
+import { steht } from "./tipp.js?v=250";
+import { mauern } from "./mauer.js?v=250";
+import { hintergrund } from "./hintergrund.js?v=250";
+import { goldBeute } from "./bunker-beute.js?v=250";
 export const wellenGroesse = (evo) => 5 + Math.min(12, Math.max(1, evo));
 export const istRaubzug = (welle) => welle % 2 === 1;
 export const angriffsArt = (nr, flieger) => (nr % 3 === 0 ? "rakete" : flieger ? "kugel" : "kanone");
@@ -383,7 +384,7 @@ export function oberwelt(canvas, werte) {
   function malen(w, t) {
     const grund = bild(mitteBild(w.za));
     c.clearRect(0, 0, 640, 360);
-    if (grund.complete && grund.naturalWidth) c.drawImage(window.EFFEKTE === "aus" ? grund : umgebung(grund, Math.min(MITTE_BIS, w.za), t / 1000), 0, 0, 640, 360);
+    if (grund.complete && grund.naturalWidth) c.drawImage(steht("bunker") ? grund : umgebung(grund, Math.min(MITTE_BIS, w.za), t / 1000), 0, 0, 640, 360);
     const ausbau = ausbauBild(stufe(w)), img = ausbau && bild(ausbau);
     const bunker = img && img.complete && img.naturalWidth && (() => bunkerMalen(img, FEST[ausbauStufe(stufe(w))]));
     if (w.mauerStufe && wall) wall.hinten(grund, bunker);
@@ -450,20 +451,20 @@ export function oberwelt(canvas, werte) {
     }).observe(canvas);
   function bildlauf(t) {
     if (!imBild || !canvas.offsetParent || document.hidden) return void (laeuft = false);
-    if (window.EFFEKTE !== "aus") requestAnimationFrame(bildlauf);
+    if (!steht("bunker")) requestAnimationFrame(bildlauf);
     else laeuft = false;
     const w = werte();
     if (t - alt < (einzeln(w) ? 15 : 39)) return;
     const dt = Math.min(0.1, (t - alt) / 1000);
     alt = t;
-    if (window.EFFEKTE !== "aus") schritt(dt, w);
+    if (!steht("bunker")) schritt(dt, w);
     malen(w, t);
   }
   return (ueberfall) => {
-    if (ueberfall && !raub && window.EFFEKTE !== "aus") (raub = { ...ueberfall, t: 0, dieb: null }), (gegner = []), (schuesse = []), (salve = []), (turm.ziel = null), (offen = 8);
+    if (ueberfall && !raub && !steht("bunker")) (raub = { ...ueberfall, t: 0, dieb: null }), (gegner = []), (schuesse = []), (salve = []), (turm.ziel = null), (offen = 8);
     if (laeuft) return;
     laeuft = true;
     requestAnimationFrame(bildlauf);
-    if (window.EFFEKTE === "aus") setTimeout(() => ((alt = 0), requestAnimationFrame(bildlauf)), 600);
+    if (steht("bunker")) setTimeout(() => ((alt = 0), requestAnimationFrame(bildlauf)), 600);
   };
 }

@@ -225,7 +225,7 @@ export function aufstiegZeigen({ za, vorher, heil, name, boss, story, neues, gel
     knoepfe: [{ text: "Weiter", warn: true }],
   });
 }
-export function bossNiederlageZeigen(gegner, { evo, wege, rat, hinweis }) {
+export function bossNiederlageZeigen(gegner, { evo, wege, rat, hinweis, mech = "Mech" }) {
   const rest = bossRest(gegner), balken = neu("div", "gt-balken"), zahl = neu("b");
   balken.style.setProperty("--rest", rest / 100);
   balken.append(neu("i"), zahl);
@@ -234,7 +234,7 @@ export function bossNiederlageZeigen(gegner, { evo, wege, rat, hinweis }) {
   zaehlen(zahl, 100, rest, (x) => "Boss " + Math.round(x) + " %", 1.5, 1000);
   zeigen("niederlage", {
     ebenen: [welt(niederlageBild(evo), evo === 12 ? "boss-links" : "", ["fern", "boss", "augen", "nah"]), neu("div", "gf-blitz")],
-    oben: gegner.zeitUm ? "Die Zeit ist um" : "Dein Mech ist gefallen",
+    oben: gegner.zeitUm ? "Die Zeit ist um" : mech + " ist gefallen",
     titel: "Nicht geschafft",
     schild: { art: "niederlage", drunter: [balken] },
     teile: [grund, neu("p", "", rat), ...(hinweis ? [neu("p", "gf-neu", hinweis)] : [])],

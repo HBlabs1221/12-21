@@ -1,7 +1,7 @@
-import { BAUTEILE } from "./bauteile.js?v=240";
-import { STELLEN, teilMerken } from "./zentrale-arme.js?v=240";
-import { teilBild } from "./teil-bild.js?v=240";
-import { ruhig } from "./tipp.js?v=240";
+import { BAUTEILE } from "./bauteile.js?v=250";
+import { STELLEN, teilMerken } from "./zentrale-arme.js?v=250";
+import { teilBild } from "./teil-bild.js?v=250";
+import { ruhig } from "./tipp.js?v=250";
 
 export const PUNKTE = [
   [0.555, 0.473],
@@ -25,7 +25,7 @@ export function naechster(x, y, r, weit = 60) {
 
 export const karteHtml =
   '<div id="regal">' + BAUTEILE.map((b, i) => `<button class="pl" type="button">${teilBild(i)}<span>${b[0]}</span><em></em><small></small><b></b></button>`).join("") + "</div>" +
-  '<div id="bk"><div class="bk-kopf"><b class="h" id="kname"></b><div class="bk-wert"><b id="kwert"></b><em id="kneu"></em></div></div><div class="bk-zeile"><span id="kart"></span><div class="bk-stufen" aria-hidden="true">' + "<i></i>".repeat(12) + '</div></div><span id="kinfo"></span>' +
+  '<div id="bk"><div class="bk-kopf"><b class="h" id="kname"></b><div class="bk-wert"><b id="kwert"></b><em id="kneu"></em></div></div><div class="bk-zeile"><span id="kart"></span><div class="bk-stufen" aria-hidden="true">' + "<i></i>".repeat(12) + '</div></div><span id="ksinn"></span><span id="kinfo"></span>' +
   '<div class="bk-unten"><button class="kn" id="bauen" type="button"><span>Ausbauen</span><small id="kosten"></small></button></div></div>';
 
 export function leuchten(q, teil) {

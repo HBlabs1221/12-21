@@ -88,6 +88,12 @@ html body .schalter input:checked { background: color-mix(in srgb, var(--wahl, v
 #skins .lk-feld { height: 60px; padding: 0; }
 .lk-feld img { width: 100%; height: 28px; object-fit: contain; }
 .lk-mech { grid-column: span 2; }
+#schmuck { grid-template-columns: repeat(4, 1fr); }
+#schmuck .lk-feld { height: 74px; padding: 2px; }
+#schmuck .lk-feld { position: relative; }
+#schmuck .lk-feld b:not(#_) { font: 600 13px/14px "Rajdhani schmal", Rajdhani, sans-serif; letter-spacing: 0; text-transform: none; }
+#schmuck .lk-feld.wahl::after { content: "✓"; position: absolute; right: 4px; top: 3px; font: 700 16px/16px system-ui, sans-serif; color: var(--marke-fertig, #39d353); }
+#schmuck canvas { width: 60px; height: 44px; object-fit: contain; }
 .lk-farbe i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--f); box-shadow: inset 0 0 0 1px #fff5 !important; }
 [data-art=schildFarbe] .lk-farbe i { border-radius: 50%; background: none; border: 4px solid var(--f); box-shadow: none !important; }
 [data-art=schrift] .lk-farbe i { width: auto; background: none; box-shadow: none !important; color: var(--f); font: 700 15px/20px Rajdhani, sans-serif; text-shadow: 0 0 7px var(--f) !important; }
@@ -292,7 +298,7 @@ html body .ziel-liste.erfolge .ziel:not(#_) { display: flex; flex-direction: col
 html body .ziel-liste.erfolge .medaille:not(#_) { width: 68px; height: 68px; margin-bottom: 2px; }
 html body .ziel-liste.erfolge .ziel:not(#_) > b { font: 700 12px/13px Inter, sans-serif; text-transform: none; text-shadow: none; }
 
-html body #rangliste-fenster.fenster:not(#_) > .karte { position: relative; padding: 0 12px 14px !important; border: 0 !important; border-image: none !important; border-radius: 0 !important; background: var(--wand) center / cover !important; box-shadow: none !important; }
+html body :is(#rangliste-fenster, #kisten-fenster).fenster:not(#_) > .karte { position: relative; padding: 0 12px 14px !important; border: 0 !important; border-image: none !important; border-radius: 0 !important; background: var(--wand) center / cover !important; box-shadow: none !important; }
 html body #rangliste-inhalt:not(#_) { margin-top: 10px; }
 html body .rang-liste:not(#_) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 6px; border: 10px solid var(--stahl); border-image: var(--teil-schild, none) 74 / 17px stretch; background: linear-gradient(var(--stahl-dunkel), var(--stahl-tief)) padding-box; }
 html body .rang-liste li:not(#_) { --platz: var(--stahl); min-height: 44px; box-sizing: border-box; padding: 2px 8px; border: 3px solid var(--platz); border-radius: 7px; background: linear-gradient(color-mix(in srgb, var(--platz) 34%, #0e0c0a), color-mix(in srgb, var(--platz) 16%, #0e0c0a)); font: 700 17px/20px Rajdhani, Inter, sans-serif; text-transform: uppercase; color: var(--neon); text-shadow: var(--nl); }
@@ -433,7 +439,7 @@ html body #reiter .reiter-knopf:not(#_) { border-inline-width: 5px !important; }
 @media (max-width: 380px) { html body #leiste .rund:not(#_) .rund-name { font-size: 12px; letter-spacing: -.01em; } }
 .uhtml .kt :is(span, b):not(#_) { color: var(--creme) !important; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
 .uhtml .tr:not(#_) { text-shadow: 0 1px 2px #000, 0 0 3px #000; }
-html body :is(#login, #rangliste-fenster).fenster:not(#_):not(#_) > .karte, html body #info:has(.ziel-liste.tag) .info-karte:not(#_):not(#_) { padding: 0 4px 8px !important; border: 12px solid #0000 !important; border-image: var(--teil-kachel, none) 74 fill / 20px stretch !important; background: none !important; }
+html body :is(#login, #rangliste-fenster, #kisten-fenster).fenster:not(#_):not(#_) > .karte, html body #info:has(.ziel-liste.tag) .info-karte:not(#_):not(#_) { padding: 0 4px 8px !important; border: 12px solid #0000 !important; border-image: var(--teil-kachel, none) 74 fill / 20px stretch !important; background: none !important; }
 html body #login-holen:not(#_) { font-size: min(20px, 4.9vw); }
 @media (max-height: 700px) and (orientation: portrait) { html body #login .lk-tafel:not(#_) { height: 42px; margin-top: 8px; } html body #login-text:not(#_) { margin: 4px 0; } html body #login-tage:not(#_):not(#_) { gap: 5px 8px; padding: 8px 6px 4px; } html body .login-tag:not(#_) { min-height: 58px; } html body #login-holen:not(#_) { margin-top: 6px; height: 46px; } }
 html body #leiste .rund:not(#_) .rund-name { border-image: none; padding: 0 3px; border-radius: 3px; background: #0b0a0999; text-shadow: 0 1px 2px #000 !important; }
@@ -499,8 +505,8 @@ html body .knopf.klein.still:not(#_):not(#_) { font-family: "Rajdhani schmal", I
 #menue-reiter { position: sticky; top: -6px; z-index: 3; display: flex; margin: 8px -6px 22px; padding: 4px 4px 0; background: var(--grund-unten); }
 html body #menue-reiter .reiter-knopf:not(#_) { flex: 1 1 auto; height: 44px; margin: 0; padding: 0 2px; white-space: nowrap; font-family: Rajdhani, Inter, sans-serif !important; font-size: clamp(10px, 3.3vw, 13px); letter-spacing: 0;
   border: 6px solid #0000 !important; border-width: 6px 3px 0 !important; border-image: var(--teil-reiter, none) 56 56 0 fill / 13px 13px 0 stretch !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; filter: brightness(.72); }
-html body #menue-reiter .reiter-knopf.an:not(#_) { position: relative; filter: none; color: var(--wahl, var(--lampe)) !important; }
-html body #menue-reiter .reiter-knopf.an:not(#_)::after { content: ""; position: absolute; inset: auto 6px 2px; height: 3px; border-radius: 2px; background: var(--wahl, var(--lampe)); }
+html body #menue-reiter .reiter-knopf.an:not(#_) { position: relative; filter: none; color: #fff !important; }
+html body #menue-reiter .reiter-knopf.an:not(#_)::after { content: ""; position: absolute; inset: auto 6px 2px; height: 3px; border-radius: 2px; background: #fff; }
 html body #menue .tafel[hidden]:not(#_) { display: none !important; }
 html body #menue-reiter .reiter-knopf.neu-punkt:not(#_) { position: relative; }
 .menue-kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -517,7 +523,7 @@ html body .menue-kachel.matt:not(#_) { filter: grayscale(1); opacity: .75; }
 .rang-titel { display: block; overflow: hidden; text-overflow: ellipsis; font: 600 13px/16px Inter, sans-serif; letter-spacing: 0; text-transform: none; color: #f2c14e; }
 #profil-schild { margin: -2px 0 10px; text-align: center; font-size: 20px; line-height: 24px; }
 #profil-schild .rang-titel { font-size: 15px; line-height: 20px; }
-.uhtml :is(#tabs, #plaetze):not(#_)::after { content: ""; position: absolute; z-index: 6; left: 50%; top: -52px; width: 400px; height: 104px; translate: -50% 0; pointer-events: none; mix-blend-mode: screen;
+.uhtml :is(#tabs, #plaetze):not(#_)::after { content: ""; display: var(--leuchten, block); position: absolute; z-index: 6; left: 50%; top: -52px; width: 400px; height: 104px; translate: -50% 0; pointer-events: none; mix-blend-mode: screen;
   background: linear-gradient(90deg, #0000, var(--wahl, var(--lampe)), #fff, #0000) 50% 50% / 70px 3px no-repeat, linear-gradient(90deg, #0000, #fff, var(--wahl, var(--lampe)), #0000) 50% 50% / 70px 3px no-repeat,
     radial-gradient(75px 52px, color-mix(in srgb, var(--lampe) 60%, #0000), #0000); }
 :host(:not([data-effekte=aus])) .uhtml :is(#tabs, #plaetze):not(#_)::after { animation: leiste-strom 2.4s linear infinite; }
